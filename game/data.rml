@@ -1,0 +1,66 @@
+<Rive version="1" kind="fragment">
+    <!-- What a bubble is doing. The Bubble state machine picks its look from this. -->
+    <DataEnumCustom name="BubbleState" id="0:100">
+        <DataEnumValue key="idle" value="Idle" id="0:101"/>
+        <DataEnumValue key="hover" value="Hover" id="0:102"/>
+        <DataEnumValue key="grabbed" value="Grabbed" id="0:103"/>
+        <DataEnumValue key="overSlot" value="Over Slot" id="0:104"/>
+        <DataEnumValue key="placed" value="Placed" id="0:105"/>
+    </DataEnumCustom>
+
+    <DataEnumCustom name="SlotState" id="0:110">
+        <DataEnumValue key="empty" value="Empty" id="0:111"/>
+        <DataEnumValue key="target" value="Target" id="0:112"/>
+        <DataEnumValue key="filled" value="Filled" id="0:113"/>
+    </DataEnumCustom>
+
+    <!-- One answer bubble. -->
+    <ViewModel defaultInstanceId="0:121" name="BubbleVM" id="0:120">
+        <ViewModelPropertyString name="label" id="0:122"/>
+        <ViewModelPropertyEnumCustom enumId="0:100" name="state" id="0:123"/>
+        <!-- The bubble's own colour. It keeps it wherever it goes. -->
+        <ViewModelPropertyColor name="color" id="0:124"/>
+        <ViewModelInstance exports="true" name="Default" id="0:121">
+            <ViewModelInstanceString propertyValue="Answer" viewModelPropertyId="0:122"/>
+            <ViewModelInstanceEnum propertyValue="0:101" viewModelPropertyId="0:123"/>
+            <ViewModelInstanceColor propertyValue="FFF9EA60" viewModelPropertyId="0:124"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- One of the four answer slots under the mountain. -->
+    <ViewModel defaultInstanceId="0:131" name="SlotVM" id="0:130">
+        <ViewModelPropertyEnumCustom enumId="0:110" name="state" id="0:132"/>
+        <ViewModelInstance exports="true" name="Default" id="0:131">
+            <ViewModelInstanceEnum propertyValue="0:111" viewModelPropertyId="0:132"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- The whole game. The web page reads and writes these by name. -->
+    <ViewModel defaultInstanceId="0:141" name="GameVM" id="0:140">
+        <!-- Set by the page: which topic to play, 1-based. Changing it starts a new game. -->
+        <ViewModelPropertyNumber name="topicIndex" id="0:142"/>
+        <!-- Fired by the page to clear the board without changing topic. -->
+        <ViewModelPropertyTrigger name="reset" id="0:143"/>
+        <!-- Written by the game. -->
+        <ViewModelPropertyString name="topicTitle" id="0:144"/>
+        <ViewModelPropertyNumber name="filledCount" id="0:145"/>
+        <ViewModelPropertyString name="countLabel" id="0:146"/>
+        <ViewModelPropertyBoolean name="isFull" id="0:147"/>
+        <ViewModelPropertyString name="answer1" id="0:148"/>
+        <ViewModelPropertyString name="answer2" id="0:149"/>
+        <ViewModelPropertyString name="answer3" id="0:150"/>
+        <ViewModelPropertyString name="answer4" id="0:151"/>
+        <ViewModelInstance exports="true" name="Default" id="0:141">
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:142"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:143"/>
+            <ViewModelInstanceString propertyValue="US States" viewModelPropertyId="0:144"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:145"/>
+            <ViewModelInstanceString propertyValue="0 / 4" viewModelPropertyId="0:146"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:147"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:148"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:149"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:150"/>
+            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:151"/>
+        </ViewModelInstance>
+    </ViewModel>
+</Rive>

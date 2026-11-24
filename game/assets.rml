@@ -1,0 +1,23 @@
+<Rive version="1" kind="fragment">
+    <!-- Fonts: Cooper Hewitt for headings and bubbles, IBM Plex Sans Condensed for body. -->
+    <FontAsset file="fonts/CooperHewitt-Bold.otf" name="CooperHewitt-Bold" id="0:900"/>
+    <FontAsset file="fonts/CooperHewitt-Semibold.otf" name="CooperHewitt-Semibold" id="0:901"/>
+    <FontAsset file="fonts/CooperHewitt-Medium.otf" name="CooperHewitt-Medium" id="0:902"/>
+    <FontAsset file="fonts/IBMPlexSans_Condensed-Regular.ttf" name="IBMPlexSansCondensed-Regular" id="0:903"/>
+    <FontAsset file="fonts/IBMPlexSans_Condensed-Medium.ttf" name="IBMPlexSansCondensed-Medium" id="0:904"/>
+
+    <!-- Modules first: a script can only require a module declared above it. -->
+    <ScriptAsset file="scripts/topics.luau" isModule="true" folderPath="scripts" name="topics" id="0:910"/>
+    <ScriptAsset file="scripts/rules.luau" isModule="true" folderPath="scripts" name="rules" id="0:911"/>
+    <ScriptAsset file="scripts/flow.luau" isModule="true" folderPath="scripts" name="flow" id="0:912"/>
+    <ScriptAsset file="scripts/spring.luau" isModule="true" folderPath="scripts" name="spring" id="0:913"/>
+
+    <ScriptAsset file="scripts/director.luau" folderPath="scripts" name="director" id="0:920"/>
+
+    <ScriptAsset file="tests/rules_test.luau" folderPath="tests" name="rules_test" id="0:930"/>
+    <ScriptAsset file="tests/flow_test.luau" folderPath="tests" name="flow_test" id="0:931"/>
+    <ScriptAsset file="tests/spring_test.luau" folderPath="tests" name="spring_test" id="0:932"/>
+
+    <ComponentAsset artboardId="0:200" name="Bubble"/>
+    <ComponentAsset artboardId="0:300" name="Slot"/>
+</Rive>

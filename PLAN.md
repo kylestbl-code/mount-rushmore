@@ -1,0 +1,103 @@
+# Mount Rushmore — plan
+
+A web game for kylestbl.com/mount-rushmore. Pick a topic, drag four answers onto the
+mountain, and the presidents judge you. Save the result as a postcard.
+
+Living document: updated as phases finish. Each phase starts only on Kyle's go-ahead.
+
+## Decisions so far
+
+- **One Rive file**, built locally with the Rive CLI, main artboard `Game`, view model `GameVM`.
+- **Rive does the fun parts**: mountain, presidents, bubbles, drag and drop, slots, postcard art.
+- **The web page does the plain parts**: topic dropdown, save dialog (name field, size
+  buttons, preview), PNG download. It talks to the game only through `GameVM`.
+- **Slots are equal.** Four unranked answers, not tied to a president.
+- **Reactions are random**, not tied to the answer: a weighted mix of nothing, small, big,
+  and multi-president bits. They can aim at the slot that was just filled.
+- **Desktop first.** The answer pool is wrapped rows of bubbles that scroll.
+- **Used bubbles leave the pool** and the row closes up; the X on a placed answer sends it back.
+- **Topics**: US States (50) first. Two more later, lists from Kyle.
+- **Look**: kylestbl.com/style — Cooper Hewitt headings, IBM Plex Sans Condensed body,
+  bubble colors `#FA9E58 #F9EA60 #FA6E64 #FA96C8`, page `#F8F2ED`, panels `#FFF0B3`,
+  ink `#1D1D1D`, 1px border, 26px radius, inset bottom shadow.
+- **Art**: `mount-rushmore-rig-v3.svg` (2000×1000), converted with `rive svg` and rigged by Claude,
+  refined by Kyle in the editor.
+
+## Structure
+
+The Rive project is the `game/` folder. Preview it with `rive game`.
+
+| Piece | File | Job |
+|---|---|---|
+| `Game` + `GameVM` | `game.rml`, `data.rml` | main artboard: heading, mountain, the slot and pool areas. `GameVM` holds `topicIndex` and `reset` (set by the page) and `topicTitle`, `filledCount`, `countLabel`, `isFull`, `answer1`–`answer4` (written by the game) |
+| Director | `scripts/director.luau` | layout script on `Game`: makes the Bubble and Slot instances, lays out the pool, runs drag and drop |
+| `Bubble` + `BubbleVM` | `bubble.rml` | component: `label`, and `state` (idle, hover, grabbed, overSlot, placed) driving its state machine |
+| `Slot` + `SlotVM` | `slot.rml` | component: `state` (empty, target, filled) driving its state machine; X to remove |
+| rules | `scripts/rules.luau` | place, swap, replace, remove, full |
+| flow | `scripts/flow.luau` | wrapping rows and scroll limits |
+| spring | `scripts/spring.luau` | the damped spring behind every bubble move |
+| topics | `scripts/topics.luau` | answer lists per topic |
+| tests | `tests/*_test.luau` | 33 cases, run with `rive game --test` |
+| fonts, scripts list | `assets.rml`, `fonts/` | |
+| `Mountain`, `President`, `Postcard` | later phases | |
+
+How it plays now: drag a bubble onto a slot, or click it to send it to the first empty
+slot. Drop on a taken slot to replace; drag between slots to swap. The X, or dragging a
+placed bubble back to the pool, removes it. Mouse wheel scrolls the pool.
+
+## Phases
+
+### 0 — Setup (done)
+Git repo, `rive create`, fonts and palette in, read the CLI docs for scripting, pointer
+events, components and data binding. **Done when:** an empty `Game` artboard previews with `rive .`.
+
+### 1 — Playable greybox (done)
+Plain boxes. 50 states in scrolling rows, four slots, drag to place, drag onto a filled slot
+to swap, X to remove, topic name, a grey mountain placeholder. Game rules covered by tests.
+**Done when:** Kyle can play a full round in the preview.
+
+### 2 — Feel (built, waiting on Kyle's playtest)
+Built so far: bubbles keep one of three colours; a placed bubble grows to become the answer
+box (20px corners, 25px label, X in its corner) and the empty slot shows again when it is
+dragged away; inner shadows on bubbles and the pool; spring motion for dragging (stretch
+along the direction of travel), landing (pop), returning home, and rows closing up; slots
+swell while a bubble is held over them. The feel numbers are the `FEEL_*`, `SCALE_*`,
+`POP_*` and `STRETCH_*` constants at the top of `scripts/director.luau`.
+
+Original scope:
+Bubble stretches as it is pulled out of its row, row closes up, slot reacts as the bubble
+hovers, satisfying snap into place, removed bubble pops back into its row. Styled to the site.
+**Done when:** dragging feels good to Kyle. This is the phase most likely to need rounds of feedback.
+
+### 3 — Presidents
+Import the SVG, build one `President` component rigged for eyes, lids, brows, mouth and head
+tilt, with idle blinks. Commit, then `rive push` so Kyle can adjust the rig in the editor.
+**Done when:** all four faces can be posed from their view models.
+
+### 4 — Reactions
+A library of reactions (glance between two, eyebrow raise, eyes down plus head shake,
+Roosevelt's "whoa", barely-a-blink, and more) and the picker that plays them on each answer.
+Decide here whether removing an answer gets a reaction.
+**Done when:** a round of four answers gets four varied reactions with no repeats.
+
+### 5 — Topics and postcard
+Topic switching resets the game. Filling four slots lights up the Save button. `Postcard`
+artboard with a few posed variations and two sizes.
+**Done when:** the postcard renders correctly for any four answers.
+
+### 6 — Web page
+Page with the embedded game, topic dropdown, save dialog and PNG download. Signed build
+(`--publish`), then into the Framer site with the nav link.
+**Done when:** it works at kylestbl.com/mount-rushmore.
+
+### 7 — Polish
+Push/pull loop: Kyle refines art, timing and sound in the editor; Claude handles the
+technical follow-ups. Always commit before a push or pull.
+
+## Risks to check early
+
+- **Signed builds on the web.** Scripts only run on the web from a `--publish` build, and that
+  build is watermarked unless the workspace is on the Cadet plan or higher.
+- **PNG export.** Assumed to be done by the page from the Rive canvas; confirmed in phase 5/6.
+- **Framer embed.** Needs a code component that loads the `.riv` and reaches `GameVM`.
+- **Push/pull has no conflict resolution.** One side works at a time; pull overwrites local files.

@@ -1,0 +1,756 @@
+--!strict
+-- Director: assembles and runs the game on the Game artboard.
+--
+-- It makes one Bubble instance per answer and four Slot instances, lays the
+-- pool out in wrapping rows, and runs drag and drop. The rules live in `rules`,
+-- the row layout in `flow`, the answer lists in `topics`. How a bubble or slot
+-- *looks* in each state belongs to its own artboard: this script only sets
+-- BubbleVM.state and SlotVM.state.
+
+local Rules = require('scripts/rules')
+local Flow = require('scripts/flow')
+local Topics = require('scripts/topics')
+local Spring = require('scripts/spring')
+
+-- Sizes. Bubble and slot heights match their artboards.
+local SLOT_COUNT = 4
+local SLOT_W = 250
+local SLOT_H = 90
+local SLOT_GAP = 16
+-- A placed bubble grows to fill its slot exactly, so it becomes the answer box.
+-- The empty slot stays underneath and shows again when the bubble is dragged away.
+local REMOVE_ZONE = 40 -- the top right corner of a placed bubble, where the X is
+local BUBBLE_H = 44
+local BUBBLE_PAD = 20 -- space either side of a bubble's label
+local BUBBLE_FONT_SIZE = 20
+local POOL_PAD = 20 -- matches the PoolArea padding in game.rml
+local POOL_GAP_X = 10
+local POOL_GAP_Y = 10
+local CLICK_SLOP = 6 -- a press that moves less than this is a click, not a drag
+local SLOT_REACH = 14 -- how far outside a slot a drop still counts
+
+-- How things move. Each is a spring: see scripts/spring.luau. Lower damping
+-- means more bounce. These are the numbers to tune for feel.
+local FEEL_DRAG: Spring.Feel = { stiffness = 520, damping = 30 } -- held bubble chasing the pointer
+local FEEL_FLY: Spring.Feel = { stiffness = 260, damping = 21 } -- dropping into a slot, flying home
+local FEEL_ROW: Spring.Feel = { stiffness = 230, damping = 26 } -- pool rows closing up and reopening
+local FEEL_SIZE: Spring.Feel = { stiffness = 320, damping = 19 } -- growing into a slot, shrinking out
+local FEEL_SCALE: Spring.Feel = { stiffness = 420, damping = 18 } -- hover, grab and landing pops
+local SCALE_HOVER = 1.04
+local SCALE_GRABBED = 1.1
+local SCALE_SLOT_TARGET = 1.06 -- a slot swells while a bubble is held over it
+local POP_LAND = 2.4 -- scale kick when a bubble lands in a slot
+local POP_HOME = -2.2 -- scale kick when a bubble is sent back to the pool
+local POP_SLOT = 1.6 -- scale kick a slot gets when something lands in it
+-- A moving bubble stretches along its direction of travel.
+local STRETCH_PER_SPEED = 1 / 2600
+local STRETCH_MAX = 0.22
+local STRETCH_SQUASH = 0.5 -- how much it thins the other way as it stretches
+
+-- Each bubble gets one of these and keeps it: yellow, orange, pink.
+local BUBBLE_COLORS = {
+    Color.rgb(249, 234, 96),
+    Color.rgb(250, 158, 88),
+    Color.rgb(250, 150, 200),
+}
+
+type Rect = { x: number, y: number, w: number, h: number }
+
+type Bubble = {
+    answer: number,
+    art: Artboard<Data.BubbleVM>,
+    vm: ViewModel,
+    look: string,
+    -- w is the width that fits the label; cw and ch are the size right now,
+    -- which grows to fill a slot when the bubble is placed.
+    w: number,
+    cw: number,
+    ch: number,
+    x: number,
+    y: number,
+    tx: number,
+    ty: number,
+    -- Velocities of position and size, and a scale that pops on hover and landing.
+    vx: number,
+    vy: number,
+    vw: number,
+    vh: number,
+    scale: number,
+    vscale: number,
+    -- How much of the speed stretch applies right now, 0 to 1.
+    stretch: number,
+    -- True while travelling back to the pool, so it draws above the pool's clip.
+    flying: boolean,
+}
+
+type SlotView = {
+    art: Artboard<Data.SlotVM>,
+    vm: ViewModel,
+    look: string,
+    x: number,
+    y: number,
+    scale: number,
+    vscale: number,
+}
+
+type Director = {
+    bubble: Input<Artboard<Data.BubbleVM>>,
+    slot: Input<Artboard<Data.SlotVM>>,
+
+    context: Context?,
+    artboard: ArtboardView?,
+    vm: ViewModel?,
+    font: Font?,
+    ready: boolean,
+    size: Vector,
+
+    game: Rules.Game?,
+    topicIndex: number,
+    bubbles: { Bubble },
+    slots: { SlotView },
+    slotArea: Rect,
+    poolArea: Rect,
+    scroll: number,
+    contentHeight: number,
+    snap: boolean,
+
+    drag: Bubble?,
+    -- Where on the bubble it was grabbed, as a fraction of its size, so the
+    -- grab point holds while the bubble changes size.
+    dragOffset: Vector,
+    dragStart: Vector,
+    pointer: Vector,
+    dragMoved: boolean,
+    hoverSlot: number,
+    hoverBubble: Bubble?,
+
+    clip: Path,
+    thumb: Path,
+    thumbPaint: Paint,
+}
+
+local function inRect(p: Vector, r: Rect, grow: number): boolean
+    return p.x >= r.x - grow and p.x <= r.x + r.w + grow and p.y >= r.y - grow and p.y <= r.y + r.h + grow
+end
+
+local function setEnum(vm: ViewModel, name: string, value: string)
+    local property = vm:getEnum(name)
+    if property then
+        property.value = value
+    end
+end
+
+local function setString(vm: ViewModel, name: string, value: string)
+    local property = vm:getString(name)
+    if property then
+        property.value = value
+    end
+end
+
+local function measureLabel(self: Director, label: string): number
+    local font = self.font
+    if font == nil then
+        return #label * 11
+    end
+    local text = Text.new()
+    text.sizing = 'autoWidth'
+    text.wrap = 'noWrap'
+    text:append(label, { font = font, size = BUBBLE_FONT_SIZE })
+    local min, max = text:bounds()
+    return max.x - min.x
+end
+
+-- Where the markup put the two areas this script fills.
+local function readAreas(self: Director)
+    local artboard = self.artboard
+    if artboard == nil then
+        return
+    end
+    local slotNode = artboard:node('SlotArea')
+    if slotNode then
+        local min, max = slotNode:worldBounds()
+        self.slotArea = { x = min.x, y = min.y, w = max.x - min.x, h = max.y - min.y }
+    end
+    local poolNode = artboard:node('PoolArea')
+    if poolNode then
+        local min, max = poolNode:worldBounds()
+        self.poolArea = { x = min.x, y = min.y, w = max.x - min.x, h = max.y - min.y }
+    end
+end
+
+local function slotRect(self: Director, index: number): Rect
+    local total = SLOT_COUNT * SLOT_W + (SLOT_COUNT - 1) * SLOT_GAP
+    local left = self.slotArea.x + (self.slotArea.w - total) / 2
+    return {
+        x = left + (index - 1) * (SLOT_W + SLOT_GAP),
+        y = self.slotArea.y + (self.slotArea.h - SLOT_H) / 2,
+        w = SLOT_W,
+        h = SLOT_H,
+    }
+end
+
+local function poolView(self: Director): Rect
+    return {
+        x = self.poolArea.x + POOL_PAD,
+        y = self.poolArea.y + POOL_PAD,
+        w = self.poolArea.w - POOL_PAD * 2,
+        h = self.poolArea.h - POOL_PAD * 2,
+    }
+end
+
+-- Works out where every bubble should be. Bubbles ease towards these targets
+-- in `advance`, which is what makes a row close up when a bubble leaves it.
+local function layout(self: Director)
+    local game = self.game
+    if game == nil then
+        return
+    end
+    for i, slot in self.slots do
+        local rect = slotRect(self, i)
+        slot.x = rect.x
+        slot.y = rect.y
+    end
+
+    local view = poolView(self)
+    -- A bubble being dragged has left its row, so the row closes up behind it.
+    local lifted = if self.drag ~= nil and self.dragMoved then self.drag.answer else 0
+    local pool: { number } = {}
+    for _, answer in Rules.pool(game) do
+        if answer ~= lifted then
+            pool[#pool + 1] = answer
+        end
+    end
+    local widths: { number } = {}
+    for i, answer in pool do
+        widths[i] = self.bubbles[answer].w
+    end
+    local flow = Flow.wrap(widths, view.w, BUBBLE_H, POOL_GAP_X, POOL_GAP_Y)
+    self.contentHeight = flow.height
+    self.scroll = Flow.clampScroll(self.scroll, flow.height, view.h)
+    for i, answer in pool do
+        local bubble = self.bubbles[answer]
+        bubble.tx = view.x + flow.placements[i].x
+        bubble.ty = view.y + flow.placements[i].y - self.scroll
+    end
+
+    for i, answer in game.slots do
+        if answer ~= 0 then
+            local bubble = self.bubbles[answer]
+            local rect = slotRect(self, i)
+            bubble.tx = rect.x
+            bubble.ty = rect.y
+        end
+    end
+end
+
+-- Tells the page, and the markup bound to GameVM, what the board holds.
+local function publish(self: Director)
+    local game = self.game
+    local vm = self.vm
+    if game == nil or vm == nil then
+        return
+    end
+    local filled = Rules.filled(game)
+    local count = vm:getNumber('filledCount')
+    if count then
+        count.value = filled
+    end
+    local full = vm:getBoolean('isFull')
+    if full then
+        full.value = Rules.isFull(game)
+    end
+    setString(vm, 'countLabel', string.format('%d / %d', filled, SLOT_COUNT))
+    for i = 1, SLOT_COUNT do
+        local answer = game.slots[i]
+        setString(vm, 'answer' .. i, if answer ~= 0 then game.answers[answer] else '')
+    end
+end
+
+local function newGame(self: Director, topicIndex: number)
+    local topic = Topics.get(topicIndex)
+    self.topicIndex = topicIndex
+    self.game = Rules.new(topic.answers, SLOT_COUNT)
+    self.bubbles = {}
+    self.scroll = 0
+    self.drag = nil
+    self.hoverSlot = 0
+    self.hoverBubble = nil
+    self.snap = true
+
+    for i, label in topic.answers do
+        local vm = Data.BubbleVM.new()
+        setString(vm, 'label', label)
+        local color = vm:getColor('color')
+        if color then
+            color.value = BUBBLE_COLORS[(i - 1) % #BUBBLE_COLORS + 1]
+        end
+        local art = self.bubble:instance(vm)
+        local width = math.ceil(measureLabel(self, label)) + BUBBLE_PAD * 2
+        art.width = width
+        art.height = BUBBLE_H
+        art:advance(0)
+        self.bubbles[i] = {
+            answer = i,
+            art = art,
+            vm = vm,
+            look = 'idle',
+            w = width,
+            cw = width,
+            ch = BUBBLE_H,
+            x = 0,
+            y = 0,
+            tx = 0,
+            ty = 0,
+            vx = 0,
+            vy = 0,
+            vw = 0,
+            vh = 0,
+            scale = 1,
+            vscale = 0,
+            stretch = 0,
+            flying = false,
+        }
+    end
+
+    local vm = self.vm
+    if vm then
+        setString(vm, 'topicTitle', topic.title)
+    end
+    publish(self)
+end
+
+function init(self: Director, context: Context): boolean
+    -- The first init runs before the view model is bound, on an instance that
+    -- is thrown away. Wait for the real one.
+    local vm = context:viewModel()
+    if vm == nil then
+        return true
+    end
+    self.context = context
+    self.vm = vm
+    self.artboard = context:artboard()
+    self.font = context:font('CooperHewitt-Semibold')
+
+    for i = 1, SLOT_COUNT do
+        local slotVm = Data.SlotVM.new()
+        local art = self.slot:instance(slotVm)
+        art.width = SLOT_W
+        art.height = SLOT_H
+        art:advance(0)
+        self.slots[i] = { art = art, vm = slotVm, look = 'empty', x = 0, y = 0, scale = 1, vscale = 0 }
+    end
+
+    local topicIndex = vm:getNumber('topicIndex')
+    newGame(self, if topicIndex then topicIndex.value else 1)
+
+    if topicIndex then
+        topicIndex:addListener(function()
+            if topicIndex.value ~= self.topicIndex then
+                newGame(self, topicIndex.value)
+                context:markNeedsUpdate()
+            end
+        end)
+    end
+    local reset = vm:getTrigger('reset')
+    if reset then
+        reset:addListener(function()
+            newGame(self, self.topicIndex)
+            context:markNeedsUpdate()
+        end)
+    end
+
+    self.ready = true
+    return true
+end
+
+function resize(self: Director, size: Vector, scale: number)
+    self.size = size
+end
+
+local function setLook(vm: ViewModel, current: string, wanted: string): string
+    if current ~= wanted then
+        setEnum(vm, 'state', wanted)
+    end
+    return wanted
+end
+
+function advance(self: Director, seconds: number): boolean
+    local game = self.game
+    if not self.ready or game == nil then
+        return true
+    end
+    readAreas(self)
+    layout(self)
+
+    local drag = self.drag
+    local dragging = drag ~= nil and self.dragMoved
+    local snap = self.snap
+    self.snap = false
+
+    for _, bubble in self.bubbles do
+        local placed = Rules.slotOf(game, bubble.answer) ~= 0
+        local held = bubble == drag and dragging
+        local wanted = 'idle'
+        if held then
+            wanted = if self.hoverSlot ~= 0 then 'overSlot' else 'grabbed'
+        elseif placed then
+            wanted = 'placed'
+        elseif bubble == self.hoverBubble or bubble == drag then
+            wanted = 'hover'
+        end
+        bubble.look = setLook(bubble.vm, bubble.look, wanted)
+
+        -- Size. A bubble grows once it is dropped in a slot, never while held.
+        local big = placed and not held
+        local wantW = if big then SLOT_W else bubble.w
+        local wantH = if big then SLOT_H else BUBBLE_H
+        local wantScale = if held then SCALE_GRABBED elseif wanted == 'hover' then SCALE_HOVER else 1
+        -- Only a bubble in the hand stretches fully; one flying home stretches a
+        -- little; one landing in a slot does not, so the landing reads as a pop.
+        bubble.stretch = if held then 1 elseif bubble.flying and not placed then 0.4 else 0
+
+        -- Position is sprung by the bubble's centre, so it grows and shrinks
+        -- evenly about its middle wherever it was dropped.
+        local wantCx = if held then self.pointer.x + (0.5 - self.dragOffset.x) * bubble.cw else bubble.tx + wantW / 2
+        local wantCy = if held then self.pointer.y + (0.5 - self.dragOffset.y) * bubble.ch else bubble.ty + wantH / 2
+
+        if snap then
+            -- A new game: everything starts in place, at rest.
+            bubble.x, bubble.y, bubble.vx, bubble.vy = wantCx - wantW / 2, wantCy - wantH / 2, 0, 0
+            bubble.cw, bubble.ch, bubble.vw, bubble.vh = wantW, wantH, 0, 0
+            bubble.scale, bubble.vscale = 1, 0
+            bubble.art.width = wantW
+            bubble.art.height = wantH
+        else
+            local cx = bubble.x + bubble.cw / 2
+            local cy = bubble.y + bubble.ch / 2
+            if bubble.cw ~= wantW or bubble.ch ~= wantH or bubble.vw ~= 0 or bubble.vh ~= 0 then
+                bubble.cw, bubble.vw = Spring.step(bubble.cw, bubble.vw, wantW, FEEL_SIZE, seconds)
+                bubble.ch, bubble.vh = Spring.step(bubble.ch, bubble.vh, wantH, FEEL_SIZE, seconds)
+                if Spring.settled(bubble.cw, bubble.vw, wantW, 0.2, 2) and Spring.settled(bubble.ch, bubble.vh, wantH, 0.2, 2) then
+                    bubble.cw, bubble.ch, bubble.vw, bubble.vh = wantW, wantH, 0, 0
+                end
+                bubble.art.width = math.max(1, bubble.cw)
+                bubble.art.height = math.max(1, bubble.ch)
+            end
+
+            local feel = if held then FEEL_DRAG elseif placed or bubble.flying then FEEL_FLY else FEEL_ROW
+            cx, bubble.vx = Spring.step(cx, bubble.vx, wantCx, feel, seconds)
+            cy, bubble.vy = Spring.step(cy, bubble.vy, wantCy, feel, seconds)
+            if bubble.flying and Spring.settled(cx, bubble.vx, wantCx, 1, 30) and Spring.settled(cy, bubble.vy, wantCy, 1, 30) then
+                bubble.flying = false
+            end
+            bubble.x = cx - bubble.cw / 2
+            bubble.y = cy - bubble.ch / 2
+
+            bubble.scale, bubble.vscale = Spring.step(bubble.scale, bubble.vscale, wantScale, FEEL_SCALE, seconds)
+        end
+        bubble.art:advance(seconds)
+    end
+
+    for i, slot in self.slots do
+        local wanted = if game.slots[i] ~= 0 then 'filled' else 'empty'
+        if dragging and self.hoverSlot == i then
+            wanted = 'target'
+        end
+        slot.look = setLook(slot.vm, slot.look, wanted)
+        local wantScale = if wanted == 'target' then SCALE_SLOT_TARGET else 1
+        slot.scale, slot.vscale = Spring.step(slot.scale, slot.vscale, wantScale, FEEL_SCALE, seconds)
+        slot.art:advance(seconds)
+    end
+    return true
+end
+
+-- Draws an instance scaled about its centre.
+local function drawScaled(renderer: Renderer, x: number, y: number, w: number, h: number, scale: number, art: Artboard<any>)
+    renderer:save()
+    renderer:transform(Mat2D.withTranslation(x + w / 2, y + h / 2))
+    renderer:transform(Mat2D.withScale(scale, scale))
+    renderer:transform(Mat2D.withTranslation(-w / 2, -h / 2))
+    art:draw(renderer)
+    renderer:restore()
+end
+
+-- Draws a bubble with its pop scale, stretched by how fast it is moving. The
+-- stretch is worked out separately for sideways and up-and-down speed and only
+-- ever scales width and height, so the bubble never skews or looks rotated.
+local function drawBubble(renderer: Renderer, bubble: Bubble)
+    local alongX = math.min(math.abs(bubble.vx) * STRETCH_PER_SPEED, STRETCH_MAX) * bubble.stretch
+    local alongY = math.min(math.abs(bubble.vy) * STRETCH_PER_SPEED, STRETCH_MAX) * bubble.stretch
+    local scale = math.max(0.2, bubble.scale)
+    renderer:save()
+    renderer:transform(Mat2D.withTranslation(bubble.x + bubble.cw / 2, bubble.y + bubble.ch / 2))
+    renderer:transform(Mat2D.withScale(
+        scale * (1 + alongX - alongY * STRETCH_SQUASH),
+        scale * (1 + alongY - alongX * STRETCH_SQUASH)
+    ))
+    renderer:transform(Mat2D.withTranslation(-bubble.cw / 2, -bubble.ch / 2))
+    bubble.art:draw(renderer)
+    renderer:restore()
+end
+
+function draw(self: Director, renderer: Renderer)
+    local game = self.game
+    if not self.ready or game == nil then
+        return
+    end
+    for _, slot in self.slots do
+        drawScaled(renderer, slot.x, slot.y, SLOT_W, SLOT_H, slot.scale, slot.art)
+    end
+
+    -- Pool bubbles are clipped to the pool so scrolled rows disappear at its edge.
+    local view = poolView(self)
+    local clip = self.clip
+    clip:reset()
+    clip:moveTo(Vector.xy(view.x - 4, view.y - 4))
+    clip:lineTo(Vector.xy(view.x + view.w + 4, view.y - 4))
+    clip:lineTo(Vector.xy(view.x + view.w + 4, view.y + view.h + 4))
+    clip:lineTo(Vector.xy(view.x - 4, view.y + view.h + 4))
+    clip:close()
+    renderer:save()
+    renderer:clipPath(clip)
+    for _, bubble in self.bubbles do
+        local inPool = Rules.slotOf(game, bubble.answer) == 0
+        if inPool and not bubble.flying and bubble ~= self.drag then
+            if bubble.y + bubble.ch >= view.y - 4 and bubble.y <= view.y + view.h + 4 then
+                drawBubble(renderer, bubble)
+            end
+        end
+    end
+    renderer:restore()
+
+    -- A scroll thumb, only when there is more than fits.
+    local maxScroll = Flow.maxScroll(self.contentHeight, view.h)
+    if maxScroll > 0 then
+        local track = view.h
+        local length = math.max(30, track * view.h / self.contentHeight)
+        local top = view.y + (track - length) * (self.scroll / maxScroll)
+        local x = self.poolArea.x + self.poolArea.w - 12
+        local thumb = self.thumb
+        thumb:reset()
+        thumb:moveTo(Vector.xy(x, top))
+        thumb:lineTo(Vector.xy(x, top + length))
+        renderer:drawPath(thumb, self.thumbPaint)
+    end
+
+    -- Placed bubbles and ones on their way home draw above the pool.
+    for _, bubble in self.bubbles do
+        local inPool = Rules.slotOf(game, bubble.answer) == 0
+        if (not inPool or bubble.flying) and bubble ~= self.drag then
+            drawBubble(renderer, bubble)
+        end
+    end
+    local drag = self.drag
+    if drag then
+        drawBubble(renderer, drag)
+    end
+end
+
+-- The bubble under a point. Pool bubbles only count inside the pool.
+local function bubbleAt(self: Director, p: Vector): Bubble?
+    local game = self.game
+    if game == nil then
+        return nil
+    end
+    local view = poolView(self)
+    for _, bubble in self.bubbles do
+        local rect = { x = bubble.x, y = bubble.y, w = bubble.cw, h = bubble.ch }
+        if inRect(p, rect, 0) then
+            local inPool = Rules.slotOf(game, bubble.answer) == 0
+            if not inPool or inRect(p, view, 4) then
+                return bubble
+            end
+        end
+    end
+    return nil
+end
+
+local function slotAt(self: Director, p: Vector): number
+    for i = 1, SLOT_COUNT do
+        if inRect(p, slotRect(self, i), SLOT_REACH) then
+            return i
+        end
+    end
+    return 0
+end
+
+-- Sends whatever just left a slot back to the pool, flying above its clip.
+local function sendHome(self: Director, answer: number)
+    if answer ~= 0 then
+        self.bubbles[answer].flying = true
+        self.bubbles[answer].vscale = POP_HOME
+    end
+end
+
+function pointerDown(self: Director, event: PointerEvent)
+    local game = self.game
+    if not self.ready or game == nil then
+        return
+    end
+    local p = event.position
+
+    -- The X in the top right corner of a placed bubble removes it.
+    for i = 1, SLOT_COUNT do
+        local answer = game.slots[i]
+        if answer ~= 0 then
+            local placed = self.bubbles[answer]
+            local zone = { x = placed.x + placed.cw - REMOVE_ZONE, y = placed.y, w = REMOVE_ZONE, h = REMOVE_ZONE }
+            if inRect(p, zone, 0) then
+                sendHome(self, Rules.remove(game, i))
+                -- It is flying away from the pointer, so it is no longer hovered.
+                self.hoverBubble = nil
+                publish(self)
+                event:hit()
+                return
+            end
+        end
+    end
+
+    local bubble = bubbleAt(self, p)
+    if bubble then
+        self.drag = bubble
+        self.dragOffset = Vector.xy((p.x - bubble.x) / bubble.cw, (p.y - bubble.y) / bubble.ch)
+        self.pointer = p
+        self.dragStart = p
+        self.dragMoved = false
+        self.hoverSlot = 0
+        event:hit()
+    end
+end
+
+function pointerMove(self: Director, event: PointerEvent)
+    if not self.ready then
+        return
+    end
+    local p = event.position
+    local drag = self.drag
+    if drag == nil then
+        self.hoverBubble = bubbleAt(self, p)
+        return
+    end
+    if not self.dragMoved then
+        local dx = p.x - self.dragStart.x
+        local dy = p.y - self.dragStart.y
+        if dx * dx + dy * dy > CLICK_SLOP * CLICK_SLOP then
+            self.dragMoved = true
+        end
+    end
+    if self.dragMoved then
+        self.pointer = p
+        self.hoverSlot = slotAt(self, p)
+    end
+    event:hit()
+end
+
+function pointerUp(self: Director, event: PointerEvent)
+    local game = self.game
+    local drag = self.drag
+    if not self.ready or game == nil or drag == nil then
+        return
+    end
+    local p = event.position
+    local from = Rules.slotOf(game, drag.answer)
+
+    if not self.dragMoved then
+        -- A click on a pool bubble drops it into the first empty slot.
+        local empty = Rules.firstEmpty(game)
+        if from == 0 and empty ~= 0 then
+            Rules.place(game, drag.answer, empty)
+            drag.vscale = POP_LAND
+            self.slots[empty].vscale = POP_SLOT
+        end
+    else
+        local slot = slotAt(self, p)
+        if slot ~= 0 then
+            sendHome(self, Rules.place(game, drag.answer, slot))
+            drag.vscale = POP_LAND
+            self.slots[slot].vscale = POP_SLOT
+        elseif from ~= 0 and inRect(p, self.poolArea, 0) then
+            -- A placed bubble dropped back on the pool is removed.
+            Rules.remove(game, from)
+            drag.flying = true
+            drag.vscale = POP_HOME
+        elseif from == 0 then
+            drag.flying = true
+        end
+    end
+
+    self.drag = nil
+    self.dragMoved = false
+    self.hoverSlot = 0
+    self.hoverBubble = nil
+    publish(self)
+    event:hit()
+end
+
+function pointerExit(self: Director, event: PointerEvent)
+    self.hoverBubble = nil
+end
+
+function pointerScroll(self: Director, event: ScrollEvent)
+    if not self.ready then
+        return
+    end
+    if inRect(event.position, self.poolArea, 0) then
+        local view = poolView(self)
+        local before = self.scroll
+        self.scroll = Flow.clampScroll(self.scroll - event.delta.y, self.contentHeight, view.h)
+        -- Move pool bubbles with the scroll right away rather than easing to it.
+        local moved = self.scroll - before
+        local game = self.game
+        if game and moved ~= 0 then
+            for _, bubble in self.bubbles do
+                if Rules.slotOf(game, bubble.answer) == 0 and bubble ~= self.drag and not bubble.flying then
+                    bubble.y -= moved
+                end
+            end
+        end
+        event:hit()
+    end
+end
+
+return function(context: Context): Layout<Director>
+    return {
+        bubble = late(),
+        slot = late(),
+
+        context = nil,
+        artboard = nil,
+        vm = nil,
+        font = nil,
+        ready = false,
+        size = Vector.xy(1280, 860),
+
+        game = nil,
+        topicIndex = 1,
+        bubbles = {},
+        slots = {},
+        slotArea = { x = 40, y = 470, w = 1200, h = 60 },
+        poolArea = { x = 40, y = 546, w = 1200, h = 290 },
+        scroll = 0,
+        contentHeight = 0,
+        snap = true,
+
+        drag = nil,
+        dragOffset = Vector.xy(0, 0),
+        dragStart = Vector.xy(0, 0),
+        pointer = Vector.xy(0, 0),
+        dragMoved = false,
+        hoverSlot = 0,
+        hoverBubble = nil,
+
+        clip = Path.new(),
+        thumb = Path.new(),
+        thumbPaint = Paint.with({ style = 'stroke', thickness = 4, cap = 'round', color = Color.rgba(29, 29, 29, 90) }),
+
+        init = init,
+        resize = resize,
+        advance = advance,
+        draw = draw,
+        pointerDown = pointerDown,
+        pointerMove = pointerMove,
+        pointerUp = pointerUp,
+        pointerExit = pointerExit,
+        pointerScroll = pointerScroll,
+    }
+end

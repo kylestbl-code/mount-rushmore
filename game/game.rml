@@ -1,0 +1,155 @@
+<Rive version="1" kind="fragment">
+    <!-- Game: the main artboard. Markup lays out the fixed parts (heading,
+         mountain, and the two areas the director script fills). The Director
+         script sits in an overlay covering the whole artboard, makes the Bubble
+         and Slot instances, and runs drag and drop. -->
+    <Artboard defaultStateMachineId="0:7" viewModelId="0:140" viewModelInstanceId="0:141" clip="true"
+              x="0" y="0" width="1280" height="860" styleId="0:5" name="Game" id="0:2">
+        <LayoutComponentStyle name="Game Artboard Style" id="0:5"/>
+        <Fill name="Background">
+            <SolidColor colorValue="FFF8F2ED" name="Color"/>
+        </Fill>
+
+        <!-- Declared first so it paints on top: dragged bubbles must cover everything. -->
+        <LayoutComponent clip="false" width="100" height="100" styleId="0:61" name="Director Overlay" id="0:60">
+            <LayoutComponentStyle positionTypeValue="absolute"
+                                  positionLeft="0" positionLeftUnitsValue="points"
+                                  positionTop="0" positionTopUnitsValue="points"
+                                  layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                  widthUnitsValue="percent" heightUnitsValue="percent"
+                                  name="Director Overlay Style" id="0:61"/>
+            <ScriptedLayout scriptAssetId="0:920" name="Director" id="0:62">
+                <ScriptInputArtboard artboardId="0:200" name="bubble" id="0:63"/>
+                <ScriptInputArtboard artboardId="0:300" name="slot" id="0:64"/>
+            </ScriptedLayout>
+        </LayoutComponent>
+
+        <LayoutComponent clip="false" styleId="0:11" name="Root" id="0:10">
+            <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                  flexDirectionValue="column" layoutAlignmentType="topCenter"
+                                  paddingLeft="40" paddingRight="40" paddingTop="24" paddingBottom="24"
+                                  gapVertical="16"
+                                  name="Root Style" id="0:11"/>
+
+            <!-- Heading: "Mount Rushmore of <topic>" and the count. -->
+            <LayoutComponent clip="false" styleId="0:21" name="Header" id="0:20">
+                <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="hug"
+                                      flexDirectionValue="row" layoutAlignmentType="spaceBetweenCenter"
+                                      name="Header Style" id="0:21"/>
+                <LayoutComponent clip="false" styleId="0:23" name="Title" id="0:22">
+                    <LayoutComponentStyle layoutWidthScaleType="hug" layoutHeightScaleType="hug"
+                                          flexDirectionValue="row" layoutAlignmentType="bottomLeft"
+                                          gapHorizontal="10"
+                                          name="Title Style" id="0:23"/>
+                    <Text sizingValue="autoWidth" name="Title Lead" id="0:24">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Title Lead Layout"/>
+                        <TextStylePaint fontSize="30" fontAssetId="0:902" name="Title Lead Style" id="0:25">
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:25" text="Mount Rushmore of" name="Run"/>
+                    </Text>
+                    <Text sizingValue="autoWidth" name="Topic" id="0:26">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Topic Layout"/>
+                        <TextStylePaint fontSize="30" fontAssetId="0:900" name="Topic Style" id="0:27">
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:27" text="Topic" name="Run">
+                            <DataBindContext sourcePathIds="0:140-0:144" propertyKey="268"/>
+                        </TextValueRun>
+                    </Text>
+                </LayoutComponent>
+                <Text sizingValue="autoWidth" name="Count" id="0:28">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Count Layout"/>
+                    <TextStylePaint fontSize="22" fontAssetId="0:901" name="Count Style" id="0:29">
+                        <Fill name="Fill">
+                            <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                        </Fill>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:29" text="0 / 4" name="Run">
+                        <DataBindContext sourcePathIds="0:140-0:146" propertyKey="268"/>
+                    </TextValueRun>
+                </Text>
+            </LayoutComponent>
+
+            <!-- Mountain placeholder. Phase 3 replaces this with the rigged presidents. -->
+            <LayoutComponent clip="false" width="700" height="350" styleId="0:31" name="Mountain" id="0:30">
+                <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
+                                      flexDirectionValue="row" layoutAlignmentType="center"
+                                      gapHorizontal="24"
+                                      cornerRadiusTL="26" cornerRadiusTR="26" cornerRadiusBL="26" cornerRadiusBR="26"
+                                      name="Mountain Style" id="0:31"/>
+                <Shape name="Washington" id="0:32">
+                    <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" width="130" height="190" name="Washington Layout"/>
+                    <Ellipse width="130" height="190" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFBDB1A6" name="Color"/></Fill>
+                    <Stroke thickness="1" name="Border"><SolidColor colorValue="FF1D1D1D" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Jefferson" id="0:33">
+                    <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" width="130" height="190" name="Jefferson Layout"/>
+                    <Ellipse width="130" height="190" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFBDB1A6" name="Color"/></Fill>
+                    <Stroke thickness="1" name="Border"><SolidColor colorValue="FF1D1D1D" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Roosevelt" id="0:34">
+                    <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" width="130" height="190" name="Roosevelt Layout"/>
+                    <Ellipse width="130" height="190" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFBDB1A6" name="Color"/></Fill>
+                    <Stroke thickness="1" name="Border"><SolidColor colorValue="FF1D1D1D" name="Color"/></Stroke>
+                </Shape>
+                <Shape name="Lincoln" id="0:35">
+                    <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" width="130" height="190" name="Lincoln Layout"/>
+                    <Ellipse width="130" height="190" name="Path"/>
+                    <Fill name="Fill"><SolidColor colorValue="FFBDB1A6" name="Color"/></Fill>
+                    <Stroke thickness="1" name="Border"><SolidColor colorValue="FF1D1D1D" name="Color"/></Stroke>
+                </Shape>
+                <Stroke thickness="1" name="Border">
+                    <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                </Stroke>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFDCCFC5" name="Color"/>
+                </Fill>
+            </LayoutComponent>
+
+            <!-- The director draws the four Slot instances inside this box. -->
+            <LayoutComponent clip="false" height="90" styleId="0:41" name="SlotArea" id="0:40">
+                <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fixed"
+                                      name="SlotArea Style" id="0:41"/>
+            </LayoutComponent>
+
+            <!-- The director draws the scrolling answer pool inside this box. -->
+            <LayoutComponent clip="false" styleId="0:51" name="PoolArea" id="0:50">
+                <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fill"
+                                      paddingLeft="20" paddingRight="20" paddingTop="20" paddingBottom="20"
+                                      cornerRadiusTL="26" cornerRadiusTR="26" cornerRadiusBL="26" cornerRadiusBR="26"
+                                      name="PoolArea Style" id="0:51"/>
+                <Fill name="Fill">
+                    <SolidColor colorValue="FFFFF0B3" name="Color"/>
+                </Fill>
+                <Fill fillRule="clockwise" name="Inner Shadow">
+                    <SolidColor colorValue="33A02800" name="Color"/>
+                    <Feather inner="true" strength="0" offsetY="-8" name="Feather"/>
+                </Fill>
+                <Stroke thickness="1" name="Border">
+                    <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                </Stroke>
+            </LayoutComponent>
+        </LayoutComponent>
+
+        <StateMachine name="Game States" id="0:7">
+            <StateMachineLayer name="Layer 1" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+                <AnimationState x="200" y="0" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <LinearAnimation duration="60" name="Idle" id="0:6"/>
+    </Artboard>
+</Rive>
