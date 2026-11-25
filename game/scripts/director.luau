@@ -579,6 +579,10 @@ end
 -- Has one or two presidents react to an answer landing. A placeholder for
 -- phase 4, which will choose who reacts and how.
 local function reactToLanding(self: Director)
+    local acting = if self.vm then self.vm:getBoolean('idleActing') else nil
+    if acting ~= nil and not acting.value then
+        return
+    end
     local count = if math.random() < 0.6 then 1 else 2
     for _, index in Faces.pick(#self.gazes, count, { math.random(), math.random() }) do
         local gaze = self.gazes[index]
@@ -615,6 +619,11 @@ local function updateGaze(self: Director, seconds: number)
     end
 
     local watching = self.cursorInside
+    -- GameVM.idleActing = false keeps every president looking straight ahead.
+    local acting = if self.vm then self.vm:getBoolean('idleActing') else nil
+    if acting ~= nil and not acting.value then
+        watching = false
+    end
     local targetX, targetY = self.cursor.x, self.cursor.y
     local held = self.drag
     if held ~= nil and self.dragMoved then

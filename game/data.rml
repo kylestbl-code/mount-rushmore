@@ -96,6 +96,9 @@
         <ViewModelPropertyString name="answer4" id="0:151"/>
         <!-- The presidents. The game moves their eyes through this. -->
         <ViewModelPropertyViewModel viewModelReferenceId="0:160" name="mountain" id="0:152"/>
+        <!-- Set false to stop the presidents' eyes following the mouse, and to stop
+             them reacting to answers: for reviewing one animation at a time. -->
+        <ViewModelPropertyBoolean name="idleActing" id="0:153"/>
         <ViewModelInstance exports="true" name="Default" id="0:141">
             <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:142"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:143"/>
@@ -108,6 +111,7 @@
             <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:150"/>
             <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:151"/>
             <ViewModelInstanceViewModel propertyValue="0:165" viewModelPropertyId="0:152"/>
+            <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:153"/>
         </ViewModelInstance>
     </ViewModel>
 </Rive>
