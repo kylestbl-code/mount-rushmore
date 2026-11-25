@@ -49,8 +49,8 @@ We work through these one at a time; the Status column tracks where each one is.
 | – | Idle | Blinks twice per loop, well apart | 8.1s loop | First pass |
 | 1 | Brow Raise | Left brow lifts and tilts, right brow lowers; left eye opens wider, right narrows; head tips 2° left. Pupils dart right. The mouth rotates, right end up, and the crease under it follows a little. Holds, then returns | 1.4s | Done |
 | 2 | Side Eye | Pupils snap left, toward Roosevelt; eyes narrow, brows lower; head tilts 2.6° away while his features slide 9 toward Roosevelt; mouth tilts, left end down. The head rotation spans the whole 2.4s: it is first to move and last to stop, out and back. The face parts go out and return, staggered, inside it | 2.4s | Done |
-| 3 | Head Shake | Eyes drop and narrow, brows lower; head shakes left-right four times, getting smaller; eyes return | 1.8s | In review |
-| 4 | Eye Roll | Brows and lids lift; pupils sweep right, up and over to the left, then back to centre; slight head sway | 1.5s | First pass |
+| 3 | Head Shake | A quick "nope". His features slide side to side across the head five times: a bigger, slower first swing, then each one smaller and quicker, with the head tipping slightly against each. Eyes and brows only ride along | 0.8s | Done |
+| 4 | Eye Roll | Brows and lids lift; pupils sweep right, up and over to the left, then back to centre; slight head sway | 1.5s | In review |
 | 5 | Whoa | Same as Washington's, head tipping the other way. The crease under his mouth stays visible below the O | 2.0s | First pass |
 
 ## Interactions (parked)
