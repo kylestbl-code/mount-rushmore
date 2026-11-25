@@ -19,14 +19,15 @@ Faces.list = {
     { name = 'washington', eyeX = 556, eyeY = 281, quickness = 1.0 },
     { name = 'jefferson', eyeX = 879, eyeY = 390, quickness = 0.75 },
     { name = 'roosevelt', eyeX = 1154, eyeY = 564, quickness = 1.25 },
-    { name = 'lincoln', eyeX = 1460, eyeY = 564, quickness = 0.9 },
+    -- Lincoln is enlarged and moved inside the cast, so his eyes are where that puts them.
+    { name = 'lincoln', eyeX = 1393, eyeY = 535, quickness = 0.9 },
 } :: { Face }
 
 -- The presidents sit inside the `cast` node in mountain.rml, which enlarges and
 -- shifts them. These match that node, and turn a point on the artboard into
 -- the cast's own space, where the eye positions above are measured.
 Faces.CAST_SCALE = 1.18
-Faces.CAST_X = -180
+Faces.CAST_X = -304
 Faces.CAST_Y = -40
 
 -- How far a pupil can travel from centre before it leaves the eye.

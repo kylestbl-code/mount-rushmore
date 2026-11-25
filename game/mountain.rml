@@ -12,12 +12,23 @@
          and five reactions chosen by PresidentVM.reaction. -->
     <Artboard isComponent="true" defaultStateMachineId="0:600" viewModelId="0:160" viewModelInstanceId="0:165" x="1400" y="300" width="2000" height="1000" styleId="0:401" name="Mountain" id="0:400">
         <LayoutComponentStyle name="Mountain Artboard Style" id="0:401"/>
+        <!-- The frame sits on top of the artwork. It is one shape with two paths:
+             the outer edge and a window. The even-odd fill leaves the window
+             empty, so the scene underneath shows through it. -->
+        <Shape x="1000" y="500" name="frame" id="0:417">
+            <Rectangle originX="0.5" originY="0.5" width="2000" height="1000" cornerRadiusTL="70" name="Outer"/>
+            <Rectangle y="-22" originX="0.5" originY="0.5" width="1968" height="924" cornerRadiusTL="56" name="Window"/>
+            <Fill fillRule="evenOdd" name="Fill">
+                <SolidColor colorValue="FFE6E9EC" name="Color"/>
+            </Fill>
+        </Shape>
         <Node name="Group">
             <Node name="scene">
                 <!-- The cast: the four presidents and the rock they are carved from, as one
-                     group, enlarged 18% about the middle and moved down so Washington
-                     clears the top. Change the size of the presidents here. -->
-                <Node x="-180" y="-40" scaleX="1.18" scaleY="1.18" name="cast" id="0:415">
+                     group, enlarged 18% and placed so Washington clears the top and
+                     there is open space to the right of Lincoln's block. Change the
+                     size of the presidents here. scripts/faces.luau must match it. -->
+                <Node x="-304" y="-40" scaleX="1.18" scaleY="1.18" name="cast" id="0:415">
                     <Shape x="586.267" y="654.562" name="lapels">
                         <PointsPath isClosed="true" name="Path">
                             <CubicDetachedVertex x="-177.427" y="-138.802" outRotation="-0.977253" outDistance="8.01001"/>
@@ -402,7 +413,7 @@
                                 </Fill>
                             </Shape>
                         </Node>
-                        <Node x="1483.86" y="779.2" name="lincoln" id="0:510">
+                        <Node x="1420.12" y="775.98" scaleX="1.12" scaleY="1.12" name="lincoln" id="0:510">
                             <Node x="-1483.86" y="-779.2" name="lincoln-art" id="0:511">
                                 <Shape x="1513.8" y="538.2" name="lincoln-brow-r" id="0:521">
                                     <PointsPath isClosed="true" name="Path">
@@ -1315,28 +1326,60 @@
                                     <SolidColor colorValue="FFE6E9EC" name="Color"/>
                                 </Fill>
                             </Shape>
-                            <Shape x="1766.89" y="438.045" name="rock-panel">
-                                <PointsPath isClosed="true" name="Path">
-                                    <CubicDetachedVertex x="-85.3344" y="-79.6052" outRotation="-1.63217" outDistance="14.347"/>
-                                    <CubicDetachedVertex x="-65.0543" y="-101.925" inRotation="3.10272" inDistance="14.4109"/>
-                                    <CubicDetachedVertex x="-2.05432" y="-104.085" outRotation="-0.0333217" outDistance="14.408"/>
-                                    <CubicDetachedVertex x="38.3856" y="-94.2452" inRotation="-2.63071" inDistance="14.3984"/>
-                                    <CubicDetachedVertex x="40.3057" y="-93.1652" outRotation="0.510875" outDistance="14.3985"/>
-                                    <CubicDetachedVertex x="64.4257" y="-61.7252" inRotation="-1.81848" inDistance="14.3582"/>
-                                    <CubicDetachedVertex x="74.2656" y="-22.3652" outRotation="1.32311" outDistance="14.3582"/>
-                                    <CubicDetachedVertex x="81.1056" y="20.1148" inRotation="-1.64289" inDistance="14.4375"/>
-                                    <CubicDetachedVertex x="85.3055" y="78.5548" outRotation="1.4987" outDistance="14.4375"/>
-                                    <CubicDetachedVertex x="65.2655" y="100.755" inRotation="-0.0277723" inDistance="14.4056"/>
-                                    <CubicDetachedVertex x="-55.8145" y="104.115" outRotation="3.11382" outDistance="14.4056"/>
-                                    <CubicDetachedVertex x="-78.1344" y="83.1148" inRotation="1.53748" inDistance="14.408"/>
-                                    <CubicDetachedVertex x="-81.2544" y="-7.4852" outRotation="-1.60967" outDistance="14.4109"/>
-                                    <CubicDetachedVertex x="-83.4144" y="-50.6852" inRotation="1.50976" inDistance="14.4269"/>
-                                    <StraightVertex x="-85.3345" y="-79.6052"/>
-                                </PointsPath>
-                                <Fill name="Fill">
-                                    <SolidColor colorValue="FFBFC5CD" name="Color"/>
-                                </Fill>
-                            </Shape>
+                            <!-- Lincoln's block: the rock his head is on. It carries the same enlargement
+                                 and move as the `lincoln` head node: 12% larger about (1640, 806), 45 left. -->
+                            <Node x="-241.8" y="-96.72" scaleX="1.12" scaleY="1.12" name="lincoln-block" id="0:416">
+                                <Shape x="1766.89" y="438.045" name="rock-panel">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <CubicDetachedVertex x="-85.3344" y="-79.6052" outRotation="-1.63217" outDistance="14.347"/>
+                                        <CubicDetachedVertex x="-65.0543" y="-101.925" inRotation="3.10272" inDistance="14.4109"/>
+                                        <CubicDetachedVertex x="-2.05432" y="-104.085" outRotation="-0.0333217" outDistance="14.408"/>
+                                        <CubicDetachedVertex x="38.3856" y="-94.2452" inRotation="-2.63071" inDistance="14.3984"/>
+                                        <CubicDetachedVertex x="40.3057" y="-93.1652" outRotation="0.510875" outDistance="14.3985"/>
+                                        <CubicDetachedVertex x="64.4257" y="-61.7252" inRotation="-1.81848" inDistance="14.3582"/>
+                                        <CubicDetachedVertex x="74.2656" y="-22.3652" outRotation="1.32311" outDistance="14.3582"/>
+                                        <CubicDetachedVertex x="81.1056" y="20.1148" inRotation="-1.64289" inDistance="14.4375"/>
+                                        <CubicDetachedVertex x="85.3055" y="78.5548" outRotation="1.4987" outDistance="14.4375"/>
+                                        <CubicDetachedVertex x="65.2655" y="100.755" inRotation="-0.0277723" inDistance="14.4056"/>
+                                        <CubicDetachedVertex x="-55.8145" y="104.115" outRotation="3.11382" outDistance="14.4056"/>
+                                        <CubicDetachedVertex x="-78.1344" y="83.1148" inRotation="1.53748" inDistance="14.408"/>
+                                        <CubicDetachedVertex x="-81.2544" y="-7.4852" outRotation="-1.60967" outDistance="14.4109"/>
+                                        <CubicDetachedVertex x="-83.4144" y="-50.6852" inRotation="1.50976" inDistance="14.4269"/>
+                                        <StraightVertex x="-85.3345" y="-79.6052"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFBFC5CD" name="Color"/>
+                                    </Fill>
+                                </Shape>
+                                    <Shape x="1038.72" y="520.5" name="lincoln-rock">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <CubicDetachedVertex x="332.28" y="-52.74" outRotation="-1.5708" outDistance="20.8"/>
+                                        <CubicDetachedVertex x="356.76" y="-103.26" inRotation="2.47346" inDistance="20.7902"/>
+                                        <CubicDetachedVertex x="441.72" y="-170.7" outRotation="-0.670522" outDistance="20.7276"/>
+                                        <CubicDetachedVertex x="497.28" y="-190.02" inRotation="3.14159" inDistance="20.8"/>
+                                        <CubicDetachedVertex x="723.96" y="-190.02" outRotation="0" outDistance="15.84"/>
+                                        <CubicDetachedVertex x="768.48" y="-178.5" inRotation="-2.63498" inDistance="15.828"/>
+                                        <CubicDetachedVertex x="768.48" y="-178.5" outRotation="0.506608" outDistance="15.828"/>
+                                        <CubicDetachedVertex x="794.88" y="-143.94" inRotation="-1.81087" inDistance="15.8135"/>
+                                        <CubicDetachedVertex x="802.08" y="-114.18" outRotation="1.32956" outDistance="20.7612"/>
+                                        <CubicDetachedVertex x="813.48" y="-52.98" inRotation="-1.69801" inDistance="20.8082"/>
+                                        <CubicDetachedVertex x="817.44" y="-22.5" outRotation="1.43977" outDistance="20.8184"/>
+                                        <CubicDetachedVertex x="826.68" y="39.1801" inRotation="-1.73721" inDistance="20.7669"/>
+                                        <CubicDetachedVertex x="830.28" y="60.78" outRotation="1.40818" outDistance="20.7538"/>
+                                        <CubicDetachedVertex x="841.68" y="122.1" inRotation="-1.77572" inDistance="20.836"/>
+                                        <CubicDetachedVertex x="864" y="230.34" outRotation="1.36831" outDistance="12.332"/>
+                                        <CubicDetachedVertex x="867.72" y="266.94" inRotation="-1.5708" inDistance="12.3199"/>
+                                        <CubicDetachedVertex x="867.72" y="266.94" outRotation="1.5708" outDistance="12.24"/>
+                                        <CubicDetachedVertex x="849.24" y="285.3" inRotation="0" inDistance="12.3199"/>
+                                        <CubicDetachedVertex x="363.48" y="285.3" outRotation="3.14159" outDistance="20.8"/>
+                                        <CubicDetachedVertex x="332.28" y="254.1" inRotation="1.5708" inDistance="20.8"/>
+                                        <StraightVertex x="332.28" y="-52.74"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFD5D9DF" name="Color"/>
+                                    </Fill>
+                                </Shape>
+                            </Node>
                             <Shape x="1125" y="588" name="rock-dark">
                                 <PointsPath isClosed="true" name="Path">
                                     <CubicDetachedVertex x="-162" y="-152.4" outRotation="-1.5708" outDistance="6.39999"/>
@@ -1387,29 +1430,6 @@
                                     <CubicDetachedVertex x="-171.72" y="-244.5" inRotation="-1.5708" inDistance="27.2"/>
                                     <CubicDetachedVertex x="-171.72" y="230.7" outRotation="1.5708" outDistance="27.2"/>
                                     <CubicDetachedVertex x="-212.52" y="271.5" inRotation="0" inDistance="27.2"/>
-                                </PointsPath>
-                                <PointsPath isClosed="true" name="Path">
-                                    <CubicDetachedVertex x="332.28" y="-52.74" outRotation="-1.5708" outDistance="20.8"/>
-                                    <CubicDetachedVertex x="356.76" y="-103.26" inRotation="2.47346" inDistance="20.7902"/>
-                                    <CubicDetachedVertex x="441.72" y="-170.7" outRotation="-0.670522" outDistance="20.7276"/>
-                                    <CubicDetachedVertex x="497.28" y="-190.02" inRotation="3.14159" inDistance="20.8"/>
-                                    <CubicDetachedVertex x="723.96" y="-190.02" outRotation="0" outDistance="15.84"/>
-                                    <CubicDetachedVertex x="768.48" y="-178.5" inRotation="-2.63498" inDistance="15.828"/>
-                                    <CubicDetachedVertex x="768.48" y="-178.5" outRotation="0.506608" outDistance="15.828"/>
-                                    <CubicDetachedVertex x="794.88" y="-143.94" inRotation="-1.81087" inDistance="15.8135"/>
-                                    <CubicDetachedVertex x="802.08" y="-114.18" outRotation="1.32956" outDistance="20.7612"/>
-                                    <CubicDetachedVertex x="813.48" y="-52.98" inRotation="-1.69801" inDistance="20.8082"/>
-                                    <CubicDetachedVertex x="817.44" y="-22.5" outRotation="1.43977" outDistance="20.8184"/>
-                                    <CubicDetachedVertex x="826.68" y="39.1801" inRotation="-1.73721" inDistance="20.7669"/>
-                                    <CubicDetachedVertex x="830.28" y="60.78" outRotation="1.40818" outDistance="20.7538"/>
-                                    <CubicDetachedVertex x="841.68" y="122.1" inRotation="-1.77572" inDistance="20.836"/>
-                                    <CubicDetachedVertex x="864" y="230.34" outRotation="1.36831" outDistance="12.332"/>
-                                    <CubicDetachedVertex x="867.72" y="266.94" inRotation="-1.5708" inDistance="12.3199"/>
-                                    <CubicDetachedVertex x="867.72" y="266.94" outRotation="1.5708" outDistance="12.24"/>
-                                    <CubicDetachedVertex x="849.24" y="285.3" inRotation="0" inDistance="12.3199"/>
-                                    <CubicDetachedVertex x="363.48" y="285.3" outRotation="3.14159" outDistance="20.8"/>
-                                    <CubicDetachedVertex x="332.28" y="254.1" inRotation="1.5708" inDistance="20.8"/>
-                                    <StraightVertex x="332.28" y="-52.74"/>
                                 </PointsPath>
                                 <Fill name="Fill">
                                     <SolidColor colorValue="FFD5D9DF" name="Color"/>
@@ -1572,15 +1592,9 @@
             </Node>
             <ClippingShape sourceId="0:413" name="Clip"/>
         </Node>
-        <Shape x="1000" y="500" name="frame">
-            <Rectangle originX="0.5" originY="0.5" width="2000" height="1000" cornerRadiusTL="70" name="Path"/>
-            <Fill name="Fill">
-                <SolidColor colorValue="FFE6E9EC" name="Color"/>
-            </Fill>
-        </Shape>
         <Node name="scene-clip" id="0:413">
-            <Shape x="1000" y="478" name="rect">
-                <Rectangle originX="0.5" originY="0.5" width="1968" height="924" cornerRadiusTL="56" name="Path"/>
+            <Shape x="1000" y="500" name="rect">
+                <Rectangle originX="0.5" originY="0.5" width="1992" height="992" cornerRadiusTL="66" name="Path"/>
             </Shape>
         </Node>
         <StateMachine name="Mountain States" id="0:600">
@@ -1881,107 +1895,107 @@
                 </AnimationState>
             </StateMachineLayer>
         </StateMachine>
-        <LinearAnimation loopValue="loop" duration="252" name="Washington Idle" id="0:621">
+        <LinearAnimation loopValue="loop" duration="336" name="Washington Idle" id="0:621">
             <KeyedObject objectId="0:424">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="251.22" frame="0" interpolationType="linear"/>
-                    <KeyFrameDouble value="251.22" frame="150" interpolationType="linear"/>
-                    <KeyFrameDouble value="281.22" frame="154" interpolationType="linear"/>
-                    <KeyFrameDouble value="281.22" frame="156" interpolationType="linear"/>
-                    <KeyFrameDouble value="251.22" frame="161" interpolationType="linear"/>
-                    <KeyFrameDouble value="251.22" frame="252" interpolationType="linear"/>
+                    <KeyFrameDouble value="251.22" frame="200" interpolationType="linear"/>
+                    <KeyFrameDouble value="281.22" frame="204" interpolationType="linear"/>
+                    <KeyFrameDouble value="281.22" frame="206" interpolationType="linear"/>
+                    <KeyFrameDouble value="251.22" frame="211" interpolationType="linear"/>
+                    <KeyFrameDouble value="251.22" frame="336" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:425">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="250.26" frame="0" interpolationType="linear"/>
-                    <KeyFrameDouble value="250.26" frame="150" interpolationType="linear"/>
-                    <KeyFrameDouble value="280.26" frame="154" interpolationType="linear"/>
-                    <KeyFrameDouble value="280.26" frame="156" interpolationType="linear"/>
-                    <KeyFrameDouble value="250.26" frame="161" interpolationType="linear"/>
-                    <KeyFrameDouble value="250.26" frame="252" interpolationType="linear"/>
+                    <KeyFrameDouble value="250.26" frame="200" interpolationType="linear"/>
+                    <KeyFrameDouble value="280.26" frame="204" interpolationType="linear"/>
+                    <KeyFrameDouble value="280.26" frame="206" interpolationType="linear"/>
+                    <KeyFrameDouble value="250.26" frame="211" interpolationType="linear"/>
+                    <KeyFrameDouble value="250.26" frame="336" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="loop" duration="318" name="Jefferson Idle" id="0:622">
+        <LinearAnimation loopValue="loop" duration="424" name="Jefferson Idle" id="0:622">
             <KeyedObject objectId="0:454">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="365.58" frame="0" interpolationType="linear"/>
-                    <KeyFrameDouble value="365.58" frame="96" interpolationType="linear"/>
-                    <KeyFrameDouble value="395.58" frame="100" interpolationType="linear"/>
-                    <KeyFrameDouble value="395.58" frame="102" interpolationType="linear"/>
-                    <KeyFrameDouble value="365.58" frame="107" interpolationType="linear"/>
-                    <KeyFrameDouble value="365.58" frame="114" interpolationType="linear"/>
-                    <KeyFrameDouble value="395.58" frame="118" interpolationType="linear"/>
-                    <KeyFrameDouble value="395.58" frame="120" interpolationType="linear"/>
-                    <KeyFrameDouble value="365.58" frame="125" interpolationType="linear"/>
-                    <KeyFrameDouble value="365.58" frame="318" interpolationType="linear"/>
+                    <KeyFrameDouble value="365.58" frame="128" interpolationType="linear"/>
+                    <KeyFrameDouble value="395.58" frame="132" interpolationType="linear"/>
+                    <KeyFrameDouble value="395.58" frame="134" interpolationType="linear"/>
+                    <KeyFrameDouble value="365.58" frame="139" interpolationType="linear"/>
+                    <KeyFrameDouble value="365.58" frame="152" interpolationType="linear"/>
+                    <KeyFrameDouble value="395.58" frame="156" interpolationType="linear"/>
+                    <KeyFrameDouble value="395.58" frame="158" interpolationType="linear"/>
+                    <KeyFrameDouble value="365.58" frame="163" interpolationType="linear"/>
+                    <KeyFrameDouble value="365.58" frame="424" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:455">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="367.38" frame="0" interpolationType="linear"/>
-                    <KeyFrameDouble value="367.38" frame="96" interpolationType="linear"/>
-                    <KeyFrameDouble value="397.38" frame="100" interpolationType="linear"/>
-                    <KeyFrameDouble value="397.38" frame="102" interpolationType="linear"/>
-                    <KeyFrameDouble value="367.38" frame="107" interpolationType="linear"/>
-                    <KeyFrameDouble value="367.38" frame="114" interpolationType="linear"/>
-                    <KeyFrameDouble value="397.38" frame="118" interpolationType="linear"/>
-                    <KeyFrameDouble value="397.38" frame="120" interpolationType="linear"/>
-                    <KeyFrameDouble value="367.38" frame="125" interpolationType="linear"/>
-                    <KeyFrameDouble value="367.38" frame="318" interpolationType="linear"/>
+                    <KeyFrameDouble value="367.38" frame="128" interpolationType="linear"/>
+                    <KeyFrameDouble value="397.38" frame="132" interpolationType="linear"/>
+                    <KeyFrameDouble value="397.38" frame="134" interpolationType="linear"/>
+                    <KeyFrameDouble value="367.38" frame="139" interpolationType="linear"/>
+                    <KeyFrameDouble value="367.38" frame="152" interpolationType="linear"/>
+                    <KeyFrameDouble value="397.38" frame="156" interpolationType="linear"/>
+                    <KeyFrameDouble value="397.38" frame="158" interpolationType="linear"/>
+                    <KeyFrameDouble value="367.38" frame="163" interpolationType="linear"/>
+                    <KeyFrameDouble value="367.38" frame="424" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="loop" duration="288" name="Roosevelt Idle" id="0:623">
+        <LinearAnimation loopValue="loop" duration="384" name="Roosevelt Idle" id="0:623">
             <KeyedObject objectId="0:484">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="539.28" frame="0" interpolationType="linear"/>
-                    <KeyFrameDouble value="539.28" frame="210" interpolationType="linear"/>
-                    <KeyFrameDouble value="569.28" frame="214" interpolationType="linear"/>
-                    <KeyFrameDouble value="569.28" frame="216" interpolationType="linear"/>
-                    <KeyFrameDouble value="539.28" frame="221" interpolationType="linear"/>
-                    <KeyFrameDouble value="539.28" frame="288" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="280" interpolationType="linear"/>
+                    <KeyFrameDouble value="569.28" frame="284" interpolationType="linear"/>
+                    <KeyFrameDouble value="569.28" frame="286" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="291" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="384" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:485">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="539.28" frame="0" interpolationType="linear"/>
-                    <KeyFrameDouble value="539.28" frame="210" interpolationType="linear"/>
-                    <KeyFrameDouble value="569.28" frame="214" interpolationType="linear"/>
-                    <KeyFrameDouble value="569.28" frame="216" interpolationType="linear"/>
-                    <KeyFrameDouble value="539.28" frame="221" interpolationType="linear"/>
-                    <KeyFrameDouble value="539.28" frame="288" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="280" interpolationType="linear"/>
+                    <KeyFrameDouble value="569.28" frame="284" interpolationType="linear"/>
+                    <KeyFrameDouble value="569.28" frame="286" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="291" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="384" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="loop" duration="366" name="Lincoln Idle" id="0:624">
+        <LinearAnimation loopValue="loop" duration="488" name="Lincoln Idle" id="0:624">
             <KeyedObject objectId="0:514">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="533.7" frame="0" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="60" interpolationType="linear"/>
-                    <KeyFrameDouble value="563.7" frame="64" interpolationType="linear"/>
-                    <KeyFrameDouble value="563.7" frame="66" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="71" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="250" interpolationType="linear"/>
-                    <KeyFrameDouble value="563.7" frame="254" interpolationType="linear"/>
-                    <KeyFrameDouble value="563.7" frame="256" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="261" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="366" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="80" interpolationType="linear"/>
+                    <KeyFrameDouble value="563.7" frame="84" interpolationType="linear"/>
+                    <KeyFrameDouble value="563.7" frame="86" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="91" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="333" interpolationType="linear"/>
+                    <KeyFrameDouble value="563.7" frame="337" interpolationType="linear"/>
+                    <KeyFrameDouble value="563.7" frame="339" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="344" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="488" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:515">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="533.7" frame="0" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="60" interpolationType="linear"/>
-                    <KeyFrameDouble value="563.7" frame="64" interpolationType="linear"/>
-                    <KeyFrameDouble value="563.7" frame="66" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="71" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="250" interpolationType="linear"/>
-                    <KeyFrameDouble value="563.7" frame="254" interpolationType="linear"/>
-                    <KeyFrameDouble value="563.7" frame="256" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="261" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="366" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="80" interpolationType="linear"/>
+                    <KeyFrameDouble value="563.7" frame="84" interpolationType="linear"/>
+                    <KeyFrameDouble value="563.7" frame="86" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="91" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="333" interpolationType="linear"/>
+                    <KeyFrameDouble value="563.7" frame="337" interpolationType="linear"/>
+                    <KeyFrameDouble value="563.7" frame="339" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="344" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="488" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
