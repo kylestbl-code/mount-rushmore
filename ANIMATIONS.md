@@ -7,7 +7,7 @@ We work through these one at a time; the Status column tracks where each one is.
 - Lengths are at 60 frames a second.
 - Reactions play when `PresidentVM.reaction` is set to the number shown, then return to idle.
 - Status: **First pass** = Claude's first version, not yet reviewed by Kyle. **In review** = being worked on now. **Done** = Kyle signed it off.
-- Notes for later: Kyle wants more arch in the brows of the other presidents. Lincoln's mouth has a spare middle point (`lincoln-mouth-bend`) for bending it.
+- Notes for later: Kyle wants more arch in the brows of the other presidents. Lincoln's mouth has a spare middle point (`lincoln-mouth-bend`) for bending it. Every president has a `<name>-features` group (brows, eyes, nose, mouth) that can slide across the head.
 
 ## Washington
 
@@ -37,7 +37,7 @@ We work through these one at a time; the Status column tracks where each one is.
 |---|---|---|---|---|
 | – | Idle | Blinks once per loop | 6.4s loop | First pass |
 | 1 | Brow Raise | Right brow lifts and tilts, left brow lowers; right eye opens wider, left narrows; head tips 2° right; holds, then returns | 1.4s | First pass |
-| 2 | Side Eye | Pupils dart right, toward Lincoln; eyes narrow, brows lower; head turns slightly away; holds, then returns | 1.6s | First pass |
+| 2 | Side Eye | Waits a beat (0.17s), then pupils snap right, toward Lincoln; eyes narrow a little, brows lower; head tilts 2.6° away while his features slide 5 toward Lincoln; mouth tilts, right end down, and the mustache tips over about 6° while shifting 6 toward Lincoln, cockeyed on purpose. The head rotation spans the whole 2.4s: it is first to move and last to stop, out and back. The face parts go out and return, staggered, inside it | 2.4s | Done |
 | 3 | Head Shake | Same as Washington's | 1.8s | First pass |
 | 4 | Eye Roll | Brows and lids lift; pupils sweep left, up and over to the right, then back to centre; slight head sway | 1.5s | First pass |
 | 5 | Whoa | Same as Washington's. The O sits under his mustache, which does not move | 2.0s | First pass |
@@ -48,8 +48,8 @@ We work through these one at a time; the Status column tracks where each one is.
 |---|---|---|---|---|
 | – | Idle | Blinks twice per loop, well apart | 8.1s loop | First pass |
 | 1 | Brow Raise | Left brow lifts and tilts, right brow lowers; left eye opens wider, right narrows; head tips 2° left. Pupils dart right. The mouth rotates, right end up, and the crease under it follows a little. Holds, then returns | 1.4s | Done |
-| 2 | Side Eye | Pupils dart left, toward Roosevelt; eyes narrow, brows lower; head turns slightly away; holds, then returns | 1.6s | In review |
-| 3 | Head Shake | Same as Washington's | 1.8s | First pass |
+| 2 | Side Eye | Pupils snap left, toward Roosevelt; eyes narrow, brows lower; head tilts 2.6° away while his features slide 9 toward Roosevelt; mouth tilts, left end down. The head rotation spans the whole 2.4s: it is first to move and last to stop, out and back. The face parts go out and return, staggered, inside it | 2.4s | Done |
+| 3 | Head Shake | Eyes drop and narrow, brows lower; head shakes left-right four times, getting smaller; eyes return | 1.8s | In review |
 | 4 | Eye Roll | Brows and lids lift; pupils sweep right, up and over to the left, then back to centre; slight head sway | 1.5s | First pass |
 | 5 | Whoa | Same as Washington's, head tipping the other way. The crease under his mouth stays visible below the O | 2.0s | First pass |
 
@@ -61,7 +61,7 @@ yet; these are the pieces that could become one. Set aside until the single reac
 | Pair | Idea | What exists today |
 |---|---|---|
 | Washington + Jefferson | Share a glance | Their Side Eyes already point at each other; playing both at once reads as a shared look |
-| Roosevelt + Lincoln | Share a glance | Same: their Side Eyes point at each other |
+| Roosevelt + Lincoln | Share a glance | Their Side Eyes are built as a pair: started together, Lincoln looks first, Roosevelt a beat after, and they break off at the same moment |
 | Lincoln + Washington | Share a glance and raise an eyebrow ("really?") | Not built. They are at opposite ends, so each would need a long look across |
 | Lincoln | Brow Raise with his eyes down at the answer below him | Built as `Lincoln Brow Raise Down`: the same as his Brow Raise but with the pupils at the bottom of the eye. Nothing plays it yet; it suits an answer in the slot under him |
 | Lincoln | Eyes dart down at the answer below him, shakes head, cranes his neck | Head Shake has the eyes-down and the shake; no neck crane, and it does not aim at a slot |

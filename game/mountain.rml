@@ -57,174 +57,178 @@
                     <Node name="figures">
                         <Node x="573.42" y="480.28" name="washington" id="0:420">
                             <Node x="-573.42" y="-480.28" name="washington-art" id="0:421">
-                                <Shape x="637.8" y="260.992" name="washington-brow-r" id="0:431">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <CubicDetachedVertex x="-61.2" y="-17.3917" outRotation="-0.00980346" outDistance="40.8019"/>
-                                        <CubicDetachedVertex x="61.2" y="3.00833" inRotation="-2.81104" inDistance="43.1352"/>
-                                        <CubicDetachedVertex x="61.2" y="17.4083" outRotation="-2.95175" outDistance="41.5464"/>
-                                        <CubicDetachedVertex x="-61.2" y="9.00833" inRotation="-0.0548473" inDistance="40.8615"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Fill>
-                                    <Stroke thickness="4.8" join="round" name="Stroke">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Shape x="477" y="260.992" name="washington-brow-l" id="0:430">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <CubicDetachedVertex x="61.2" y="-17.3917" outRotation="-3.13179" outDistance="40.8019"/>
-                                        <CubicDetachedVertex x="-61.2" y="3.00833" inRotation="-0.330548" inDistance="43.1351"/>
-                                        <CubicDetachedVertex x="-61.2" y="17.4083" outRotation="-0.189843" outDistance="41.5464"/>
-                                        <CubicDetachedVertex x="61.2" y="9.00833" inRotation="-3.08675" inDistance="40.8614"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Fill>
-                                    <Stroke thickness="4.8" join="round" name="Stroke">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Shape x="556.2" y="403.2" opacity="0" name="washington-mouth-o" id="0:434">
-                                    <Ellipse originX="0.5" originY="0.5" width="42.3" height="50.4" name="Path"/>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF6F7884" name="Color"/>
-                                    </Fill>
-                                </Shape>
-                                <Shape x="556.2" y="403.2" name="washington-mouth" id="0:432">
-                                    <PointsPath name="Path">
-                                        <StraightVertex x="-50.4" y="0"/>
-                                        <StraightVertex x="50.4" y="0"/>
-                                    </PointsPath>
-                                    <Stroke thickness="14.4" cap="round" name="Stroke">
-                                        <SolidColor colorValue="FF8D959F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Node name="washington-nose" id="0:433">
-                                    <Shape x="554.43" y="360.196" name="washington-nose-bottom">
+                                <!-- His features as one group. Sliding it sideways while the head tilts the
+                                     other way makes the head look like it is turning. -->
+                                <Node name="washington-features" id="0:435">
+                                    <Shape x="637.8" y="260.992" name="washington-brow-r" id="0:431">
                                         <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="-35.5496" y="-10.0364" outRotation="-2.03443" outDistance="1.60996"/>
-                                            <CubicDetachedVertex x="-34.2296" y="-11.7164" inRotation="-2.9442" inDistance="1.63172"/>
-                                            <CubicDetachedVertex x="-17.4296" y="-7.87637" outRotation="0.197403" outDistance="1.63166"/>
-                                            <CubicDetachedVertex x="-12.6296" y="-7.39636" inRotation="3.14159" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="34.1704" y="-7.39636" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="35.6104" y="-5.23636" inRotation="-1.15256" inDistance="1.57583"/>
-                                            <CubicDetachedVertex x="29.1304" y="9.64365" outRotation="1.98903" outDistance="1.57583"/>
-                                            <CubicDetachedVertex x="25.7704" y="11.8036" inRotation="0" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-22.2296" y="11.8036" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-25.7095" y="9.64365" inRotation="1.10717" inDistance="1.60996"/>
+                                            <CubicDetachedVertex x="-61.2" y="-17.3917" outRotation="-0.00980346" outDistance="40.8019"/>
+                                            <CubicDetachedVertex x="61.2" y="3.00833" inRotation="-2.81104" inDistance="43.1352"/>
+                                            <CubicDetachedVertex x="61.2" y="17.4083" outRotation="-2.95175" outDistance="41.5464"/>
+                                            <CubicDetachedVertex x="-61.2" y="9.00833" inRotation="-0.0548473" inDistance="40.8615"/>
                                         </PointsPath>
                                         <Fill name="Fill">
-                                            <SolidColor colorValue="FF9DA6B1" name="Color"/>
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
                                         </Fill>
+                                        <Stroke thickness="4.8" join="round" name="Stroke">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Stroke>
                                     </Shape>
-                                    <Shape x="565.057" y="307.2" name="washington-nose-bridge">
+                                    <Shape x="477" y="260.992" name="washington-brow-l" id="0:430">
                                         <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="-23.3771" y="-43.2" outRotation="-1.52083" outDistance="1.60201"/>
-                                            <CubicDetachedVertex x="-20.8571" y="-45.6" inRotation="3.14159" inDistance="1.60004"/>
-                                            <CubicDetachedVertex x="6.74286" y="-45.6" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="9.62286" y="-43.2" inRotation="-1.7682" inDistance="1.63169"/>
-                                            <CubicDetachedVertex x="25.4629" y="43.2" outRotation="1.3734" outDistance="1.63169"/>
-                                            <CubicDetachedVertex x="23.5429" y="45.6" inRotation="0" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-23.2571" y="45.6" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-25.5371" y="43.2" inRotation="1.62073" inDistance="1.602"/>
+                                            <CubicDetachedVertex x="61.2" y="-17.3917" outRotation="-3.13179" outDistance="40.8019"/>
+                                            <CubicDetachedVertex x="-61.2" y="3.00833" inRotation="-0.330548" inDistance="43.1351"/>
+                                            <CubicDetachedVertex x="-61.2" y="17.4083" outRotation="-0.189843" outDistance="41.5464"/>
+                                            <CubicDetachedVertex x="61.2" y="9.00833" inRotation="-3.08675" inDistance="40.8614"/>
                                         </PointsPath>
                                         <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Fill>
+                                        <Stroke thickness="4.8" join="round" name="Stroke">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="556.2" y="403.2" opacity="0" name="washington-mouth-o" id="0:434">
+                                        <Ellipse originX="0.5" originY="0.5" width="42.3" height="50.4" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF6F7884" name="Color"/>
                                         </Fill>
                                     </Shape>
-                                    <Shape x="529.99" y="307.585" name="washington-nose-side">
-                                        <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="11.21" y="-43.7046" outRotation="-1.31346" outDistance="1.57175"/>
-                                            <CubicDetachedVertex x="11.69" y="-43.5846" inRotation="-1.52083" inDistance="1.60201"/>
-                                            <CubicDetachedVertex x="9.53003" y="42.8154" outRotation="1.62077" outDistance="1.60201"/>
-                                            <CubicDetachedVertex x="7.01001" y="44.7354" inRotation="0.197377" inDistance="1.63172"/>
-                                            <CubicDetachedVertex x="-9.78998" y="40.8954" outRotation="-2.94419" outDistance="1.63166"/>
-                                            <CubicDetachedVertex x="-11.59" y="38.1354" inRotation="1.82813" inDistance="1.57178"/>
+                                    <Shape x="556.2" y="403.2" name="washington-mouth" id="0:432">
+                                        <PointsPath name="Path">
+                                            <StraightVertex x="-50.4" y="0"/>
+                                            <StraightVertex x="50.4" y="0"/>
                                         </PointsPath>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFD2D7DD" name="Color"/>
-                                        </Fill>
+                                        <Stroke thickness="14.4" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF8D959F" name="Color"/>
+                                        </Stroke>
                                     </Shape>
-                                </Node>
-                                <Node name="washington-eye-r" id="0:423">
-                                    <Node name="Group">
-                                        <Node name="washington-eye-r-inner">
-                                            <Shape x="625.14" y="250.26" name="washington-eye-r-lid" id="0:425">
-                                                <Rectangle originX="0.5" originY="0.5" width="62.76" height="46.2" name="Path"/>
-                                                <Fill name="Fill">
-                                                    <SolidColor colorValue="FFCFD4DB" name="Color"/>
-                                                </Fill>
-                                            </Shape>
-                                            <Node name="washington-eye-r-look" id="0:427">
-                                                <DataBindContext sourcePathIds="0:160-0:161-0:171" propertyKey="13"/>
-                                                <DataBindContext sourcePathIds="0:160-0:161-0:172" propertyKey="14"/>
-                                                <Shape x="625.2" y="283.68" name="washington-eye-r-pupil" id="0:429">
-                                                    <Ellipse originX="0.5" originY="0.5" width="22.56" height="22.56" name="Path"/>
-                                                    <Fill name="Fill">
-                                                        <SolidColor colorValue="FF2B323A" name="Color"/>
-                                                    </Fill>
-                                                </Shape>
-                                            </Node>
-                                        </Node>
-                                        <ClippingShape sourceId="0:402" name="Clip"/>
-                                    </Node>
-                                    <Shape x="625.2" y="280.56" name="washington-eye-r-eyeball">
-                                        <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Shape x="625.2" y="280.56" name="washington-eye-r-socket">
-                                        <Ellipse originX="0.5" originY="0.5" width="64.08" height="47.52" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFCFD4DB" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Node name="washington-eye-r-clip" id="0:402">
-                                        <Shape x="625.2" y="280.56" name="ellipse">
-                                            <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                    <Node name="washington-nose" id="0:433">
+                                        <Shape x="554.43" y="360.196" name="washington-nose-bottom">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="-35.5496" y="-10.0364" outRotation="-2.03443" outDistance="1.60996"/>
+                                                <CubicDetachedVertex x="-34.2296" y="-11.7164" inRotation="-2.9442" inDistance="1.63172"/>
+                                                <CubicDetachedVertex x="-17.4296" y="-7.87637" outRotation="0.197403" outDistance="1.63166"/>
+                                                <CubicDetachedVertex x="-12.6296" y="-7.39636" inRotation="3.14159" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="34.1704" y="-7.39636" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="35.6104" y="-5.23636" inRotation="-1.15256" inDistance="1.57583"/>
+                                                <CubicDetachedVertex x="29.1304" y="9.64365" outRotation="1.98903" outDistance="1.57583"/>
+                                                <CubicDetachedVertex x="25.7704" y="11.8036" inRotation="0" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-22.2296" y="11.8036" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-25.7095" y="9.64365" inRotation="1.10717" inDistance="1.60996"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FF9DA6B1" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="565.057" y="307.2" name="washington-nose-bridge">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="-23.3771" y="-43.2" outRotation="-1.52083" outDistance="1.60201"/>
+                                                <CubicDetachedVertex x="-20.8571" y="-45.6" inRotation="3.14159" inDistance="1.60004"/>
+                                                <CubicDetachedVertex x="6.74286" y="-45.6" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="9.62286" y="-43.2" inRotation="-1.7682" inDistance="1.63169"/>
+                                                <CubicDetachedVertex x="25.4629" y="43.2" outRotation="1.3734" outDistance="1.63169"/>
+                                                <CubicDetachedVertex x="23.5429" y="45.6" inRotation="0" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-23.2571" y="45.6" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-25.5371" y="43.2" inRotation="1.62073" inDistance="1.602"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="529.99" y="307.585" name="washington-nose-side">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="11.21" y="-43.7046" outRotation="-1.31346" outDistance="1.57175"/>
+                                                <CubicDetachedVertex x="11.69" y="-43.5846" inRotation="-1.52083" inDistance="1.60201"/>
+                                                <CubicDetachedVertex x="9.53003" y="42.8154" outRotation="1.62077" outDistance="1.60201"/>
+                                                <CubicDetachedVertex x="7.01001" y="44.7354" inRotation="0.197377" inDistance="1.63172"/>
+                                                <CubicDetachedVertex x="-9.78998" y="40.8954" outRotation="-2.94419" outDistance="1.63166"/>
+                                                <CubicDetachedVertex x="-11.59" y="38.1354" inRotation="1.82813" inDistance="1.57178"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFD2D7DD" name="Color"/>
+                                            </Fill>
                                         </Shape>
                                     </Node>
-                                </Node>
-                                <Node name="washington-eye-l" id="0:422">
-                                    <Node name="Group">
-                                        <Node name="washington-eye-l-inner">
-                                            <Shape x="487.62" y="251.22" name="washington-eye-l-lid" id="0:424">
-                                                <Rectangle originX="0.5" originY="0.5" width="62.76" height="46.2" name="Path"/>
-                                                <Fill name="Fill">
-                                                    <SolidColor colorValue="FFCFD4DB" name="Color"/>
-                                                </Fill>
-                                            </Shape>
-                                            <Node name="washington-eye-l-look" id="0:426">
-                                                <DataBindContext sourcePathIds="0:160-0:161-0:171" propertyKey="13"/>
-                                                <DataBindContext sourcePathIds="0:160-0:161-0:172" propertyKey="14"/>
-                                                <Shape x="487.56" y="284.64" name="washington-eye-l-pupil" id="0:428">
-                                                    <Ellipse originX="0.5" originY="0.5" width="22.56" height="22.56" name="Path"/>
+                                    <Node name="washington-eye-r" id="0:423">
+                                        <Node name="Group">
+                                            <Node name="washington-eye-r-inner">
+                                                <Shape x="625.14" y="250.26" name="washington-eye-r-lid" id="0:425">
+                                                    <Rectangle originX="0.5" originY="0.5" width="62.76" height="46.2" name="Path"/>
                                                     <Fill name="Fill">
-                                                        <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        <SolidColor colorValue="FFCFD4DB" name="Color"/>
                                                     </Fill>
                                                 </Shape>
+                                                <Node name="washington-eye-r-look" id="0:427">
+                                                    <DataBindContext sourcePathIds="0:160-0:161-0:171" propertyKey="13"/>
+                                                    <DataBindContext sourcePathIds="0:160-0:161-0:172" propertyKey="14"/>
+                                                    <Shape x="625.2" y="283.68" name="washington-eye-r-pupil" id="0:429">
+                                                        <Ellipse originX="0.5" originY="0.5" width="22.56" height="22.56" name="Path"/>
+                                                        <Fill name="Fill">
+                                                            <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        </Fill>
+                                                    </Shape>
+                                                </Node>
                                             </Node>
+                                            <ClippingShape sourceId="0:402" name="Clip"/>
                                         </Node>
-                                        <ClippingShape sourceId="0:403" name="Clip"/>
-                                    </Node>
-                                    <Shape x="487.56" y="281.52" name="washington-eye-l-eyeball">
-                                        <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Shape x="487.56" y="281.52" name="washington-eye-l-socket">
-                                        <Ellipse originX="0.5" originY="0.5" width="64.08" height="47.52" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFCFD4DB" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Node name="washington-eye-l-clip" id="0:403">
-                                        <Shape x="487.56" y="281.52" name="ellipse">
+                                        <Shape x="625.2" y="280.56" name="washington-eye-r-eyeball">
                                             <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
                                         </Shape>
+                                        <Shape x="625.2" y="280.56" name="washington-eye-r-socket">
+                                            <Ellipse originX="0.5" originY="0.5" width="64.08" height="47.52" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFCFD4DB" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Node name="washington-eye-r-clip" id="0:402">
+                                            <Shape x="625.2" y="280.56" name="ellipse">
+                                                <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                            </Shape>
+                                        </Node>
+                                    </Node>
+                                    <Node name="washington-eye-l" id="0:422">
+                                        <Node name="Group">
+                                            <Node name="washington-eye-l-inner">
+                                                <Shape x="487.62" y="251.22" name="washington-eye-l-lid" id="0:424">
+                                                    <Rectangle originX="0.5" originY="0.5" width="62.76" height="46.2" name="Path"/>
+                                                    <Fill name="Fill">
+                                                        <SolidColor colorValue="FFCFD4DB" name="Color"/>
+                                                    </Fill>
+                                                </Shape>
+                                                <Node name="washington-eye-l-look" id="0:426">
+                                                    <DataBindContext sourcePathIds="0:160-0:161-0:171" propertyKey="13"/>
+                                                    <DataBindContext sourcePathIds="0:160-0:161-0:172" propertyKey="14"/>
+                                                    <Shape x="487.56" y="284.64" name="washington-eye-l-pupil" id="0:428">
+                                                        <Ellipse originX="0.5" originY="0.5" width="22.56" height="22.56" name="Path"/>
+                                                        <Fill name="Fill">
+                                                            <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        </Fill>
+                                                    </Shape>
+                                                </Node>
+                                            </Node>
+                                            <ClippingShape sourceId="0:403" name="Clip"/>
+                                        </Node>
+                                        <Shape x="487.56" y="281.52" name="washington-eye-l-eyeball">
+                                            <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="487.56" y="281.52" name="washington-eye-l-socket">
+                                            <Ellipse originX="0.5" originY="0.5" width="64.08" height="47.52" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFCFD4DB" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Node name="washington-eye-l-clip" id="0:403">
+                                            <Shape x="487.56" y="281.52" name="ellipse">
+                                                <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                            </Shape>
+                                        </Node>
                                     </Node>
                                 </Node>
                                 <Node name="Group">
@@ -415,188 +419,192 @@
                         </Node>
                         <Node x="1450.12" y="775.98" scaleX="1.12" scaleY="1.12" name="lincoln" id="0:510">
                             <Node x="-1483.86" y="-779.2" name="lincoln-art" id="0:511">
-                                <Shape x="1513.8" y="538.2" name="lincoln-brow-r" id="0:521">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <StraightVertex x="-54" y="-11.4"/>
-                                        <StraightVertex x="49.2" y="-11.4"/>
-                                        <StraightVertex x="54" y="11.4"/>
-                                        <StraightVertex x="-50.4" y="11.4"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Fill>
-                                    <Stroke thickness="4.8" join="round" name="Stroke">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Shape x="1401" y="538.2" name="lincoln-brow-l" id="0:520">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <StraightVertex x="32.4" y="-11.4"/>
-                                        <StraightVertex x="-32.4" y="-11.4"/>
-                                        <StraightVertex x="-19.2001" y="11.4"/>
-                                        <StraightVertex x="26.3999" y="11.4"/>
-                                        <StraightVertex x="32.3999" y="-11.4"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Fill>
-                                    <Stroke thickness="4.8" join="round" name="Stroke">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Shape x="1459.8" y="715.8" name="lincoln-lip-crease" id="0:525">
-                                    <PointsPath name="Path">
-                                        <StraightVertex x="-21" y="0"/>
-                                        <StraightVertex x="21" y="0"/>
-                                    </PointsPath>
-                                    <Stroke thickness="10.8" cap="round" name="Stroke">
-                                        <SolidColor colorValue="FF8D959F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Shape x="1458.6" y="684" opacity="0" name="lincoln-mouth-o" id="0:524">
-                                    <Ellipse originX="0.5" originY="0.5" width="37.3" height="44.4" name="Path"/>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF6F7884" name="Color"/>
-                                    </Fill>
-                                </Shape>
-                                <Shape x="1458.6" y="684" name="lincoln-mouth" id="0:522">
-                                    <!-- Three points in a line at rest. Raising the right end, with the
-                                         middle point's radius rounding the bend, makes a smirk. -->
-                                    <PointsPath name="Path">
-                                        <StraightVertex x="-44.4" y="0"/>
-                                        <StraightVertex x="12" y="0" radius="26" name="lincoln-mouth-bend" id="0:527"/>
-                                        <StraightVertex x="44.4" y="0" name="lincoln-mouth-corner-r" id="0:526"/>
-                                    </PointsPath>
-                                    <Stroke thickness="14.4" cap="round" join="round" name="Stroke">
-                                        <SolidColor colorValue="FF8D959F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Node name="lincoln-nose" id="0:523">
-                                    <Shape x="1437.11" y="646.2" name="lincoln-nose-bottom">
+                                <!-- His features as one group. Sliding it sideways while the head tilts the
+                                     other way makes the head look like it is turning. -->
+                                <Node name="lincoln-features" id="0:528">
+                                    <Shape x="1513.8" y="538.2" name="lincoln-brow-r" id="0:521">
                                         <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="-28.667" y="-4.67999" outRotation="-2.21427" outDistance="1.6"/>
-                                            <CubicDetachedVertex x="-27.707" y="-6.59998" inRotation="3.14159" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="27.4929" y="-6.59998" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="28.9329" y="-4.44" inRotation="-1.15256" inDistance="1.57583"/>
-                                            <CubicDetachedVertex x="24.8529" y="4.44" outRotation="1.98903" outDistance="1.57583"/>
-                                            <CubicDetachedVertex x="21.4929" y="6.59998" inRotation="0" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-18.1071" y="6.59998" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-21.947" y="4.67999" inRotation="0.927303" inDistance="1.59995"/>
+                                            <StraightVertex x="-54" y="-11.4"/>
+                                            <StraightVertex x="49.2" y="-11.4"/>
+                                            <StraightVertex x="54" y="11.4"/>
+                                            <StraightVertex x="-50.4" y="11.4"/>
                                         </PointsPath>
                                         <Fill name="Fill">
-                                            <SolidColor colorValue="FF9DA6B1" name="Color"/>
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
                                         </Fill>
+                                        <Stroke thickness="4.8" join="round" name="Stroke">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Stroke>
                                     </Shape>
-                                    <Shape x="1427.48" y="582" name="lincoln-nose-bridge">
+                                    <Shape x="1401" y="538.2" name="lincoln-brow-l" id="0:520">
                                         <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="7.71655" y="-55.32" outRotation="-1.31346" outDistance="1.57178"/>
-                                            <CubicDetachedVertex x="10.7166" y="-57.6" inRotation="3.14159" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="17.9165" y="-57.6" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="19.9565" y="-55.2" inRotation="-1.42192" inDistance="1.61793"/>
-                                            <CubicDetachedVertex x="0.276489" y="55.2" outRotation="1.71968" outDistance="1.61787"/>
-                                            <CubicDetachedVertex x="-2.48352" y="57.6" inRotation="0" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-18.0835" y="57.6" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-19.8835" y="55.32" inRotation="1.82806" inDistance="1.57174"/>
-                                            <StraightVertex x="7.71643" y="-55.32"/>
+                                            <StraightVertex x="32.4" y="-11.4"/>
+                                            <StraightVertex x="-32.4" y="-11.4"/>
+                                            <StraightVertex x="-19.2001" y="11.4"/>
+                                            <StraightVertex x="26.3999" y="11.4"/>
+                                            <StraightVertex x="32.3999" y="-11.4"/>
                                         </PointsPath>
                                         <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
                                         </Fill>
+                                        <Stroke thickness="4.8" join="round" name="Stroke">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Stroke>
                                     </Shape>
-                                    <Shape x="1447.25" y="582" name="lincoln-nose-side">
-                                        <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="0.192505" y="-55.2" outRotation="-1.42191" outDistance="1.61787"/>
-                                            <CubicDetachedVertex x="2.95251" y="-57.6" inRotation="3.14159" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="7.75256" y="-57.6" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="10.3926" y="-55.2" inRotation="-1.67048" inDistance="1.60802"/>
-                                            <CubicDetachedVertex x="19.5126" y="55.2" outRotation="1.4711" outDistance="1.60796"/>
-                                            <CubicDetachedVertex x="17.3525" y="57.6" inRotation="0" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-17.4475" y="57.6" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-19.4875" y="55.2" inRotation="1.71968" inDistance="1.61793"/>
+                                    <Shape x="1459.8" y="715.8" name="lincoln-lip-crease" id="0:525">
+                                        <PointsPath name="Path">
+                                            <StraightVertex x="-21" y="0"/>
+                                            <StraightVertex x="21" y="0"/>
                                         </PointsPath>
+                                        <Stroke thickness="10.8" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF8D959F" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="1458.6" y="684" opacity="0" name="lincoln-mouth-o" id="0:524">
+                                        <Ellipse originX="0.5" originY="0.5" width="37.3" height="44.4" name="Path"/>
                                         <Fill name="Fill">
-                                            <SolidColor colorValue="FFD2D7DD" name="Color"/>
+                                            <SolidColor colorValue="FF6F7884" name="Color"/>
                                         </Fill>
                                     </Shape>
-                                </Node>
-                                <Node name="lincoln-eye-r" id="0:513">
-                                    <Node name="Group">
-                                        <Node name="lincoln-eye-r-inner">
-                                            <Shape x="1517.34" y="533.7" name="lincoln-eye-r-lid" id="0:515">
-                                                <Rectangle originX="0.5" originY="0.5" width="62.76" height="46.2" name="Path"/>
-                                                <Fill name="Fill">
-                                                    <SolidColor colorValue="FFCFD4DB" name="Color"/>
-                                                </Fill>
-                                            </Shape>
-                                            <Node name="lincoln-eye-r-look" id="0:517">
-                                                <DataBindContext sourcePathIds="0:160-0:164-0:171" propertyKey="13"/>
-                                                <DataBindContext sourcePathIds="0:160-0:164-0:172" propertyKey="14"/>
-                                                <Shape x="1517.4" y="567.12" name="lincoln-eye-r-pupil" id="0:519">
-                                                    <Ellipse originX="0.5" originY="0.5" width="22.56" height="22.56" name="Path"/>
-                                                    <Fill name="Fill">
-                                                        <SolidColor colorValue="FF2B323A" name="Color"/>
-                                                    </Fill>
-                                                </Shape>
-                                            </Node>
-                                        </Node>
-                                        <ClippingShape sourceId="0:405" name="Clip"/>
-                                    </Node>
-                                    <Shape x="1517.4" y="564" name="lincoln-eye-r-eyeball">
-                                        <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
-                                        </Fill>
+                                    <Shape x="1458.6" y="684" name="lincoln-mouth" id="0:522">
+                                        <!-- Three points in a line at rest. Raising the right end, with the
+                                             middle point's radius rounding the bend, makes a smirk. -->
+                                        <PointsPath name="Path">
+                                            <StraightVertex x="-44.4" y="0"/>
+                                            <StraightVertex x="12" y="0" radius="26" name="lincoln-mouth-bend" id="0:527"/>
+                                            <StraightVertex x="44.4" y="0" name="lincoln-mouth-corner-r" id="0:526"/>
+                                        </PointsPath>
+                                        <Stroke thickness="14.4" cap="round" join="round" name="Stroke">
+                                            <SolidColor colorValue="FF8D959F" name="Color"/>
+                                        </Stroke>
                                     </Shape>
-                                    <Shape x="1517.4" y="564" name="lincoln-eye-r-socket">
-                                        <Ellipse originX="0.5" originY="0.5" width="64.08" height="47.52" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFCFD4DB" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Node name="lincoln-eye-r-clip" id="0:405">
-                                        <Shape x="1517.4" y="564" name="ellipse">
-                                            <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                    <Node name="lincoln-nose" id="0:523">
+                                        <Shape x="1437.11" y="646.2" name="lincoln-nose-bottom">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="-28.667" y="-4.67999" outRotation="-2.21427" outDistance="1.6"/>
+                                                <CubicDetachedVertex x="-27.707" y="-6.59998" inRotation="3.14159" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="27.4929" y="-6.59998" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="28.9329" y="-4.44" inRotation="-1.15256" inDistance="1.57583"/>
+                                                <CubicDetachedVertex x="24.8529" y="4.44" outRotation="1.98903" outDistance="1.57583"/>
+                                                <CubicDetachedVertex x="21.4929" y="6.59998" inRotation="0" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-18.1071" y="6.59998" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-21.947" y="4.67999" inRotation="0.927303" inDistance="1.59995"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FF9DA6B1" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="1427.48" y="582" name="lincoln-nose-bridge">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="7.71655" y="-55.32" outRotation="-1.31346" outDistance="1.57178"/>
+                                                <CubicDetachedVertex x="10.7166" y="-57.6" inRotation="3.14159" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="17.9165" y="-57.6" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="19.9565" y="-55.2" inRotation="-1.42192" inDistance="1.61793"/>
+                                                <CubicDetachedVertex x="0.276489" y="55.2" outRotation="1.71968" outDistance="1.61787"/>
+                                                <CubicDetachedVertex x="-2.48352" y="57.6" inRotation="0" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-18.0835" y="57.6" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-19.8835" y="55.32" inRotation="1.82806" inDistance="1.57174"/>
+                                                <StraightVertex x="7.71643" y="-55.32"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="1447.25" y="582" name="lincoln-nose-side">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="0.192505" y="-55.2" outRotation="-1.42191" outDistance="1.61787"/>
+                                                <CubicDetachedVertex x="2.95251" y="-57.6" inRotation="3.14159" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="7.75256" y="-57.6" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="10.3926" y="-55.2" inRotation="-1.67048" inDistance="1.60802"/>
+                                                <CubicDetachedVertex x="19.5126" y="55.2" outRotation="1.4711" outDistance="1.60796"/>
+                                                <CubicDetachedVertex x="17.3525" y="57.6" inRotation="0" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-17.4475" y="57.6" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-19.4875" y="55.2" inRotation="1.71968" inDistance="1.61793"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFD2D7DD" name="Color"/>
+                                            </Fill>
                                         </Shape>
                                     </Node>
-                                </Node>
-                                <Node name="lincoln-eye-l" id="0:512">
-                                    <Node name="Group">
-                                        <Node name="lincoln-eye-l-inner">
-                                            <Shape x="1403.34" y="533.7" name="lincoln-eye-l-lid" id="0:514">
-                                                <Rectangle originX="0.5" originY="0.5" width="62.76" height="46.2" name="Path"/>
-                                                <Fill name="Fill">
-                                                    <SolidColor colorValue="FFCFD4DB" name="Color"/>
-                                                </Fill>
-                                            </Shape>
-                                            <Node name="lincoln-eye-l-look" id="0:516">
-                                                <DataBindContext sourcePathIds="0:160-0:164-0:171" propertyKey="13"/>
-                                                <DataBindContext sourcePathIds="0:160-0:164-0:172" propertyKey="14"/>
-                                                <Shape x="1403.4" y="567.12" name="lincoln-eye-l-pupil" id="0:518">
-                                                    <Ellipse originX="0.5" originY="0.5" width="22.56" height="22.56" name="Path"/>
+                                    <Node name="lincoln-eye-r" id="0:513">
+                                        <Node name="Group">
+                                            <Node name="lincoln-eye-r-inner">
+                                                <Shape x="1517.34" y="533.7" name="lincoln-eye-r-lid" id="0:515">
+                                                    <Rectangle originX="0.5" originY="0.5" width="62.76" height="46.2" name="Path"/>
                                                     <Fill name="Fill">
-                                                        <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        <SolidColor colorValue="FFCFD4DB" name="Color"/>
                                                     </Fill>
                                                 </Shape>
+                                                <Node name="lincoln-eye-r-look" id="0:517">
+                                                    <DataBindContext sourcePathIds="0:160-0:164-0:171" propertyKey="13"/>
+                                                    <DataBindContext sourcePathIds="0:160-0:164-0:172" propertyKey="14"/>
+                                                    <Shape x="1517.4" y="567.12" name="lincoln-eye-r-pupil" id="0:519">
+                                                        <Ellipse originX="0.5" originY="0.5" width="22.56" height="22.56" name="Path"/>
+                                                        <Fill name="Fill">
+                                                            <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        </Fill>
+                                                    </Shape>
+                                                </Node>
                                             </Node>
+                                            <ClippingShape sourceId="0:405" name="Clip"/>
                                         </Node>
-                                        <ClippingShape sourceId="0:406" name="Clip"/>
-                                    </Node>
-                                    <Shape x="1403.4" y="564" name="lincoln-eye-l-eyeball">
-                                        <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Shape x="1403.4" y="564" name="lincoln-eye-l-socket">
-                                        <Ellipse originX="0.5" originY="0.5" width="64.08" height="47.52" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFCFD4DB" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Node name="lincoln-eye-l-clip" id="0:406">
-                                        <Shape x="1403.4" y="564" name="ellipse">
+                                        <Shape x="1517.4" y="564" name="lincoln-eye-r-eyeball">
                                             <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
                                         </Shape>
+                                        <Shape x="1517.4" y="564" name="lincoln-eye-r-socket">
+                                            <Ellipse originX="0.5" originY="0.5" width="64.08" height="47.52" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFCFD4DB" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Node name="lincoln-eye-r-clip" id="0:405">
+                                            <Shape x="1517.4" y="564" name="ellipse">
+                                                <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                            </Shape>
+                                        </Node>
+                                    </Node>
+                                    <Node name="lincoln-eye-l" id="0:512">
+                                        <Node name="Group">
+                                            <Node name="lincoln-eye-l-inner">
+                                                <Shape x="1403.34" y="533.7" name="lincoln-eye-l-lid" id="0:514">
+                                                    <Rectangle originX="0.5" originY="0.5" width="62.76" height="46.2" name="Path"/>
+                                                    <Fill name="Fill">
+                                                        <SolidColor colorValue="FFCFD4DB" name="Color"/>
+                                                    </Fill>
+                                                </Shape>
+                                                <Node name="lincoln-eye-l-look" id="0:516">
+                                                    <DataBindContext sourcePathIds="0:160-0:164-0:171" propertyKey="13"/>
+                                                    <DataBindContext sourcePathIds="0:160-0:164-0:172" propertyKey="14"/>
+                                                    <Shape x="1403.4" y="567.12" name="lincoln-eye-l-pupil" id="0:518">
+                                                        <Ellipse originX="0.5" originY="0.5" width="22.56" height="22.56" name="Path"/>
+                                                        <Fill name="Fill">
+                                                            <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        </Fill>
+                                                    </Shape>
+                                                </Node>
+                                            </Node>
+                                            <ClippingShape sourceId="0:406" name="Clip"/>
+                                        </Node>
+                                        <Shape x="1403.4" y="564" name="lincoln-eye-l-eyeball">
+                                            <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="1403.4" y="564" name="lincoln-eye-l-socket">
+                                            <Ellipse originX="0.5" originY="0.5" width="64.08" height="47.52" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFCFD4DB" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Node name="lincoln-eye-l-clip" id="0:406">
+                                            <Shape x="1403.4" y="564" name="ellipse">
+                                                <Ellipse originX="0.5" originY="0.5" width="58.08" height="41.28" name="Path"/>
+                                            </Shape>
+                                        </Node>
                                     </Node>
                                 </Node>
                                 <Shape x="1428.65" y="400.236" name="lincoln-hair-tuft">
@@ -772,175 +780,179 @@
                         </Node>
                         <Node x="874.2" y="572.56" name="jefferson" id="0:450">
                             <Node x="-874.2" y="-572.56" name="jefferson-art" id="0:451">
-                                <Shape x="937.8" y="371.4" name="jefferson-brow-r" id="0:461">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <CubicDetachedVertex x="-39.6" y="-13.2" outRotation="0.0454237" outDistance="26.4273"/>
-                                        <CubicDetachedVertex x="39.6" y="2.39999" inRotation="-2.80627" inDistance="27.9571"/>
-                                        <CubicDetachedVertex x="39.6" y="13.2" outRotation="-2.93257" outDistance="26.9874"/>
-                                        <CubicDetachedVertex x="-39.6" y="4.79999" inRotation="0" inDistance="26.4"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Fill>
-                                    <Stroke thickness="4.8" join="round" name="Stroke">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Shape x="825" y="367.14" name="jefferson-brow-l" id="0:460">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <CubicDetachedVertex x="46.8" y="-10.14" outRotation="-3.11596" outDistance="31.2103"/>
-                                        <CubicDetachedVertex x="-46.8" y="-0.539948" inRotation="-0.2268" inDistance="32.0199"/>
-                                        <CubicDetachedVertex x="-46.8" y="10.26" outRotation="-0.114877" outDistance="31.407"/>
-                                        <CubicDetachedVertex x="46.8" y="7.86005" inRotation="-3.07758" inDistance="31.264"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Fill>
-                                    <Stroke thickness="4.8" join="round" name="Stroke">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Shape x="898.8" y="495.6" opacity="0" name="jefferson-mouth-o" id="0:464">
-                                    <Ellipse originX="0.5" originY="0.5" width="39.8" height="47.4" name="Path"/>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF6F7884" name="Color"/>
-                                    </Fill>
-                                </Shape>
-                                <Shape x="898.8" y="495.6" name="jefferson-mouth" id="0:462">
-                                    <PointsPath name="Path">
-                                        <StraightVertex x="-47.4" y="0"/>
-                                        <StraightVertex x="47.4" y="0"/>
-                                    </PointsPath>
-                                    <Stroke thickness="12" cap="round" name="Stroke">
-                                        <SolidColor colorValue="FF77808D" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Node name="jefferson-nose" id="0:463">
-                                    <Shape x="892.093" y="471.79" name="jefferson-nose-bottom">
+                                <!-- His features as one group. Sliding it sideways while the head tilts the
+                                     other way makes the head look like it is turning. -->
+                                <Node name="jefferson-features" id="0:465">
+                                    <Shape x="937.8" y="371.4" name="jefferson-brow-r" id="0:461">
                                         <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="-31.3329" y="-3.91" outRotation="-2.0376" outDistance="1.42214"/>
-                                            <CubicDetachedVertex x="-29.8929" y="-5.81" inRotation="3.14159" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="30.1071" y="-5.81" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="31.0671" y="-4.12" inRotation="-0.866581" inDistance="1.48271"/>
-                                            <CubicDetachedVertex x="24.3472" y="4.12" outRotation="2.27504" outDistance="1.48275"/>
-                                            <CubicDetachedVertex x="20.5071" y="5.81" inRotation="0" inDistance="1.60004"/>
-                                            <CubicDetachedVertex x="-23.8929" y="5.81" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-27.2529" y="3.91" inRotation="1.10399" inDistance="1.42214"/>
+                                            <CubicDetachedVertex x="-39.6" y="-13.2" outRotation="0.0454237" outDistance="26.4273"/>
+                                            <CubicDetachedVertex x="39.6" y="2.39999" inRotation="-2.80627" inDistance="27.9571"/>
+                                            <CubicDetachedVertex x="39.6" y="13.2" outRotation="-2.93257" outDistance="26.9874"/>
+                                            <CubicDetachedVertex x="-39.6" y="4.79999" inRotation="0" inDistance="26.4"/>
                                         </PointsPath>
                                         <Fill name="Fill">
-                                            <SolidColor colorValue="FF8A93A0" name="Color"/>
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
                                         </Fill>
+                                        <Stroke thickness="4.8" join="round" name="Stroke">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Stroke>
                                     </Shape>
-                                    <Shape x="904.123" y="423.195" name="jefferson-nose-bridge">
+                                    <Shape x="825" y="367.14" name="jefferson-brow-l" id="0:460">
                                         <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="-19.843" y="-40.675" outRotation="-1.79397" outDistance="1.44586"/>
-                                            <CubicDetachedVertex x="-17.923" y="-42.785" inRotation="3.14159" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-10.723" y="-42.785" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-7.60297" y="-40.775" inRotation="-1.91475" inDistance="1.42337"/>
-                                            <CubicDetachedVertex x="19.757" y="40.775" outRotation="1.22684" outDistance="1.42337"/>
-                                            <CubicDetachedVertex x="18.077" y="42.785" inRotation="0" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="2.47705" y="42.785" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-0.402954" y="40.675" inRotation="1.34762" inDistance="1.44583"/>
-                                            <StraightVertex x="-19.843" y="-40.6649"/>
+                                            <CubicDetachedVertex x="46.8" y="-10.14" outRotation="-3.11596" outDistance="31.2103"/>
+                                            <CubicDetachedVertex x="-46.8" y="-0.539948" inRotation="-0.2268" inDistance="32.0199"/>
+                                            <CubicDetachedVertex x="-46.8" y="10.26" outRotation="-0.114877" outDistance="31.407"/>
+                                            <CubicDetachedVertex x="46.8" y="7.86005" inRotation="-3.07758" inDistance="31.264"/>
                                         </PointsPath>
                                         <Fill name="Fill">
-                                            <SolidColor colorValue="FFE6E9ED" name="Color"/>
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Fill>
+                                        <Stroke thickness="4.8" join="round" name="Stroke">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="898.8" y="495.6" opacity="0" name="jefferson-mouth-o" id="0:464">
+                                        <Ellipse originX="0.5" originY="0.5" width="39.8" height="47.4" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF6F7884" name="Color"/>
                                         </Fill>
                                     </Shape>
-                                    <Shape x="881.957" y="423.19" name="jefferson-nose-side">
-                                        <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="-8.11652" y="-40.67" outRotation="-1.40221" outDistance="1.43028"/>
-                                            <CubicDetachedVertex x="-5.35651" y="-42.78" inRotation="3.14159" inDistance="1.60004"/>
-                                            <CubicDetachedVertex x="-0.556519" y="-42.78" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="2.32349" y="-40.67" inRotation="-1.79398" inDistance="1.44583"/>
-                                            <CubicDetachedVertex x="21.7635" y="40.67" outRotation="1.34762" outDistance="1.44586"/>
-                                            <CubicDetachedVertex x="19.8435" y="42.78" inRotation="0" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-19.7565" y="42.78" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-21.7964" y="40.67" inRotation="1.73943" inDistance="1.43026"/>
+                                    <Shape x="898.8" y="495.6" name="jefferson-mouth" id="0:462">
+                                        <PointsPath name="Path">
+                                            <StraightVertex x="-47.4" y="0"/>
+                                            <StraightVertex x="47.4" y="0"/>
                                         </PointsPath>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                        </Fill>
+                                        <Stroke thickness="12" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF77808D" name="Color"/>
+                                        </Stroke>
                                     </Shape>
-                                </Node>
-                                <Node name="jefferson-eye-r" id="0:453">
-                                    <Node name="Group">
-                                        <Node name="jefferson-eye-r-inner">
-                                            <Shape x="938.94" y="367.38" name="jefferson-eye-r-lid" id="0:455">
-                                                <Rectangle originX="0.5" originY="0.5" width="47.64" height="35.4" name="Path"/>
-                                                <Fill name="Fill">
-                                                    <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                                </Fill>
-                                            </Shape>
-                                            <Node name="jefferson-eye-r-look" id="0:457">
-                                                <DataBindContext sourcePathIds="0:160-0:162-0:171" propertyKey="13"/>
-                                                <DataBindContext sourcePathIds="0:160-0:162-0:172" propertyKey="14"/>
-                                                <Shape x="939" y="392.76" name="jefferson-eye-r-pupil" id="0:459">
-                                                    <Ellipse originX="0.5" originY="0.5" width="16.8" height="16.8" name="Path"/>
-                                                    <Fill name="Fill">
-                                                        <SolidColor colorValue="FF2B323A" name="Color"/>
-                                                    </Fill>
-                                                </Shape>
-                                            </Node>
-                                        </Node>
-                                        <ClippingShape sourceId="0:409" name="Clip"/>
-                                    </Node>
-                                    <Shape x="939" y="390.48" name="jefferson-eye-r-eyeball">
-                                        <Ellipse originX="0.5" originY="0.5" width="42.96" height="30.72" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Shape x="939" y="390.48" name="jefferson-eye-r-socket">
-                                        <Ellipse originX="0.5" originY="0.5" width="48.96" height="36.48" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Node name="jefferson-eye-r-clip" id="0:409">
-                                        <Shape x="939" y="390.48" name="ellipse">
-                                            <Ellipse originX="0.5" originY="0.5" width="42.96" height="30.72" name="Path"/>
+                                    <Node name="jefferson-nose" id="0:463">
+                                        <Shape x="892.093" y="471.79" name="jefferson-nose-bottom">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="-31.3329" y="-3.91" outRotation="-2.0376" outDistance="1.42214"/>
+                                                <CubicDetachedVertex x="-29.8929" y="-5.81" inRotation="3.14159" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="30.1071" y="-5.81" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="31.0671" y="-4.12" inRotation="-0.866581" inDistance="1.48271"/>
+                                                <CubicDetachedVertex x="24.3472" y="4.12" outRotation="2.27504" outDistance="1.48275"/>
+                                                <CubicDetachedVertex x="20.5071" y="5.81" inRotation="0" inDistance="1.60004"/>
+                                                <CubicDetachedVertex x="-23.8929" y="5.81" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-27.2529" y="3.91" inRotation="1.10399" inDistance="1.42214"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FF8A93A0" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="904.123" y="423.195" name="jefferson-nose-bridge">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="-19.843" y="-40.675" outRotation="-1.79397" outDistance="1.44586"/>
+                                                <CubicDetachedVertex x="-17.923" y="-42.785" inRotation="3.14159" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-10.723" y="-42.785" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-7.60297" y="-40.775" inRotation="-1.91475" inDistance="1.42337"/>
+                                                <CubicDetachedVertex x="19.757" y="40.775" outRotation="1.22684" outDistance="1.42337"/>
+                                                <CubicDetachedVertex x="18.077" y="42.785" inRotation="0" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="2.47705" y="42.785" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-0.402954" y="40.675" inRotation="1.34762" inDistance="1.44583"/>
+                                                <StraightVertex x="-19.843" y="-40.6649"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFE6E9ED" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="881.957" y="423.19" name="jefferson-nose-side">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="-8.11652" y="-40.67" outRotation="-1.40221" outDistance="1.43028"/>
+                                                <CubicDetachedVertex x="-5.35651" y="-42.78" inRotation="3.14159" inDistance="1.60004"/>
+                                                <CubicDetachedVertex x="-0.556519" y="-42.78" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="2.32349" y="-40.67" inRotation="-1.79398" inDistance="1.44583"/>
+                                                <CubicDetachedVertex x="21.7635" y="40.67" outRotation="1.34762" outDistance="1.44586"/>
+                                                <CubicDetachedVertex x="19.8435" y="42.78" inRotation="0" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-19.7565" y="42.78" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-21.7964" y="40.67" inRotation="1.73943" inDistance="1.43026"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFAEB6C0" name="Color"/>
+                                            </Fill>
                                         </Shape>
                                     </Node>
-                                </Node>
-                                <Node name="jefferson-eye-l" id="0:452">
-                                    <Node name="Group">
-                                        <Node name="jefferson-eye-l-inner">
-                                            <Shape x="818.94" y="365.58" name="jefferson-eye-l-lid" id="0:454">
-                                                <Rectangle originX="0.5" originY="0.5" width="47.64" height="35.4" name="Path"/>
-                                                <Fill name="Fill">
-                                                    <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                                </Fill>
-                                            </Shape>
-                                            <Node name="jefferson-eye-l-look" id="0:456">
-                                                <DataBindContext sourcePathIds="0:160-0:162-0:171" propertyKey="13"/>
-                                                <DataBindContext sourcePathIds="0:160-0:162-0:172" propertyKey="14"/>
-                                                <Shape x="819" y="390.96" name="jefferson-eye-l-pupil" id="0:458">
-                                                    <Ellipse originX="0.5" originY="0.5" width="16.8" height="16.8" name="Path"/>
+                                    <Node name="jefferson-eye-r" id="0:453">
+                                        <Node name="Group">
+                                            <Node name="jefferson-eye-r-inner">
+                                                <Shape x="938.94" y="367.38" name="jefferson-eye-r-lid" id="0:455">
+                                                    <Rectangle originX="0.5" originY="0.5" width="47.64" height="35.4" name="Path"/>
                                                     <Fill name="Fill">
-                                                        <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        <SolidColor colorValue="FFAEB6C0" name="Color"/>
                                                     </Fill>
                                                 </Shape>
+                                                <Node name="jefferson-eye-r-look" id="0:457">
+                                                    <DataBindContext sourcePathIds="0:160-0:162-0:171" propertyKey="13"/>
+                                                    <DataBindContext sourcePathIds="0:160-0:162-0:172" propertyKey="14"/>
+                                                    <Shape x="939" y="392.76" name="jefferson-eye-r-pupil" id="0:459">
+                                                        <Ellipse originX="0.5" originY="0.5" width="16.8" height="16.8" name="Path"/>
+                                                        <Fill name="Fill">
+                                                            <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        </Fill>
+                                                    </Shape>
+                                                </Node>
                                             </Node>
+                                            <ClippingShape sourceId="0:409" name="Clip"/>
                                         </Node>
-                                        <ClippingShape sourceId="0:410" name="Clip"/>
-                                    </Node>
-                                    <Shape x="819" y="388.56" name="jefferson-eye-l-eyeball">
-                                        <Ellipse originX="0.5" originY="0.5" width="42.96" height="30.72" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Shape x="819" y="388.56" name="jefferson-eye-l-socket">
-                                        <Ellipse originX="0.5" originY="0.5" width="48.96" height="36.48" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Node name="jefferson-eye-l-clip" id="0:410">
-                                        <Shape x="819" y="388.56" name="ellipse">
+                                        <Shape x="939" y="390.48" name="jefferson-eye-r-eyeball">
                                             <Ellipse originX="0.5" originY="0.5" width="42.96" height="30.72" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
                                         </Shape>
+                                        <Shape x="939" y="390.48" name="jefferson-eye-r-socket">
+                                            <Ellipse originX="0.5" originY="0.5" width="48.96" height="36.48" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFAEB6C0" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Node name="jefferson-eye-r-clip" id="0:409">
+                                            <Shape x="939" y="390.48" name="ellipse">
+                                                <Ellipse originX="0.5" originY="0.5" width="42.96" height="30.72" name="Path"/>
+                                            </Shape>
+                                        </Node>
+                                    </Node>
+                                    <Node name="jefferson-eye-l" id="0:452">
+                                        <Node name="Group">
+                                            <Node name="jefferson-eye-l-inner">
+                                                <Shape x="818.94" y="365.58" name="jefferson-eye-l-lid" id="0:454">
+                                                    <Rectangle originX="0.5" originY="0.5" width="47.64" height="35.4" name="Path"/>
+                                                    <Fill name="Fill">
+                                                        <SolidColor colorValue="FFAEB6C0" name="Color"/>
+                                                    </Fill>
+                                                </Shape>
+                                                <Node name="jefferson-eye-l-look" id="0:456">
+                                                    <DataBindContext sourcePathIds="0:160-0:162-0:171" propertyKey="13"/>
+                                                    <DataBindContext sourcePathIds="0:160-0:162-0:172" propertyKey="14"/>
+                                                    <Shape x="819" y="390.96" name="jefferson-eye-l-pupil" id="0:458">
+                                                        <Ellipse originX="0.5" originY="0.5" width="16.8" height="16.8" name="Path"/>
+                                                        <Fill name="Fill">
+                                                            <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        </Fill>
+                                                    </Shape>
+                                                </Node>
+                                            </Node>
+                                            <ClippingShape sourceId="0:410" name="Clip"/>
+                                        </Node>
+                                        <Shape x="819" y="388.56" name="jefferson-eye-l-eyeball">
+                                            <Ellipse originX="0.5" originY="0.5" width="42.96" height="30.72" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="819" y="388.56" name="jefferson-eye-l-socket">
+                                            <Ellipse originX="0.5" originY="0.5" width="48.96" height="36.48" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFAEB6C0" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Node name="jefferson-eye-l-clip" id="0:410">
+                                            <Shape x="819" y="388.56" name="ellipse">
+                                                <Ellipse originX="0.5" originY="0.5" width="42.96" height="30.72" name="Path"/>
+                                            </Shape>
+                                        </Node>
                                     </Node>
                                 </Node>
                                 <Shape x="874.207" y="402.831" name="jefferson-face">
@@ -993,222 +1005,226 @@
                         </Node>
                         <Node x="1117.08" y="742.48" name="roosevelt" id="0:480">
                             <Node x="-1117.08" y="-742.48" name="roosevelt-art" id="0:481">
-                                <Shape x="1204.8" y="525.54" name="roosevelt-brow-r" id="0:491">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <CubicDetachedVertex x="-26.76" y="-8.10004" outRotation="-0.220568" outDistance="18.2829"/>
-                                        <CubicDetachedVertex x="26.76" y="-8.10004" inRotation="-2.92102" inDistance="18.2829"/>
-                                        <CubicDetachedVertex x="26.76" y="3.89996" outRotation="-3.11917" outDistance="17.8444"/>
-                                        <CubicDetachedVertex x="-26.76" y="11.1" inRotation="-0.283623" inDistance="18.5824"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Fill>
-                                    <Stroke thickness="4.8" join="round" name="Stroke">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Shape x="1106.1" y="525.54" name="roosevelt-brow-l" id="0:490">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <CubicDetachedVertex x="46.14" y="-8.10004" outRotation="-3.01245" outDistance="31.0587"/>
-                                        <CubicDetachedVertex x="-46.14" y="-8.10004" inRotation="-0.12948" inDistance="30.9793"/>
-                                        <CubicDetachedVertex x="-46.14" y="3.89996" outRotation="-0.0130209" outDistance="30.7226"/>
-                                        <CubicDetachedVertex x="46.14" y="11.1" inRotation="-2.97434" inDistance="31.2359"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Fill>
-                                    <Stroke thickness="4.8" join="round" name="Stroke">
-                                        <SolidColor colorValue="FF4A535F" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Shape x="1167.09" y="678.558" name="roosevelt-mustache">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <CubicDetachedVertex x="-72.0929" y="21.1622" outRotation="-2.06685" outDistance="7.73192"/>
-                                        <CubicDetachedVertex x="-68.4929" y="3.8822" inRotation="2.48145" inDistance="7.69705"/>
-                                        <CubicDetachedVertex x="-46.533" y="-13.3978" outRotation="-0.661772" outDistance="9.63358"/>
-                                        <CubicDetachedVertex x="-20.9729" y="-24.7979" inRotation="2.96547" inDistance="9.5884"/>
-                                        <CubicDetachedVertex x="-8.73291" y="-27.0779" outRotation="-0.176122" outDistance="9.58827"/>
-                                        <CubicDetachedVertex x="19.587" y="-27.0779" inRotation="-2.96547" inDistance="9.58827"/>
-                                        <CubicDetachedVertex x="31.947" y="-24.7979" outRotation="0.176122" outDistance="9.58827"/>
-                                        <CubicDetachedVertex x="55.947" y="-11.8378" inRotation="-2.32662" inDistance="9.56432"/>
-                                        <CubicDetachedVertex x="69.5071" y="2.56219" outRotation="0.814797" outDistance="7.69665"/>
-                                        <CubicDetachedVertex x="71.9071" y="21.1622" inRotation="-1.07476" inDistance="7.73186"/>
-                                        <CubicDetachedVertex x="71.9071" y="21.1622" outRotation="2.07182" outDistance="7.66164"/>
-                                        <CubicDetachedVertex x="55.8271" y="26.5622" inRotation="0.417173" inDistance="7.70031"/>
-                                        <CubicDetachedVertex x="18.5072" y="9.52222" outRotation="-2.71912" outDistance="9.56055"/>
-                                        <CubicDetachedVertex x="-8.01282" y="8.80225" inRotation="-0.366577" inDistance="9.59763"/>
-                                        <CubicDetachedVertex x="-55.7728" y="27.1622" outRotation="2.78039" outDistance="7.69659"/>
-                                        <CubicDetachedVertex x="-72.0928" y="21.1622" inRotation="1.06979" inDistance="7.66159"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF89929F" name="Color"/>
-                                    </Fill>
-                                </Shape>
-                                <Shape x="1167" y="715.8" opacity="0" name="roosevelt-mouth-o" id="0:494">
-                                    <Ellipse originX="0.5" originY="0.5" width="21.7" height="25.8" name="Path"/>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF6F7884" name="Color"/>
-                                    </Fill>
-                                </Shape>
-                                <Shape x="1167" y="715.8" name="roosevelt-mouth" id="0:492">
-                                    <PointsPath name="Path">
-                                        <StraightVertex x="-25.8" y="0"/>
-                                        <StraightVertex x="25.7999" y="0"/>
-                                    </PointsPath>
-                                    <Stroke thickness="10.8" cap="round" name="Stroke">
-                                        <SolidColor colorValue="FF77808D" name="Color"/>
-                                    </Stroke>
-                                </Shape>
-                                <Node name="roosevelt-glasses">
-                                    <Shape x="1154.04" y="553.5" name="roosevelt-glasses-bridge">
+                                <!-- His features as one group. Sliding it sideways while the head tilts the
+                                     other way makes the head look like it is turning. -->
+                                <Node name="roosevelt-features" id="0:495">
+                                    <Shape x="1204.8" y="525.54" name="roosevelt-brow-r" id="0:491">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <CubicDetachedVertex x="-26.76" y="-8.10004" outRotation="-0.220568" outDistance="18.2829"/>
+                                            <CubicDetachedVertex x="26.76" y="-8.10004" inRotation="-2.92102" inDistance="18.2829"/>
+                                            <CubicDetachedVertex x="26.76" y="3.89996" outRotation="-3.11917" outDistance="17.8444"/>
+                                            <CubicDetachedVertex x="-26.76" y="11.1" inRotation="-0.283623" inDistance="18.5824"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Fill>
+                                        <Stroke thickness="4.8" join="round" name="Stroke">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="1106.1" y="525.54" name="roosevelt-brow-l" id="0:490">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <CubicDetachedVertex x="46.14" y="-8.10004" outRotation="-3.01245" outDistance="31.0587"/>
+                                            <CubicDetachedVertex x="-46.14" y="-8.10004" inRotation="-0.12948" inDistance="30.9793"/>
+                                            <CubicDetachedVertex x="-46.14" y="3.89996" outRotation="-0.0130209" outDistance="30.7226"/>
+                                            <CubicDetachedVertex x="46.14" y="11.1" inRotation="-2.97434" inDistance="31.2359"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Fill>
+                                        <Stroke thickness="4.8" join="round" name="Stroke">
+                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        </Stroke>
+                                    </Shape>
+                                    <Shape x="1167.09" y="678.558" name="roosevelt-mustache" id="0:496">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <CubicDetachedVertex x="-72.0929" y="21.1622" outRotation="-2.06685" outDistance="7.73192"/>
+                                            <CubicDetachedVertex x="-68.4929" y="3.8822" inRotation="2.48145" inDistance="7.69705"/>
+                                            <CubicDetachedVertex x="-46.533" y="-13.3978" outRotation="-0.661772" outDistance="9.63358"/>
+                                            <CubicDetachedVertex x="-20.9729" y="-24.7979" inRotation="2.96547" inDistance="9.5884"/>
+                                            <CubicDetachedVertex x="-8.73291" y="-27.0779" outRotation="-0.176122" outDistance="9.58827"/>
+                                            <CubicDetachedVertex x="19.587" y="-27.0779" inRotation="-2.96547" inDistance="9.58827"/>
+                                            <CubicDetachedVertex x="31.947" y="-24.7979" outRotation="0.176122" outDistance="9.58827"/>
+                                            <CubicDetachedVertex x="55.947" y="-11.8378" inRotation="-2.32662" inDistance="9.56432"/>
+                                            <CubicDetachedVertex x="69.5071" y="2.56219" outRotation="0.814797" outDistance="7.69665"/>
+                                            <CubicDetachedVertex x="71.9071" y="21.1622" inRotation="-1.07476" inDistance="7.73186"/>
+                                            <CubicDetachedVertex x="71.9071" y="21.1622" outRotation="2.07182" outDistance="7.66164"/>
+                                            <CubicDetachedVertex x="55.8271" y="26.5622" inRotation="0.417173" inDistance="7.70031"/>
+                                            <CubicDetachedVertex x="18.5072" y="9.52222" outRotation="-2.71912" outDistance="9.56055"/>
+                                            <CubicDetachedVertex x="-8.01282" y="8.80225" inRotation="-0.366577" inDistance="9.59763"/>
+                                            <CubicDetachedVertex x="-55.7728" y="27.1622" outRotation="2.78039" outDistance="7.69659"/>
+                                            <CubicDetachedVertex x="-72.0928" y="21.1622" inRotation="1.06979" inDistance="7.66159"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF89929F" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="1167" y="715.8" opacity="0" name="roosevelt-mouth-o" id="0:494">
+                                        <Ellipse originX="0.5" originY="0.5" width="21.7" height="25.8" name="Path"/>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF6F7884" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Shape x="1167" y="715.8" name="roosevelt-mouth" id="0:492">
                                         <PointsPath name="Path">
-                                            <CubicDetachedVertex x="-21.9601" y="3.29999" outRotation="-0.541222" outDistance="17.0813"/>
-                                            <CubicDetachedVertex x="21.96" y="3.29999" inRotation="-2.60037" inDistance="17.0813"/>
+                                            <StraightVertex x="-25.8" y="0"/>
+                                            <StraightVertex x="25.7999" y="0"/>
                                         </PointsPath>
-                                        <Stroke thickness="6" cap="round" name="Stroke">
-                                            <SolidColor colorValue="FF4A535F" name="Color"/>
+                                        <Stroke thickness="10.8" cap="round" name="Stroke">
+                                            <SolidColor colorValue="FF77808D" name="Color"/>
                                         </Stroke>
                                     </Shape>
-                                    <Shape x="1204.8" y="564" name="roosevelt-lens-r">
-                                        <Ellipse originX="0.5" originY="0.5" width="57.6" height="57.6" name="Path"/>
-                                        <Stroke thickness="6" cap="round" name="Stroke">
-                                            <SolidColor colorValue="FF4A535F" name="Color"/>
-                                        </Stroke>
-                                    </Shape>
-                                    <Shape x="1103.28" y="564" name="roosevelt-lens-l">
-                                        <Ellipse originX="0.5" originY="0.5" width="57.6" height="57.6" name="Path"/>
-                                        <Stroke thickness="6" cap="round" name="Stroke">
-                                            <SolidColor colorValue="FF4A535F" name="Color"/>
-                                        </Stroke>
-                                    </Shape>
-                                </Node>
-                                <Node name="roosevelt-nose" id="0:493">
-                                    <Shape x="1158.2" y="649.1" name="roosevelt-nose-bottom">
-                                        <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="-37.2424" y="-4.76001" outRotation="-2.05768" outDistance="1.5388"/>
-                                            <CubicDetachedVertex x="-35.9225" y="-6.79999" inRotation="3.14159" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="36.0775" y="-6.79999" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="37.0375" y="-4.98999" inRotation="-0.900067" inDistance="1.54464"/>
-                                            <CubicDetachedVertex x="29.1174" y="4.98999" outRotation="2.24146" outDistance="1.54456"/>
-                                            <CubicDetachedVertex x="25.2775" y="6.79999" inRotation="0" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-28.7225" y="6.79999" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-32.2025" y="4.76001" inRotation="1.08391" inDistance="1.5388"/>
-                                            <StraightVertex x="-37.2426" y="-4.77002"/>
-                                        </PointsPath>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FF8A93A0" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Shape x="1175.04" y="601.105" name="roosevelt-nose-bridge">
-                                        <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="-21.0801" y="-39.425" outRotation="-1.83557" outDistance="1.2226"/>
-                                            <CubicDetachedVertex x="-19.16" y="-41.195" inRotation="3.14159" inDistance="1.6001"/>
-                                            <CubicDetachedVertex x="-11.9601" y="-41.195" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-8.96008" y="-39.515" inRotation="-1.91384" inDistance="1.18929"/>
-                                            <CubicDetachedVertex x="21.0399" y="39.515" outRotation="1.22775" outDistance="1.18929"/>
-                                            <CubicDetachedVertex x="19.2399" y="41.195" inRotation="0" inDistance="1.6001"/>
-                                            <CubicDetachedVertex x="2.43982" y="41.195" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-0.440186" y="39.425" inRotation="1.30602" inDistance="1.2226"/>
-                                            <StraightVertex x="-21.0802" y="-39.425"/>
-                                        </PointsPath>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFE6E9ED" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Shape x="1147.48" y="601.105" name="roosevelt-nose-side">
-                                        <PointsPath isClosed="true" name="Path">
-                                            <CubicDetachedVertex x="-4.08008" y="-39.425" outRotation="-1.30602" outDistance="1.2226"/>
-                                            <CubicDetachedVertex x="-1.20007" y="-41.195" inRotation="3.14159" inDistance="1.59998"/>
-                                            <CubicDetachedVertex x="3.59998" y="-41.195" outRotation="0" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="6.47998" y="-39.425" inRotation="-1.83557" inDistance="1.2226"/>
-                                            <CubicDetachedVertex x="27.12" y="39.425" outRotation="1.30602" outDistance="1.2226"/>
-                                            <CubicDetachedVertex x="25.2" y="41.195" inRotation="0" inDistance="1.6001"/>
-                                            <CubicDetachedVertex x="-25.2001" y="41.195" outRotation="3.14159" outDistance="1.59998"/>
-                                            <CubicDetachedVertex x="-27.1201" y="39.425" inRotation="1.83557" inDistance="1.2226"/>
-                                        </PointsPath>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                </Node>
-                                <Node name="roosevelt-eye-r" id="0:483">
-                                    <Node name="Group">
-                                        <Node name="roosevelt-eye-r-inner">
-                                            <Shape x="1204.8" y="539.28" name="roosevelt-eye-r-lid" id="0:485">
-                                                <Rectangle originX="0.5" originY="0.5" width="51.12" height="37.92" name="Path"/>
-                                                <Fill name="Fill">
-                                                    <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                                </Fill>
-                                            </Shape>
-                                            <Node name="roosevelt-eye-r-look" id="0:487">
-                                                <DataBindContext sourcePathIds="0:160-0:163-0:171" propertyKey="13"/>
-                                                <DataBindContext sourcePathIds="0:160-0:163-0:172" propertyKey="14"/>
-                                                <Shape x="1204.8" y="566.52" name="roosevelt-eye-r-pupil" id="0:489">
-                                                    <Ellipse originX="0.5" originY="0.5" width="19.68" height="19.68" name="Path"/>
-                                                    <Fill name="Fill">
-                                                        <SolidColor colorValue="FF2B323A" name="Color"/>
-                                                    </Fill>
-                                                </Shape>
-                                            </Node>
-                                        </Node>
-                                        <ClippingShape sourceId="0:411" name="Clip"/>
-                                    </Node>
-                                    <Shape x="1204.8" y="564" name="roosevelt-eye-r-eyeball">
-                                        <Ellipse originX="0.5" originY="0.5" width="46.32" height="33.12" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Shape x="1204.8" y="564" name="roosevelt-eye-r-socket">
-                                        <Ellipse originX="0.5" originY="0.5" width="52.32" height="39.12" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Node name="roosevelt-eye-r-clip" id="0:411">
-                                        <Shape x="1204.8" y="564" name="ellipse">
-                                            <Ellipse originX="0.5" originY="0.5" width="46.32" height="33.12" name="Path"/>
+                                    <Node name="roosevelt-glasses">
+                                        <Shape x="1154.04" y="553.5" name="roosevelt-glasses-bridge">
+                                            <PointsPath name="Path">
+                                                <CubicDetachedVertex x="-21.9601" y="3.29999" outRotation="-0.541222" outDistance="17.0813"/>
+                                                <CubicDetachedVertex x="21.96" y="3.29999" inRotation="-2.60037" inDistance="17.0813"/>
+                                            </PointsPath>
+                                            <Stroke thickness="6" cap="round" name="Stroke">
+                                                <SolidColor colorValue="FF4A535F" name="Color"/>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape x="1204.8" y="564" name="roosevelt-lens-r">
+                                            <Ellipse originX="0.5" originY="0.5" width="57.6" height="57.6" name="Path"/>
+                                            <Stroke thickness="6" cap="round" name="Stroke">
+                                                <SolidColor colorValue="FF4A535F" name="Color"/>
+                                            </Stroke>
+                                        </Shape>
+                                        <Shape x="1103.28" y="564" name="roosevelt-lens-l">
+                                            <Ellipse originX="0.5" originY="0.5" width="57.6" height="57.6" name="Path"/>
+                                            <Stroke thickness="6" cap="round" name="Stroke">
+                                                <SolidColor colorValue="FF4A535F" name="Color"/>
+                                            </Stroke>
                                         </Shape>
                                     </Node>
-                                </Node>
-                                <Node name="roosevelt-eye-l" id="0:482">
-                                    <Node name="Group">
-                                        <Node name="roosevelt-eye-l-inner">
-                                            <Shape x="1103.28" y="539.28" name="roosevelt-eye-l-lid" id="0:484">
-                                                <Rectangle originX="0.5" originY="0.5" width="51.12" height="37.92" name="Path"/>
-                                                <Fill name="Fill">
-                                                    <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                                </Fill>
-                                            </Shape>
-                                            <Node name="roosevelt-eye-l-look" id="0:486">
-                                                <DataBindContext sourcePathIds="0:160-0:163-0:171" propertyKey="13"/>
-                                                <DataBindContext sourcePathIds="0:160-0:163-0:172" propertyKey="14"/>
-                                                <Shape x="1103.28" y="566.52" name="roosevelt-eye-l-pupil" id="0:488">
-                                                    <Ellipse originX="0.5" originY="0.5" width="19.68" height="19.68" name="Path"/>
+                                    <Node name="roosevelt-nose" id="0:493">
+                                        <Shape x="1158.2" y="649.1" name="roosevelt-nose-bottom">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="-37.2424" y="-4.76001" outRotation="-2.05768" outDistance="1.5388"/>
+                                                <CubicDetachedVertex x="-35.9225" y="-6.79999" inRotation="3.14159" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="36.0775" y="-6.79999" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="37.0375" y="-4.98999" inRotation="-0.900067" inDistance="1.54464"/>
+                                                <CubicDetachedVertex x="29.1174" y="4.98999" outRotation="2.24146" outDistance="1.54456"/>
+                                                <CubicDetachedVertex x="25.2775" y="6.79999" inRotation="0" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-28.7225" y="6.79999" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-32.2025" y="4.76001" inRotation="1.08391" inDistance="1.5388"/>
+                                                <StraightVertex x="-37.2426" y="-4.77002"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FF8A93A0" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="1175.04" y="601.105" name="roosevelt-nose-bridge">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="-21.0801" y="-39.425" outRotation="-1.83557" outDistance="1.2226"/>
+                                                <CubicDetachedVertex x="-19.16" y="-41.195" inRotation="3.14159" inDistance="1.6001"/>
+                                                <CubicDetachedVertex x="-11.9601" y="-41.195" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-8.96008" y="-39.515" inRotation="-1.91384" inDistance="1.18929"/>
+                                                <CubicDetachedVertex x="21.0399" y="39.515" outRotation="1.22775" outDistance="1.18929"/>
+                                                <CubicDetachedVertex x="19.2399" y="41.195" inRotation="0" inDistance="1.6001"/>
+                                                <CubicDetachedVertex x="2.43982" y="41.195" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-0.440186" y="39.425" inRotation="1.30602" inDistance="1.2226"/>
+                                                <StraightVertex x="-21.0802" y="-39.425"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFE6E9ED" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="1147.48" y="601.105" name="roosevelt-nose-side">
+                                            <PointsPath isClosed="true" name="Path">
+                                                <CubicDetachedVertex x="-4.08008" y="-39.425" outRotation="-1.30602" outDistance="1.2226"/>
+                                                <CubicDetachedVertex x="-1.20007" y="-41.195" inRotation="3.14159" inDistance="1.59998"/>
+                                                <CubicDetachedVertex x="3.59998" y="-41.195" outRotation="0" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="6.47998" y="-39.425" inRotation="-1.83557" inDistance="1.2226"/>
+                                                <CubicDetachedVertex x="27.12" y="39.425" outRotation="1.30602" outDistance="1.2226"/>
+                                                <CubicDetachedVertex x="25.2" y="41.195" inRotation="0" inDistance="1.6001"/>
+                                                <CubicDetachedVertex x="-25.2001" y="41.195" outRotation="3.14159" outDistance="1.59998"/>
+                                                <CubicDetachedVertex x="-27.1201" y="39.425" inRotation="1.83557" inDistance="1.2226"/>
+                                            </PointsPath>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFAEB6C0" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                    </Node>
+                                    <Node name="roosevelt-eye-r" id="0:483">
+                                        <Node name="Group">
+                                            <Node name="roosevelt-eye-r-inner">
+                                                <Shape x="1204.8" y="539.28" name="roosevelt-eye-r-lid" id="0:485">
+                                                    <Rectangle originX="0.5" originY="0.5" width="51.12" height="37.92" name="Path"/>
                                                     <Fill name="Fill">
-                                                        <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        <SolidColor colorValue="FFAEB6C0" name="Color"/>
                                                     </Fill>
                                                 </Shape>
+                                                <Node name="roosevelt-eye-r-look" id="0:487">
+                                                    <DataBindContext sourcePathIds="0:160-0:163-0:171" propertyKey="13"/>
+                                                    <DataBindContext sourcePathIds="0:160-0:163-0:172" propertyKey="14"/>
+                                                    <Shape x="1204.8" y="566.52" name="roosevelt-eye-r-pupil" id="0:489">
+                                                        <Ellipse originX="0.5" originY="0.5" width="19.68" height="19.68" name="Path"/>
+                                                        <Fill name="Fill">
+                                                            <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        </Fill>
+                                                    </Shape>
+                                                </Node>
                                             </Node>
+                                            <ClippingShape sourceId="0:411" name="Clip"/>
                                         </Node>
-                                        <ClippingShape sourceId="0:412" name="Clip"/>
-                                    </Node>
-                                    <Shape x="1103.28" y="564" name="roosevelt-eye-l-eyeball">
-                                        <Ellipse originX="0.5" originY="0.5" width="46.32" height="33.12" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFFFFFFF" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Shape x="1103.28" y="564" name="roosevelt-eye-l-socket">
-                                        <Ellipse originX="0.5" originY="0.5" width="52.32" height="39.12" name="Path"/>
-                                        <Fill name="Fill">
-                                            <SolidColor colorValue="FFAEB6C0" name="Color"/>
-                                        </Fill>
-                                    </Shape>
-                                    <Node name="roosevelt-eye-l-clip" id="0:412">
-                                        <Shape x="1103.28" y="564" name="ellipse">
+                                        <Shape x="1204.8" y="564" name="roosevelt-eye-r-eyeball">
                                             <Ellipse originX="0.5" originY="0.5" width="46.32" height="33.12" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
                                         </Shape>
+                                        <Shape x="1204.8" y="564" name="roosevelt-eye-r-socket">
+                                            <Ellipse originX="0.5" originY="0.5" width="52.32" height="39.12" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFAEB6C0" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Node name="roosevelt-eye-r-clip" id="0:411">
+                                            <Shape x="1204.8" y="564" name="ellipse">
+                                                <Ellipse originX="0.5" originY="0.5" width="46.32" height="33.12" name="Path"/>
+                                            </Shape>
+                                        </Node>
+                                    </Node>
+                                    <Node name="roosevelt-eye-l" id="0:482">
+                                        <Node name="Group">
+                                            <Node name="roosevelt-eye-l-inner">
+                                                <Shape x="1103.28" y="539.28" name="roosevelt-eye-l-lid" id="0:484">
+                                                    <Rectangle originX="0.5" originY="0.5" width="51.12" height="37.92" name="Path"/>
+                                                    <Fill name="Fill">
+                                                        <SolidColor colorValue="FFAEB6C0" name="Color"/>
+                                                    </Fill>
+                                                </Shape>
+                                                <Node name="roosevelt-eye-l-look" id="0:486">
+                                                    <DataBindContext sourcePathIds="0:160-0:163-0:171" propertyKey="13"/>
+                                                    <DataBindContext sourcePathIds="0:160-0:163-0:172" propertyKey="14"/>
+                                                    <Shape x="1103.28" y="566.52" name="roosevelt-eye-l-pupil" id="0:488">
+                                                        <Ellipse originX="0.5" originY="0.5" width="19.68" height="19.68" name="Path"/>
+                                                        <Fill name="Fill">
+                                                            <SolidColor colorValue="FF2B323A" name="Color"/>
+                                                        </Fill>
+                                                    </Shape>
+                                                </Node>
+                                            </Node>
+                                            <ClippingShape sourceId="0:412" name="Clip"/>
+                                        </Node>
+                                        <Shape x="1103.28" y="564" name="roosevelt-eye-l-eyeball">
+                                            <Ellipse originX="0.5" originY="0.5" width="46.32" height="33.12" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFFFFFFF" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape x="1103.28" y="564" name="roosevelt-eye-l-socket">
+                                            <Ellipse originX="0.5" originY="0.5" width="52.32" height="39.12" name="Path"/>
+                                            <Fill name="Fill">
+                                                <SolidColor colorValue="FFAEB6C0" name="Color"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Node name="roosevelt-eye-l-clip" id="0:412">
+                                            <Shape x="1103.28" y="564" name="ellipse">
+                                                <Ellipse originX="0.5" originY="0.5" width="46.32" height="33.12" name="Path"/>
+                                            </Shape>
+                                        </Node>
                                     </Node>
                                 </Node>
                                 <Shape x="1116.81" y="419.095" name="roosevelt-hair">
@@ -3468,25 +3484,44 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation duration="96" name="Roosevelt Side Eye" id="0:652">
+        <LinearAnimation duration="144" name="Roosevelt Side Eye" id="0:652">
+            <!-- The head tilts away from his neighbour. It is the first thing to move and the last to stop, out and back: everything else happens inside it. -->
+            <KeyedObject objectId="0:480">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="10" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.045" frame="36" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.045" frame="100" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="144" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- The glance: pupils snap toward his neighbour and hold. On the way back they go first of the face. -->
             <KeyedObject objectId="0:488">
                 <KeyedProperty property="x">
                     <KeyFrameDouble value="1103.28" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1103.28" frame="4" interpolationType="cubic">
+                    <KeyFrameDouble value="1103.28" frame="16" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1114.28" frame="11" interpolationType="cubic">
+                    <KeyFrameDouble value="1114.28" frame="23" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1114.28" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="1114.28" frame="106" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1103.28" frame="118" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1103.28" frame="74" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1103.28" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="1103.28" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:489">
@@ -3494,36 +3529,40 @@
                     <KeyFrameDouble value="1204.8" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1204.8" frame="4" interpolationType="cubic">
+                    <KeyFrameDouble value="1204.8" frame="16" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1215.8" frame="11" interpolationType="cubic">
+                    <KeyFrameDouble value="1215.8" frame="23" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1215.8" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="1215.8" frame="106" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1204.8" frame="118" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1204.8" frame="74" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1204.8" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="1204.8" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
+            <!-- Eyes narrow. -->
             <KeyedObject objectId="0:484">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="539.28" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="548.28" frame="8" interpolationType="cubic">
+                    <KeyFrameDouble value="539.28" frame="14" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="548.28" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="544.28" frame="22" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="539.28" frame="76" interpolationType="cubic">
+                    <KeyFrameDouble value="544.28" frame="109" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="539.28" frame="121" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="539.28" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:485">
@@ -3531,33 +3570,40 @@
                     <KeyFrameDouble value="539.28" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="548.28" frame="8" interpolationType="cubic">
+                    <KeyFrameDouble value="539.28" frame="14" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="548.28" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="544.28" frame="22" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="539.28" frame="76" interpolationType="cubic">
+                    <KeyFrameDouble value="544.28" frame="109" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="539.28" frame="121" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="539.28" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
+            <!-- Brows lower. -->
             <KeyedObject objectId="0:490">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="525.54" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="530.54" frame="8" interpolationType="cubic">
+                    <KeyFrameDouble value="525.54" frame="15" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="530.54" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="530.54" frame="23" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="525.54" frame="76" interpolationType="cubic">
+                    <KeyFrameDouble value="530.54" frame="110" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="525.54" frame="122" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="525.54" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="525.54" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:491">
@@ -3565,33 +3611,118 @@
                     <KeyFrameDouble value="525.54" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="530.54" frame="8" interpolationType="cubic">
+                    <KeyFrameDouble value="525.54" frame="15" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="530.54" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="530.54" frame="23" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="525.54" frame="76" interpolationType="cubic">
+                    <KeyFrameDouble value="530.54" frame="110" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="525.54" frame="122" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="525.54" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="525.54" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
-            <KeyedObject objectId="0:480">
+            <!-- His features slide toward his neighbour, so the head reads as turning to look. -->
+            <KeyedObject objectId="0:495">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="16" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="5" frame="30" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="5" frame="112" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="128" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="144" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- The mouth tilts, the end nearer Lincoln dropping. -->
+            <KeyedObject objectId="0:492">
                 <KeyedProperty property="rotation">
                     <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-0.025" frame="14" interpolationType="cubic">
+                    <KeyFrameDouble value="0" frame="18" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-0.025" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="0.05" frame="31" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="80" interpolationType="cubic">
+                    <KeyFrameDouble value="0.05" frame="114" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="130" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="144" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- The mustache tips over about 6 degrees and shifts toward Lincoln as it does: cockeyed on purpose. This is his reaction to meeting Lincoln's eye. -->
+            <KeyedObject objectId="0:496">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="20" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.107" frame="34" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.107" frame="116" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="132" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="144" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="1167.09" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1167.09" frame="20" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1173.09" frame="34" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1173.09" frame="116" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1167.09" frame="132" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1167.09" frame="144" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="678.558" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="678.558" frame="20" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="676.558" frame="34" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="676.558" frame="116" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="678.558" frame="132" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="678.558" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
@@ -4445,25 +4576,41 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation duration="96" name="Lincoln Side Eye" id="0:662">
+        <LinearAnimation duration="144" name="Lincoln Side Eye" id="0:662">
+            <!-- The head tilts away from his neighbour. It is the first thing to move and the last to stop, out and back: everything else happens inside it. -->
+            <KeyedObject objectId="0:510">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.045" frame="26" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.045" frame="100" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="144" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- The glance: pupils snap toward his neighbour and hold. On the way back they go first of the face. -->
             <KeyedObject objectId="0:518">
                 <KeyedProperty property="x">
                     <KeyFrameDouble value="1403.4" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1403.4" frame="4" interpolationType="cubic">
+                    <KeyFrameDouble value="1403.4" frame="6" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1392.4" frame="11" interpolationType="cubic">
+                    <KeyFrameDouble value="1392.4" frame="13" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1392.4" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="1392.4" frame="106" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1403.4" frame="118" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1403.4" frame="74" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1403.4" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="1403.4" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:519">
@@ -4471,36 +4618,40 @@
                     <KeyFrameDouble value="1517.4" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1517.4" frame="4" interpolationType="cubic">
+                    <KeyFrameDouble value="1517.4" frame="6" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1506.4" frame="11" interpolationType="cubic">
+                    <KeyFrameDouble value="1506.4" frame="13" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1506.4" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="1506.4" frame="106" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1517.4" frame="118" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1517.4" frame="74" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1517.4" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="1517.4" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
+            <!-- Eyes narrow. -->
             <KeyedObject objectId="0:514">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="533.7" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="542.7" frame="8" interpolationType="cubic">
+                    <KeyFrameDouble value="533.7" frame="4" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="542.7" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="542.7" frame="12" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="533.7" frame="76" interpolationType="cubic">
+                    <KeyFrameDouble value="542.7" frame="109" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="533.7" frame="121" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="533.7" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:515">
@@ -4508,33 +4659,40 @@
                     <KeyFrameDouble value="533.7" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="542.7" frame="8" interpolationType="cubic">
+                    <KeyFrameDouble value="533.7" frame="4" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="542.7" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="542.7" frame="12" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="533.7" frame="76" interpolationType="cubic">
+                    <KeyFrameDouble value="542.7" frame="109" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="533.7" frame="121" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="533.7" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
+            <!-- Brows lower. -->
             <KeyedObject objectId="0:520">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="538.2" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="543.2" frame="8" interpolationType="cubic">
+                    <KeyFrameDouble value="538.2" frame="5" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="543.2" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="543.2" frame="13" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="538.2" frame="76" interpolationType="cubic">
+                    <KeyFrameDouble value="543.2" frame="110" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="538.2" frame="122" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="538.2" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="538.2" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:521">
@@ -4542,33 +4700,81 @@
                     <KeyFrameDouble value="538.2" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="543.2" frame="8" interpolationType="cubic">
+                    <KeyFrameDouble value="538.2" frame="5" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="543.2" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="543.2" frame="13" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="538.2" frame="76" interpolationType="cubic">
+                    <KeyFrameDouble value="543.2" frame="110" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="538.2" frame="122" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="538.2" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="538.2" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
-            <KeyedObject objectId="0:510">
+            <!-- His features slide toward his neighbour, so the head reads as turning to look. -->
+            <KeyedObject objectId="0:528">
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="6" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-9" frame="20" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-9" frame="112" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="128" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="144" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- The mouth tilts, the end nearer his neighbour dropping. -->
+            <KeyedObject objectId="0:522">
                 <KeyedProperty property="rotation">
                     <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0.025" frame="14" interpolationType="cubic">
+                    <KeyFrameDouble value="0" frame="8" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0.025" frame="62" interpolationType="cubic">
+                    <KeyFrameDouble value="-0.05" frame="21" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="80" interpolationType="cubic">
+                    <KeyFrameDouble value="-0.05" frame="114" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="130" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="96" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="144" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:525">
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="10" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.02" frame="23" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.02" frame="116" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="132" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="144" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
