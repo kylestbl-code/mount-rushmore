@@ -31,7 +31,8 @@
                                   gapVertical="16"
                                   name="Root Style" id="0:11"/>
 
-            <!-- Heading: "Mount Rushmore of <topic>" and the count. -->
+            <!-- Heading: "MOUNT RUSHMORE: <topic>" and the count. The topic is plain text for
+                 now; it becomes the button that opens the topic dropdown. -->
             <LayoutComponent clip="false" styleId="0:21" name="Header" id="0:20">
                 <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="hug"
                                       flexDirectionValue="row" layoutAlignmentType="spaceBetweenCenter"
@@ -43,16 +44,16 @@
                                           name="Title Style" id="0:23"/>
                     <Text sizingValue="autoWidth" name="Title Lead" id="0:24">
                         <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Title Lead Layout"/>
-                        <TextStylePaint fontSize="30" fontAssetId="0:902" name="Title Lead Style" id="0:25">
+                        <TextStylePaint fontSize="30" fontAssetId="0:900" name="Title Lead Style" id="0:25">
                             <Fill name="Fill">
                                 <SolidColor colorValue="FF1D1D1D" name="Color"/>
                             </Fill>
                         </TextStylePaint>
-                        <TextValueRun styleId="0:25" text="Mount Rushmore of" name="Run"/>
+                        <TextValueRun styleId="0:25" text="MOUNT RUSHMORE:" name="Run"/>
                     </Text>
                     <Text sizingValue="autoWidth" name="Topic" id="0:26">
                         <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Topic Layout"/>
-                        <TextStylePaint fontSize="30" fontAssetId="0:900" name="Topic Style" id="0:27">
+                        <TextStylePaint fontSize="30" fontAssetId="0:902" name="Topic Style" id="0:27">
                             <Fill name="Fill">
                                 <SolidColor colorValue="FF1D1D1D" name="Color"/>
                             </Fill>
