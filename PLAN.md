@@ -96,9 +96,9 @@ Side Eye, Head Shake, Eye Roll, Whoa (which shows a hidden `-mouth-o` shape). Se
 one or two random presidents play a random reaction when an answer lands. The game's
 `NestedStateMachine` under `Mountain Art` is what runs the blinks and reactions in the game.
 
-Layout tweaks: Lincoln and his rock are 12% larger and 45 nearer Roosevelt. They are two
+Layout tweaks: Lincoln and his rock are 12% larger and 15 nearer Roosevelt. They are two
 nodes carrying the same move (`lincoln` and `lincoln-block`), because Roosevelt draws
-between them. The cast sits further left so there is open space right of Lincoln. The
+between them. The cast sits right and down so Washington clears the top left corner, and Lincoln's block runs off the right edge. The dark cliff behind Lincoln is its own group (`cliff-right`), 15% larger. The
 `frame` is now one shape on top of the scene with a window cut in it. Idle loops are a
 third longer, so blinks are a quarter less frequent.
 
