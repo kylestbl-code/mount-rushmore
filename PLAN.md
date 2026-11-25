@@ -37,9 +37,11 @@ The Rive project is the `game/` folder. Preview it with `rive game`.
 | flow | `scripts/flow.luau` | wrapping rows and scroll limits |
 | spring | `scripts/spring.luau` | the damped spring behind every bubble move |
 | topics | `scripts/topics.luau` | answer lists per topic |
-| tests | `tests/*_test.luau` | 41 cases, run with `rive game --test` |
+| tests | `tests/*_test.luau` | 49 cases, run with `rive game --test` |
 | fonts, scripts list | `assets.rml`, `fonts/` | |
-| `Mountain`, `President`, `Postcard` | later phases | |
+| `Mountain` + `MountainVM`, `PresidentVM` | `mountain.rml`, `data.rml` | the rigged presidents; eyes driven through `GameVM.mountain` |
+| faces | `scripts/faces.luau` | where each president's eyes point to look at something |
+| `Postcard` | later phase | |
 
 How it plays now: drag a bubble onto a slot, or click it to send it to the first empty
 slot. Drop on a taken slot to replace; drag between slots to swap. The X, or dragging a
@@ -74,7 +76,18 @@ Bubble stretches as it is pulled out of its row, row closes up, slot reacts as t
 hovers, satisfying snap into place, removed bubble pops back into its row. Styled to the site.
 **Done when:** dragging feels good to Kyle. This is the phase most likely to need rounds of feedback.
 
-### 3 — Presidents
+### 3 — Presidents (built, waiting on Kyle's review)
+Built: `game/mountain.rml`, the `Mountain` component, converted once from the SVG with
+`rive svg` and then rigged. It is hand-edited source from here on; do not re-convert.
+Each president (`washington`, `jefferson`, `roosevelt`, `lincoln`) is a node that pivots
+at the base of his face, with its eye clips inside it so they follow a tilt. Per eye: a
+`-look` node moved by data, the `-pupil` inside it free for animations, and a `-lid` that
+slides down 30 to close. Brows, mouth and nose carry ids for keying. Each president blinks
+on his own idle layer. `MountainVM` holds one `PresidentVM` (`lookX`, `lookY`) per
+president and hangs off `GameVM.mountain`; the director uses it to make their eyes follow
+the mouse, or a bubble while it is dragged or thrown (`scripts/faces.luau`).
+
+Original scope:
 Import the SVG, build one `President` component rigged for eyes, lids, brows, mouth and head
 tilt, with idle blinks. Commit, then `rive push` so Kyle can adjust the rig in the editor.
 **Done when:** all four faces can be posed from their view models.

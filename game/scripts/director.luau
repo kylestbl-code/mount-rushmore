@@ -11,6 +11,7 @@ local Rules = require('scripts/rules')
 local Flow = require('scripts/flow')
 local Topics = require('scripts/topics')
 local Spring = require('scripts/spring')
+local Faces = require('scripts/faces')
 
 -- Sizes. Bubble and slot heights match their artboards.
 local SLOT_COUNT = 4
@@ -35,6 +36,7 @@ local FEEL_DRAG: Spring.Feel = { stiffness = 520, damping = 30 } -- held bubble 
 local FEEL_FLY: Spring.Feel = { stiffness = 260, damping = 21 } -- dropping into a slot, flying home
 local FEEL_ROW: Spring.Feel = { stiffness = 230, damping = 26 } -- pool rows closing up and reopening
 local FEEL_SIZE: Spring.Feel = { stiffness = 320, damping = 19 } -- growing into a slot, shrinking out
+local FEEL_GAZE: Spring.Feel = { stiffness = 170, damping = 22 } -- the presidents' eyes turning
 local FEEL_SCALE: Spring.Feel = { stiffness = 420, damping = 18 } -- hover, grab and landing pops
 local SCALE_HOVER = 1.04
 local SCALE_GRABBED = 1.1
@@ -141,6 +143,18 @@ type SlotView = {
     vscale: number,
 }
 
+-- One president's eyes: where they point now, and the PresidentVM properties
+-- that move his pupils.
+type Gaze = {
+    face: Faces.Face,
+    x: number,
+    y: number,
+    vx: number,
+    vy: number,
+    lookX: Property<number>?,
+    lookY: Property<number>?,
+}
+
 type Director = {
     bubble: Input<Artboard<Data.BubbleVM>>,
     slot: Input<Artboard<Data.SlotVM>>,
@@ -157,6 +171,11 @@ type Director = {
     bubbles: { Bubble },
     slots: { SlotView },
     slotArea: Rect,
+    mountainArea: Rect,
+    gazes: { Gaze },
+    -- Where the mouse is, and whether it is over the game at all.
+    cursor: Vector,
+    cursorInside: boolean,
     poolArea: Rect,
     scroll: number,
     contentHeight: number,
@@ -221,6 +240,13 @@ local function readAreas(self: Director)
     if slotNode then
         local min, max = slotNode:worldBounds()
         self.slotArea = { x = min.x, y = min.y, w = max.x - min.x, h = max.y - min.y }
+    end
+    local mountainNode = artboard:node('Mountain')
+    if mountainNode then
+        local min, max = mountainNode:worldBounds()
+        if max.x - min.x > 1 then
+            self.mountainArea = { x = min.x, y = min.y, w = max.x - min.x, h = max.y - min.y }
+        end
     end
     local poolNode = artboard:node('PoolArea')
     if poolNode then
@@ -419,6 +445,18 @@ function init(self: Director, context: Context): boolean
             end
         end)
     end
+    -- The presidents' eyes are moved through GameVM.mountain.<name>.lookX / lookY.
+    local mountain = vm:getViewModel('mountain')
+    for i, face in Faces.list do
+        local gaze: Gaze = { face = face, x = 0, y = 0, vx = 0, vy = 0, lookX = nil, lookY = nil }
+        local president = if mountain then mountain.value:getViewModel(face.name) else nil
+        if president then
+            gaze.lookX = president.value:getNumber('lookX')
+            gaze.lookY = president.value:getNumber('lookY')
+        end
+        self.gazes[i] = gaze
+    end
+
     local reset = vm:getTrigger('reset')
     if reset then
         reset:addListener(function()
@@ -516,6 +554,43 @@ local function impact(self: Director, game: Rules.Game, bubble: Bubble, throw: T
     end
 end
 
+-- Turns the presidents' eyes. They watch a bubble while it is dragged or
+-- thrown, otherwise the mouse, and look straight ahead when it leaves.
+local function updateGaze(self: Director, seconds: number)
+    local watching = self.cursorInside
+    local targetX, targetY = self.cursor.x, self.cursor.y
+    local held = self.drag
+    if held ~= nil and self.dragMoved then
+        watching = true
+        targetX, targetY = held.x + held.cw / 2, held.y + held.ch / 2
+    else
+        for _, bubble in self.bubbles do
+            if bubble.throw ~= nil then
+                watching = true
+                targetX, targetY = bubble.x + bubble.cw / 2, bubble.y + bubble.ch / 2
+            end
+        end
+    end
+    -- From the game's coordinates into the Mountain artboard's.
+    local area = self.mountainArea
+    local scale = 2000 / area.w
+    local artX = (targetX - area.x) * scale
+    local artY = (targetY - area.y) * scale
+    for _, gaze in self.gazes do
+        local wantX, wantY = 0, 0
+        if watching then
+            wantX, wantY = Faces.lookAt(gaze.face, artX, artY)
+        end
+        local feel = { stiffness = FEEL_GAZE.stiffness * gaze.face.quickness, damping = FEEL_GAZE.damping }
+        gaze.x, gaze.vx = Spring.step(gaze.x, gaze.vx, wantX, feel, seconds)
+        gaze.y, gaze.vy = Spring.step(gaze.y, gaze.vy, wantY, feel, seconds)
+        if gaze.lookX and gaze.lookY then
+            gaze.lookX.value = gaze.x
+            gaze.lookY.value = gaze.y
+        end
+    end
+end
+
 function advance(self: Director, seconds: number): boolean
     local game = self.game
     if not self.ready or game == nil then
@@ -523,6 +598,7 @@ function advance(self: Director, seconds: number): boolean
     end
     readAreas(self)
     layout(self)
+    updateGaze(self, seconds)
 
     local drag = self.drag
     local dragging = drag ~= nil and self.dragMoved
@@ -851,6 +927,8 @@ function pointerMove(self: Director, event: PointerEvent)
         return
     end
     local p = event.position
+    self.cursor = p
+    self.cursorInside = true
     local drag = self.drag
     if drag == nil then
         self.hoverBubble = bubbleAt(self, p)
@@ -912,6 +990,7 @@ end
 
 function pointerExit(self: Director, event: PointerEvent)
     self.hoverBubble = nil
+    self.cursorInside = false
 end
 
 function pointerScroll(self: Director, event: ScrollEvent)
@@ -953,6 +1032,10 @@ return function(context: Context): Layout<Director>
         bubbles = {},
         slots = {},
         slotArea = { x = 40, y = 470, w = 1200, h = 60 },
+        mountainArea = { x = 290, y = 70, w = 700, h = 350 },
+        gazes = {},
+        cursor = Vector.xy(0, 0),
+        cursorInside = false,
         poolArea = { x = 40, y = 546, w = 1200, h = 290 },
         scroll = 0,
         contentHeight = 0,

@@ -75,43 +75,13 @@
                 </Text>
             </LayoutComponent>
 
-            <!-- Mountain placeholder. Phase 3 replaces this with the rigged presidents. -->
+            <!-- The presidents: the Mountain component, scaled down from 2000 x 1000.
+                 It is bound to GameVM.mountain, which is how the director moves their eyes. -->
             <LayoutComponent clip="false" width="700" height="350" styleId="0:31" name="Mountain" id="0:30">
                 <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
-                                      flexDirectionValue="row" layoutAlignmentType="center"
-                                      gapHorizontal="24"
-                                      cornerRadiusTL="26" cornerRadiusTR="26" cornerRadiusBL="26" cornerRadiusBR="26"
                                       name="Mountain Style" id="0:31"/>
-                <Shape name="Washington" id="0:32">
-                    <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" width="130" height="190" name="Washington Layout"/>
-                    <Ellipse width="130" height="190" name="Path"/>
-                    <Fill name="Fill"><SolidColor colorValue="FFBDB1A6" name="Color"/></Fill>
-                    <Stroke thickness="1" name="Border"><SolidColor colorValue="FF1D1D1D" name="Color"/></Stroke>
-                </Shape>
-                <Shape name="Jefferson" id="0:33">
-                    <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" width="130" height="190" name="Jefferson Layout"/>
-                    <Ellipse width="130" height="190" name="Path"/>
-                    <Fill name="Fill"><SolidColor colorValue="FFBDB1A6" name="Color"/></Fill>
-                    <Stroke thickness="1" name="Border"><SolidColor colorValue="FF1D1D1D" name="Color"/></Stroke>
-                </Shape>
-                <Shape name="Roosevelt" id="0:34">
-                    <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" width="130" height="190" name="Roosevelt Layout"/>
-                    <Ellipse width="130" height="190" name="Path"/>
-                    <Fill name="Fill"><SolidColor colorValue="FFBDB1A6" name="Color"/></Fill>
-                    <Stroke thickness="1" name="Border"><SolidColor colorValue="FF1D1D1D" name="Color"/></Stroke>
-                </Shape>
-                <Shape name="Lincoln" id="0:35">
-                    <LayoutParticipant layoutWidthScaleType="fixed" layoutHeightScaleType="fixed" width="130" height="190" name="Lincoln Layout"/>
-                    <Ellipse width="130" height="190" name="Path"/>
-                    <Fill name="Fill"><SolidColor colorValue="FFBDB1A6" name="Color"/></Fill>
-                    <Stroke thickness="1" name="Border"><SolidColor colorValue="FF1D1D1D" name="Color"/></Stroke>
-                </Shape>
-                <Stroke thickness="1" name="Border">
-                    <SolidColor colorValue="FF1D1D1D" name="Color"/>
-                </Stroke>
-                <Fill name="Fill">
-                    <SolidColor colorValue="FFDCCFC5" name="Color"/>
-                </Fill>
+                <NestedArtboardLeaf artboardId="0:400" dataBindPathIds="0:140-0:152" fit="contain"
+                                    name="Mountain Art" id="0:32"/>
             </LayoutComponent>
 
             <!-- The director draws the four Slot instances inside this box. -->

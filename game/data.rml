@@ -35,6 +35,43 @@
         </ViewModelInstance>
     </ViewModel>
 
+    <!-- One president's controls. lookX and lookY move his pupils, in the
+         artwork's own units: about -12..12 across and -6..6 up and down. -->
+    <ViewModel defaultInstanceId="0:173" name="PresidentVM" id="0:170">
+        <ViewModelPropertyNumber name="lookX" id="0:171"/>
+        <ViewModelPropertyNumber name="lookY" id="0:172"/>
+        <ViewModelInstance exports="true" name="Washington" id="0:173">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172"/>
+        </ViewModelInstance>
+        <ViewModelInstance exports="true" name="Jefferson" id="0:174">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172"/>
+        </ViewModelInstance>
+        <ViewModelInstance exports="true" name="Roosevelt" id="0:175">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172"/>
+        </ViewModelInstance>
+        <ViewModelInstance exports="true" name="Lincoln" id="0:176">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- The mountain: one PresidentVM each. -->
+    <ViewModel defaultInstanceId="0:165" name="MountainVM" id="0:160">
+        <ViewModelPropertyViewModel viewModelReferenceId="0:170" name="washington" id="0:161"/>
+        <ViewModelPropertyViewModel viewModelReferenceId="0:170" name="jefferson" id="0:162"/>
+        <ViewModelPropertyViewModel viewModelReferenceId="0:170" name="roosevelt" id="0:163"/>
+        <ViewModelPropertyViewModel viewModelReferenceId="0:170" name="lincoln" id="0:164"/>
+        <ViewModelInstance exports="true" name="Default" id="0:165">
+            <ViewModelInstanceViewModel propertyValue="0:173" viewModelPropertyId="0:161"/>
+            <ViewModelInstanceViewModel propertyValue="0:174" viewModelPropertyId="0:162"/>
+            <ViewModelInstanceViewModel propertyValue="0:175" viewModelPropertyId="0:163"/>
+            <ViewModelInstanceViewModel propertyValue="0:176" viewModelPropertyId="0:164"/>
+        </ViewModelInstance>
+    </ViewModel>
+
     <!-- The whole game. The web page reads and writes these by name. -->
     <ViewModel defaultInstanceId="0:141" name="GameVM" id="0:140">
         <!-- Set by the page: which topic to play, 1-based. Changing it starts a new game. -->
@@ -50,6 +87,8 @@
         <ViewModelPropertyString name="answer2" id="0:149"/>
         <ViewModelPropertyString name="answer3" id="0:150"/>
         <ViewModelPropertyString name="answer4" id="0:151"/>
+        <!-- The presidents. The game moves their eyes through this. -->
+        <ViewModelPropertyViewModel viewModelReferenceId="0:160" name="mountain" id="0:152"/>
         <ViewModelInstance exports="true" name="Default" id="0:141">
             <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:142"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:143"/>
@@ -61,6 +100,7 @@
             <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:149"/>
             <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:150"/>
             <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:151"/>
+            <ViewModelInstanceViewModel propertyValue="0:165" viewModelPropertyId="0:152"/>
         </ViewModelInstance>
     </ViewModel>
 </Rive>
