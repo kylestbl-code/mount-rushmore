@@ -1,6 +1,11 @@
 --!strict
 local Faces = require('scripts/faces')
 
+-- Where a point in a president's own space lands on the artboard.
+local function onArtboard(x: number, y: number): (number, number)
+    return x * Faces.CAST_SCALE + Faces.CAST_X, y * Faces.CAST_SCALE + Faces.CAST_Y
+end
+
 local function near(a: number, b: number): boolean
     return math.abs(a - b) < 0.001
 end
@@ -17,26 +22,26 @@ return function(): Tests
                 expect(Faces.list[3].eyeX).lessThan(Faces.list[4].eyeX)
             end)
             test.case('looking at his own eyes centres the pupils', function(expect)
-                local x, y = Faces.lookAt(washington, washington.eyeX, washington.eyeY)
+                local x, y = Faces.lookAt(washington, onArtboard(washington.eyeX, washington.eyeY))
                 expect(x).is(0)
                 expect(y).is(0)
             end)
             test.case('a far target to the right turns the eyes fully right', function(expect)
-                local x, y = Faces.lookAt(washington, washington.eyeX + 2000, washington.eyeY)
+                local x, y = Faces.lookAt(washington, onArtboard(washington.eyeX + 2000, washington.eyeY))
                 expect(near(x, Faces.MAX_X)).is(true)
                 expect(near(y, 0)).is(true)
             end)
             test.case('a far target below turns the eyes fully down', function(expect)
-                local x, y = Faces.lookAt(washington, washington.eyeX, washington.eyeY + 2000)
+                local x, y = Faces.lookAt(washington, onArtboard(washington.eyeX, washington.eyeY + 2000))
                 expect(near(x, 0)).is(true)
                 expect(near(y, Faces.MAX_Y)).is(true)
             end)
             test.case('a target to the left looks left', function(expect)
-                local x = Faces.lookAt(washington, washington.eyeX - 2000, washington.eyeY)
+                local x = Faces.lookAt(washington, onArtboard(washington.eyeX - 2000, washington.eyeY))
                 expect(near(x, -Faces.MAX_X)).is(true)
             end)
             test.case('a near target only turns the eyes part way', function(expect)
-                local x = Faces.lookAt(washington, washington.eyeX + Faces.FULL_AT / 2, washington.eyeY)
+                local x = Faces.lookAt(washington, onArtboard(washington.eyeX + Faces.FULL_AT / 2, washington.eyeY))
                 expect(near(x, Faces.MAX_X / 2)).is(true)
             end)
             test.case('the pupils never leave the eye', function(expect)
@@ -48,10 +53,37 @@ return function(): Tests
                     end
                 end
             end)
+            test.case('watching: mostly none or one, sometimes two, never more', function(expect)
+                expect(Faces.watcherCount(0)).is(0)
+                expect(Faces.watcherCount(0.39)).is(0)
+                expect(Faces.watcherCount(0.4)).is(1)
+                expect(Faces.watcherCount(0.79)).is(1)
+                expect(Faces.watcherCount(0.8)).is(2)
+                expect(Faces.watcherCount(0.999)).is(2)
+            end)
+            test.case('picking presidents never picks the same one twice', function(expect)
+                local chosen = Faces.pick(4, 2, { 0.99, 0.99 })
+                expect(#chosen).is(2)
+                expect(chosen[1]).is(4)
+                expect(chosen[2]).is(3)
+            end)
+            test.case('picking stays inside the list', function(expect)
+                for _, roll in { 0, 0.25, 0.5, 0.75, 0.999, 1 } do
+                    local chosen = Faces.pick(4, 1, { roll })
+                    expect(chosen[1]).greaterThanOrEqual(1)
+                    expect(chosen[1]).lessThanOrEqual(4)
+                end
+            end)
+            test.case('picking more than there are returns everyone once', function(expect)
+                expect(#Faces.pick(4, 9, { 0, 0, 0, 0 })).is(4)
+            end)
+            test.case('there are five reactions', function(expect)
+                expect(#Faces.REACTIONS).is(5)
+            end)
             test.case('two presidents look at each other from opposite sides', function(expect)
                 local lincoln = Faces.list[4]
-                local wx = Faces.lookAt(washington, lincoln.eyeX, lincoln.eyeY)
-                local lx = Faces.lookAt(lincoln, washington.eyeX, washington.eyeY)
+                local wx = Faces.lookAt(washington, onArtboard(lincoln.eyeX, lincoln.eyeY))
+                local lx = Faces.lookAt(lincoln, onArtboard(washington.eyeX, washington.eyeY))
                 expect(wx).greaterThan(0)
                 expect(lx).lessThan(0)
             end)

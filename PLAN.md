@@ -37,7 +37,7 @@ The Rive project is the `game/` folder. Preview it with `rive game`.
 | flow | `scripts/flow.luau` | wrapping rows and scroll limits |
 | spring | `scripts/spring.luau` | the damped spring behind every bubble move |
 | topics | `scripts/topics.luau` | answer lists per topic |
-| tests | `tests/*_test.luau` | 49 cases, run with `rive game --test` |
+| tests | `tests/*_test.luau` | 54 cases, run with `rive game --test` |
 | fonts, scripts list | `assets.rml`, `fonts/` | |
 | `Mountain` + `MountainVM`, `PresidentVM` | `mountain.rml`, `data.rml` | the rigged presidents; eyes driven through `GameVM.mountain` |
 | faces | `scripts/faces.luau` | where each president's eyes point to look at something |
@@ -86,6 +86,15 @@ slides down 30 to close. Brows, mouth and nose carry ids for keying. Each presid
 on his own idle layer. `MountainVM` holds one `PresidentVM` (`lookX`, `lookY`) per
 president and hangs off `GameVM.mountain`; the director uses it to make their eyes follow
 the mouse, or a bubble while it is dragged or thrown (`scripts/faces.luau`).
+
+Since then: the presidents sit in a `cast` node that enlarges them 18% and lowers them
+(`Faces.CAST_*` in `scripts/faces.luau` must match it). Eye-following is occasional: every
+1.8 to 4.5 seconds they re-decide who is watching, usually nobody or one, sometimes two.
+Each president has five reactions as timeline animations in `mountain.rml`: Brow Raise,
+Side Eye, Head Shake, Eye Roll, Whoa (which shows a hidden `-mouth-o` shape). Setting
+`PresidentVM.reaction` to 1..5 plays one from the idle state. As a stand-in for phase 4,
+one or two random presidents play a random reaction when an answer lands. The game's
+`NestedStateMachine` under `Mountain Art` is what runs the blinks and reactions in the game.
 
 Original scope:
 Import the SVG, build one `President` component rigged for eyes, lids, brows, mouth and head

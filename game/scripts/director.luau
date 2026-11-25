@@ -36,6 +36,9 @@ local FEEL_DRAG: Spring.Feel = { stiffness = 520, damping = 30 } -- held bubble 
 local FEEL_FLY: Spring.Feel = { stiffness = 260, damping = 21 } -- dropping into a slot, flying home
 local FEEL_ROW: Spring.Feel = { stiffness = 230, damping = 26 } -- pool rows closing up and reopening
 local FEEL_SIZE: Spring.Feel = { stiffness = 320, damping = 19 } -- growing into a slot, shrinking out
+local ATTENTION_MIN = 1.8 -- the presidents re-decide who is watching every
+local ATTENTION_MAX = 4.5 -- few seconds, somewhere between these
+local REACTION_HOLD = 0.25 -- how long PresidentVM.reaction stays set
 local FEEL_GAZE: Spring.Feel = { stiffness = 170, damping = 22 } -- the presidents' eyes turning
 local FEEL_SCALE: Spring.Feel = { stiffness = 420, damping = 18 } -- hover, grab and landing pops
 local SCALE_HOVER = 1.04
@@ -153,6 +156,11 @@ type Gaze = {
     vy: number,
     lookX: Property<number>?,
     lookY: Property<number>?,
+    -- Whether he is paying attention to the mouse right now.
+    watching: boolean,
+    -- PresidentVM.reaction, and how long until it is cleared again.
+    reaction: Property<number>?,
+    reactionClear: number,
 }
 
 type Director = {
@@ -176,6 +184,8 @@ type Director = {
     -- Where the mouse is, and whether it is over the game at all.
     cursor: Vector,
     cursorInside: boolean,
+    -- Seconds until the presidents next change who, if anyone, is watching.
+    attentionTimer: number,
     poolArea: Rect,
     scroll: number,
     contentHeight: number,
@@ -448,11 +458,23 @@ function init(self: Director, context: Context): boolean
     -- The presidents' eyes are moved through GameVM.mountain.<name>.lookX / lookY.
     local mountain = vm:getViewModel('mountain')
     for i, face in Faces.list do
-        local gaze: Gaze = { face = face, x = 0, y = 0, vx = 0, vy = 0, lookX = nil, lookY = nil }
+        local gaze: Gaze = {
+            face = face,
+            x = 0,
+            y = 0,
+            vx = 0,
+            vy = 0,
+            lookX = nil,
+            lookY = nil,
+            watching = false,
+            reaction = nil,
+            reactionClear = 0,
+        }
         local president = if mountain then mountain.value:getViewModel(face.name) else nil
         if president then
             gaze.lookX = president.value:getNumber('lookX')
             gaze.lookY = president.value:getNumber('lookY')
+            gaze.reaction = president.value:getNumber('reaction')
         end
         self.gazes[i] = gaze
     end
@@ -554,9 +576,44 @@ local function impact(self: Director, game: Rules.Game, bubble: Bubble, throw: T
     end
 end
 
--- Turns the presidents' eyes. They watch a bubble while it is dragged or
--- thrown, otherwise the mouse, and look straight ahead when it leaves.
+-- Has one or two presidents react to an answer landing. A placeholder for
+-- phase 4, which will choose who reacts and how.
+local function reactToLanding(self: Director)
+    local count = if math.random() < 0.6 then 1 else 2
+    for _, index in Faces.pick(#self.gazes, count, { math.random(), math.random() }) do
+        local gaze = self.gazes[index]
+        if gaze.reaction then
+            gaze.reaction.value = math.random(1, #Faces.REACTIONS)
+            -- The state machine only needs to see the number once.
+            gaze.reactionClear = REACTION_HOLD
+        end
+    end
+end
+
+-- Turns the presidents' eyes. Most of the time they look straight ahead. Every
+-- few seconds they re-decide who is paying attention: usually nobody or one of
+-- them, sometimes two. Whoever is watches the bubble in play, or the mouse.
 local function updateGaze(self: Director, seconds: number)
+    self.attentionTimer -= seconds
+    if self.attentionTimer <= 0 then
+        for _, gaze in self.gazes do
+            gaze.watching = false
+        end
+        local count = Faces.watcherCount(math.random())
+        for _, index in Faces.pick(#self.gazes, count, { math.random(), math.random() }) do
+            self.gazes[index].watching = true
+        end
+        self.attentionTimer = ATTENTION_MIN + math.random() * (ATTENTION_MAX - ATTENTION_MIN)
+    end
+    for _, gaze in self.gazes do
+        if gaze.reactionClear > 0 then
+            gaze.reactionClear -= seconds
+            if gaze.reactionClear <= 0 and gaze.reaction then
+                gaze.reaction.value = 0
+            end
+        end
+    end
+
     local watching = self.cursorInside
     local targetX, targetY = self.cursor.x, self.cursor.y
     local held = self.drag
@@ -578,7 +635,7 @@ local function updateGaze(self: Director, seconds: number)
     local artY = (targetY - area.y) * scale
     for _, gaze in self.gazes do
         local wantX, wantY = 0, 0
-        if watching then
+        if watching and gaze.watching then
             wantX, wantY = Faces.lookAt(gaze.face, artX, artY)
         end
         local feel = { stiffness = FEEL_GAZE.stiffness * gaze.face.quickness, damping = FEEL_GAZE.damping }
@@ -693,6 +750,7 @@ function advance(self: Director, seconds: number): boolean
                     bubble.stretch = STRIKE_STRETCH
                     if u >= 1 then
                         impact(self, game, bubble, throw)
+                        reactToLanding(self)
                         cx, cy = destX, destY
                     end
                 end
@@ -1036,6 +1094,7 @@ return function(context: Context): Layout<Director>
         gazes = {},
         cursor = Vector.xy(0, 0),
         cursorInside = false,
+        attentionTimer = 1.5,
         poolArea = { x = 40, y = 546, w = 1200, h = 290 },
         scroll = 0,
         contentHeight = 0,

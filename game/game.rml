@@ -81,7 +81,10 @@
                 <LayoutComponentStyle layoutWidthScaleType="fixed" layoutHeightScaleType="fixed"
                                       name="Mountain Style" id="0:31"/>
                 <NestedArtboardLeaf artboardId="0:400" dataBindPathIds="0:140-0:152" fit="contain"
-                                    name="Mountain Art" id="0:32"/>
+                                    name="Mountain Art" id="0:32">
+                    <!-- Runs the Mountain's own state machine: blinks and reactions. -->
+                    <NestedStateMachine animationId="0:600" name="Mountain States"/>
+                </NestedArtboardLeaf>
             </LayoutComponent>
 
             <!-- The director draws the four Slot instances inside this box. -->

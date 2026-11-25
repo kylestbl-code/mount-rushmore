@@ -40,21 +40,28 @@
     <ViewModel defaultInstanceId="0:173" name="PresidentVM" id="0:170">
         <ViewModelPropertyNumber name="lookX" id="0:171"/>
         <ViewModelPropertyNumber name="lookY" id="0:172"/>
+        <!-- Set to 1..5 to play a reaction, then back to 0:
+             1 Brow Raise, 2 Side Eye, 3 Head Shake, 4 Eye Roll, 5 Whoa. -->
+        <ViewModelPropertyNumber name="reaction" id="0:177"/>
         <ViewModelInstance exports="true" name="Washington" id="0:173">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:177"/>
         </ViewModelInstance>
         <ViewModelInstance exports="true" name="Jefferson" id="0:174">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:177"/>
         </ViewModelInstance>
         <ViewModelInstance exports="true" name="Roosevelt" id="0:175">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:177"/>
         </ViewModelInstance>
         <ViewModelInstance exports="true" name="Lincoln" id="0:176">
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171"/>
             <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172"/>
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:177"/>
         </ViewModelInstance>
     </ViewModel>
 
