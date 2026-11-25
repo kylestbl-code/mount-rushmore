@@ -94,7 +94,7 @@ To check work without a window, drive it headless. Example: play Roosevelt's Bro
 on the Mountain artboard and capture a frame 30 frames in:
 
 ```bash
-printf 'artboard Mountain\nadvance 5\ndata roosevelt/reaction=1\nadvance 3\ndata roosevelt/reaction=0\nadvance 30\nscreenshot build/check.png\nquit\n' | rive game --commands
+printf 'artboard Mountain\nadvance 5\ndata roosevelt/reaction=1\nadvance 3\ndata roosevelt/reaction=0\nadvance 30\nscreenshot game/build/check.png\nquit\n' | rive game --commands
 ```
 
 From the Game artboard the same property is `mountain/roosevelt/reaction`.
