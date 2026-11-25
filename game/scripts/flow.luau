@@ -34,6 +34,35 @@ function Flow.wrap(widths: { number }, maxWidth: number, rowHeight: number, gapX
     return { placements = placements, rows = rows, height = height }
 end
 
+-- Lays items out in rows that were decided earlier and do not change. `rows`
+-- gives each item's row (as `wrap` assigned it) and `present` says which items
+-- are still there. Each row packs its remaining items to the left, so taking
+-- one out only slides the items to its right, in that row, and nothing ever
+-- moves to another row. Missing items get the spot they would return to.
+function Flow.pack(
+    widths: { number },
+    rows: { number },
+    present: { boolean },
+    rowHeight: number,
+    gapX: number,
+    gapY: number
+): Result
+    local placements: { Placement } = {}
+    local cursor: { [number]: number } = {}
+    local rowCount = 0
+    for i, width in widths do
+        local row = rows[i]
+        rowCount = math.max(rowCount, row)
+        local x = cursor[row] or 0
+        placements[i] = { x = x, y = (row - 1) * (rowHeight + gapY), row = row }
+        if present[i] then
+            cursor[row] = x + width + gapX
+        end
+    end
+    local height = if rowCount == 0 then 0 else rowCount * rowHeight + (rowCount - 1) * gapY
+    return { placements = placements, rows = rowCount, height = height }
+end
+
 -- How far the pool can scroll: 0 when everything fits.
 function Flow.maxScroll(contentHeight: number, viewHeight: number): number
     return math.max(0, contentHeight - viewHeight)

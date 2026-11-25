@@ -37,7 +37,7 @@ The Rive project is the `game/` folder. Preview it with `rive game`.
 | flow | `scripts/flow.luau` | wrapping rows and scroll limits |
 | spring | `scripts/spring.luau` | the damped spring behind every bubble move |
 | topics | `scripts/topics.luau` | answer lists per topic |
-| tests | `tests/*_test.luau` | 33 cases, run with `rive game --test` |
+| tests | `tests/*_test.luau` | 41 cases, run with `rive game --test` |
 | fonts, scripts list | `assets.rml`, `fonts/` | |
 | `Mountain`, `President`, `Postcard` | later phases | |
 
@@ -56,13 +56,18 @@ Plain boxes. 50 states in scrolling rows, four slots, drag to place, drag onto a
 to swap, X to remove, topic name, a grey mountain placeholder. Game rules covered by tests.
 **Done when:** Kyle can play a full round in the preview.
 
-### 2 — Feel (built, waiting on Kyle's playtest)
+### 2 — Feel (done)
 Built so far: bubbles keep one of three colours; a placed bubble grows to become the answer
 box (20px corners, 25px label, X in its corner) and the empty slot shows again when it is
 dragged away; inner shadows on bubbles and the pool; spring motion for dragging (stretch
 along the direction of travel), landing (pop), returning home, and rows closing up; slots
 swell while a bubble is held over them. The feel numbers are the `FEEL_*`, `SCALE_*`,
 `POP_*` and `STRETCH_*` constants at the top of `scripts/director.luau`.
+
+Later tweaks: pool rows are fixed for the whole game, so taking an answer only slides the
+ones to its right in that row. Placing is a short throw: a bubble held over a slot lifts,
+letting go strikes at once, and the impact bursts it open, wobbles it and shakes the other
+slots. A dropped-on answer is knocked out on impact. A bubble can be caught mid-throw.
 
 Original scope:
 Bubble stretches as it is pulled out of its row, row closes up, slot reacts as the bubble

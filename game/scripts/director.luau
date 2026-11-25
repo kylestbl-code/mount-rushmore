@@ -38,10 +38,32 @@ local FEEL_SIZE: Spring.Feel = { stiffness = 320, damping = 19 } -- growing into
 local FEEL_SCALE: Spring.Feel = { stiffness = 420, damping = 18 } -- hover, grab and landing pops
 local SCALE_HOVER = 1.04
 local SCALE_GRABBED = 1.1
+-- A bubble held over a slot lifts further, like a pin held back ready to
+-- stick. That is the wind-up, so letting go strikes straight away.
+local SCALE_OVER_SLOT = 1.16
 local SCALE_SLOT_TARGET = 1.06 -- a slot swells while a bubble is held over it
-local POP_LAND = 2.4 -- scale kick when a bubble lands in a slot
+local POP_LAND = 1.5 -- scale kick when a bubble lands in a slot
 local POP_HOME = -2.2 -- scale kick when a bubble is sent back to the pool
-local POP_SLOT = 1.6 -- scale kick a slot gets when something lands in it
+local POP_SLOT = 1.0 -- scale kick a slot gets when something lands in it
+-- Placing an answer is a throw in three beats, like sticking a pin in a map:
+-- it pulls back and lifts (wind-up), slams into the slot (strike), then bursts
+-- open, wobbles and shakes its neighbours (impact).
+local WINDUP_TIME = 0.07 -- seconds spent pulling back
+local WINDUP_DIST = 12 -- how far it pulls back, away from the slot
+local THROW_LIFT = 1.1 -- how much it scales up at the top of the wind-up
+local STRIKE_SPEED = 2600 -- points per second on the way in
+local STRIKE_MIN = 0.05 -- the strike never takes less than this, or more than
+local STRIKE_MAX = 0.09 -- this, however near or far the slot is
+local STRIKE_MAX_CLICK = 0.14 -- a clicked bubble comes all the way from the pool, so it gets a little longer
+local STRIKE_STRETCH = 0.3 -- how much of the speed stretch applies on the way in
+local IMPACT_SCALE = 0.94 -- squashed this small at the moment it hits
+local BURST_W = 900 -- how fast it bursts open to slot size, width
+local BURST_H = 450 -- and height
+local FEEL_WOBBLE: Spring.Feel = { stiffness = 380, damping = 11 } -- rocking after impact
+local WOBBLE_KICK = 0.7 -- how hard the impact rocks it, in radians per second
+local RIPPLE = 0.45 -- scale kick the nearest neighbouring slot gets; halves with distance
+local KNOCK_OUT = 520 -- downward speed given to an answer knocked out of its slot
+
 -- A moving bubble stretches along its direction of travel.
 local STRETCH_PER_SPEED = 1 / 2600
 local STRETCH_MAX = 0.22
@@ -55,6 +77,24 @@ local BUBBLE_COLORS = {
 }
 
 type Rect = { x: number, y: number, w: number, h: number }
+
+-- A bubble on its way into a slot. Positions are of the bubble's centre.
+type Throw = {
+    phase: 'windup' | 'strike',
+    t: number,
+    fromX: number,
+    fromY: number,
+    backX: number,
+    backY: number,
+    startScale: number,
+    -- The scale the strike starts from: the top of the wind-up, or whatever
+    -- the bubble was at in the hand when there was no wind-up.
+    strikeScale: number,
+    slot: number,
+    strikeTime: number,
+    -- The answer this throw knocks out of the slot, or 0.
+    displaced: number,
+}
 
 type Bubble = {
     answer: number,
@@ -79,6 +119,14 @@ type Bubble = {
     vscale: number,
     -- How much of the speed stretch applies right now, 0 to 1.
     stretch: number,
+    -- Tilt, in radians, for the wobble after an impact.
+    rot: number,
+    vrot: number,
+    -- Set while the bubble is being thrown into a slot.
+    throw: Throw?,
+    -- True for an answer that is about to be knocked out of its slot: it
+    -- stays put, still looking placed, until the incoming one hits.
+    frozen: boolean,
     -- True while travelling back to the pool, so it draws above the pool's clip.
     flying: boolean,
 }
@@ -112,6 +160,9 @@ type Director = {
     poolArea: Rect,
     scroll: number,
     contentHeight: number,
+    -- The row each answer belongs to, and the pool width those rows were made for.
+    rowOf: { number },
+    rowsWidth: number,
     snap: boolean,
 
     drag: Bubble?,
@@ -212,25 +263,36 @@ local function layout(self: Director)
     end
 
     local view = poolView(self)
-    -- A bubble being dragged has left its row, so the row closes up behind it.
-    local lifted = if self.drag ~= nil and self.dragMoved then self.drag.answer else 0
-    local pool: { number } = {}
-    for _, answer in Rules.pool(game) do
-        if answer ~= lifted then
-            pool[#pool + 1] = answer
-        end
-    end
     local widths: { number } = {}
-    for i, answer in pool do
-        widths[i] = self.bubbles[answer].w
+    for i, bubble in self.bubbles do
+        widths[i] = bubble.w
     end
-    local flow = Flow.wrap(widths, view.w, BUBBLE_H, POOL_GAP_X, POOL_GAP_Y)
+    -- Rows are decided once, with every answer present, and then stay fixed:
+    -- an answer keeps its row for the whole game. Only a change in the pool's
+    -- width re-wraps them.
+    if self.rowsWidth ~= view.w or #self.rowOf ~= #widths then
+        local wrapped = Flow.wrap(widths, view.w, BUBBLE_H, POOL_GAP_X, POOL_GAP_Y)
+        self.rowOf = {}
+        for i, placement in wrapped.placements do
+            self.rowOf[i] = placement.row
+        end
+        self.rowsWidth = view.w
+    end
+    -- A bubble that is placed, or lifted out by a drag, has left its row. The
+    -- bubbles to its right in that row slide left to close the gap.
+    local lifted = if self.drag ~= nil and self.dragMoved then self.drag.answer else 0
+    local present: { boolean } = {}
+    for i = 1, #widths do
+        present[i] = i ~= lifted and Rules.slotOf(game, i) == 0
+    end
+    local flow = Flow.pack(widths, self.rowOf, present, BUBBLE_H, POOL_GAP_X, POOL_GAP_Y)
     self.contentHeight = flow.height
     self.scroll = Flow.clampScroll(self.scroll, flow.height, view.h)
-    for i, answer in pool do
-        local bubble = self.bubbles[answer]
-        bubble.tx = view.x + flow.placements[i].x
-        bubble.ty = view.y + flow.placements[i].y - self.scroll
+    for i, bubble in self.bubbles do
+        if present[i] then
+            bubble.tx = view.x + flow.placements[i].x
+            bubble.ty = view.y + flow.placements[i].y - self.scroll
+        end
     end
 
     for i, answer in game.slots do
@@ -271,6 +333,8 @@ local function newGame(self: Director, topicIndex: number)
     self.topicIndex = topicIndex
     self.game = Rules.new(topic.answers, SLOT_COUNT)
     self.bubbles = {}
+    self.rowOf = {}
+    self.rowsWidth = -1
     self.scroll = 0
     self.drag = nil
     self.hoverSlot = 0
@@ -308,6 +372,10 @@ local function newGame(self: Director, topicIndex: number)
             scale = 1,
             vscale = 0,
             stretch = 0,
+            rot = 0,
+            vrot = 0,
+            throw = nil,
+            frozen = false,
             flying = false,
         }
     end
@@ -374,6 +442,80 @@ local function setLook(vm: ViewModel, current: string, wanted: string): string
     return wanted
 end
 
+-- Begins throwing a bubble into a slot: it will pull back from where it is,
+-- away from the slot, then strike. `displaced` is the answer it knocks out.
+-- With `windup` false it skips the pull-back and strikes at once: used when
+-- the bubble was already held poised over the slot.
+local function startThrow(self: Director, bubble: Bubble, slot: number, displaced: number, windup: boolean)
+    local rect = slotRect(self, slot)
+    local destX = rect.x + SLOT_W / 2
+    local destY = rect.y + SLOT_H / 2
+    local fromX = bubble.x + bubble.cw / 2
+    local fromY = bubble.y + bubble.ch / 2
+    local dx = fromX - destX
+    local dy = fromY - destY
+    local distance = math.sqrt(dx * dx + dy * dy)
+    if distance < 8 then
+        -- Dropped dead centre: pull straight back towards the pool.
+        dx, dy, distance = 0, 1, 1
+    end
+    local pull = if windup then WINDUP_DIST else 0
+    local backX = fromX + dx / distance * pull
+    local backY = fromY + dy / distance * pull
+    local reach = math.sqrt((backX - destX) ^ 2 + (backY - destY) ^ 2)
+    bubble.throw = {
+        phase = if windup then 'windup' else 'strike',
+        t = 0,
+        fromX = fromX,
+        fromY = fromY,
+        backX = backX,
+        backY = backY,
+        startScale = bubble.scale,
+        strikeScale = if windup then THROW_LIFT else bubble.scale,
+        slot = slot,
+        strikeTime = math.clamp(reach / STRIKE_SPEED, STRIKE_MIN, if windup then STRIKE_MAX_CLICK else STRIKE_MAX),
+        displaced = displaced,
+    }
+    bubble.flying = false
+    if displaced ~= 0 then
+        self.bubbles[displaced].frozen = true
+    end
+end
+
+-- The moment a thrown bubble hits its slot.
+local function impact(self: Director, game: Rules.Game, bubble: Bubble, throw: Throw)
+    bubble.throw = nil
+    bubble.vx, bubble.vy, bubble.stretch = 0, 0, 0
+    -- It arrives squashed, bursts open to the slot's size, and rocks.
+    bubble.scale, bubble.vscale = IMPACT_SCALE, POP_LAND
+    bubble.vw, bubble.vh = BURST_W, BURST_H
+    local side = if throw.backX <= throw.fromX then 1 else -1
+    bubble.vrot = WOBBLE_KICK * side
+    self.slots[throw.slot].vscale = POP_SLOT
+
+    -- The hit shakes the other slots and whatever sits in them, less with distance.
+    for i, other in self.slots do
+        if i ~= throw.slot then
+            local strength = RIPPLE / (2 ^ (math.abs(i - throw.slot) - 1))
+            other.vscale -= strength
+            local neighbour = game.slots[i]
+            if neighbour ~= 0 and self.bubbles[neighbour].throw == nil then
+                self.bubbles[neighbour].vscale -= strength
+                self.bubbles[neighbour].vrot += WOBBLE_KICK * 0.3 * strength * (if i > throw.slot then 1 else -1)
+            end
+        end
+    end
+
+    -- Whatever was in the slot is knocked out and falls back to the pool.
+    if throw.displaced ~= 0 then
+        local out = self.bubbles[throw.displaced]
+        out.frozen = false
+        out.flying = true
+        out.vscale = POP_HOME
+        out.vy = KNOCK_OUT
+    end
+end
+
 function advance(self: Director, seconds: number): boolean
     local game = self.game
     if not self.ready or game == nil then
@@ -387,12 +529,20 @@ function advance(self: Director, seconds: number): boolean
     local snap = self.snap
     self.snap = false
 
+    -- Slots a bubble is currently being thrown at stay lit until it lands.
+    local incoming: { [number]: boolean } = {}
+
     for _, bubble in self.bubbles do
-        local placed = Rules.slotOf(game, bubble.answer) ~= 0
+        local throw = bubble.throw
+        -- An answer waiting to be knocked out still counts as placed.
+        local placed = Rules.slotOf(game, bubble.answer) ~= 0 or bubble.frozen
         local held = bubble == drag and dragging
         local wanted = 'idle'
         if held then
             wanted = if self.hoverSlot ~= 0 then 'overSlot' else 'grabbed'
+        elseif throw then
+            wanted = 'overSlot'
+            incoming[throw.slot] = true
         elseif placed then
             wanted = 'placed'
         elseif bubble == self.hoverBubble or bubble == drag then
@@ -401,10 +551,11 @@ function advance(self: Director, seconds: number): boolean
         bubble.look = setLook(bubble.vm, bubble.look, wanted)
 
         -- Size. A bubble grows once it is dropped in a slot, never while held.
-        local big = placed and not held
+        local big = placed and not held and throw == nil
         local wantW = if big then SLOT_W else bubble.w
         local wantH = if big then SLOT_H else BUBBLE_H
-        local wantScale = if held then SCALE_GRABBED elseif wanted == 'hover' then SCALE_HOVER else 1
+        local poised = held and self.hoverSlot ~= 0
+        local wantScale = if poised then SCALE_OVER_SLOT elseif held then SCALE_GRABBED elseif wanted == 'hover' then SCALE_HOVER else 1
         -- Only a bubble in the hand stretches fully; one flying home stretches a
         -- little; one landing in a slot does not, so the landing reads as a pop.
         bubble.stretch = if held then 1 elseif bubble.flying and not placed then 0.4 else 0
@@ -434,23 +585,69 @@ function advance(self: Director, seconds: number): boolean
                 bubble.art.height = math.max(1, bubble.ch)
             end
 
-            local feel = if held then FEEL_DRAG elseif placed or bubble.flying then FEEL_FLY else FEEL_ROW
-            cx, bubble.vx = Spring.step(cx, bubble.vx, wantCx, feel, seconds)
-            cy, bubble.vy = Spring.step(cy, bubble.vy, wantCy, feel, seconds)
-            if bubble.flying and Spring.settled(cx, bubble.vx, wantCx, 1, 30) and Spring.settled(cy, bubble.vy, wantCy, 1, 30) then
-                bubble.flying = false
+            if throw then
+                -- A throw is played out on a clock rather than a spring, so the
+                -- pull-back and the hit land exactly when they should.
+                local rect = slotRect(self, throw.slot)
+                local destX = rect.x + SLOT_W / 2
+                local destY = rect.y + SLOT_H / 2
+                local beforeX, beforeY = cx, cy
+                throw.t += seconds
+                if throw.phase == 'windup' then
+                    local u = math.min(throw.t / WINDUP_TIME, 1)
+                    local ease = 1 - (1 - u) ^ 3
+                    cx = throw.fromX + (throw.backX - throw.fromX) * ease
+                    cy = throw.fromY + (throw.backY - throw.fromY) * ease
+                    bubble.scale, bubble.vscale = throw.startScale + (THROW_LIFT - throw.startScale) * ease, 0
+                    bubble.vx, bubble.vy, bubble.stretch = 0, 0, 0
+                    if u >= 1 then
+                        throw.phase = 'strike'
+                        throw.t = 0
+                    end
+                else
+                    local u = math.min(throw.t / throw.strikeTime, 1)
+                    local ease = u ^ 3
+                    cx = throw.backX + (destX - throw.backX) * ease
+                    cy = throw.backY + (destY - throw.backY) * ease
+                    bubble.scale, bubble.vscale = throw.strikeScale + (IMPACT_SCALE - throw.strikeScale) * ease, 0
+                    if seconds > 0 then
+                        bubble.vx = (cx - beforeX) / seconds
+                        bubble.vy = (cy - beforeY) / seconds
+                    end
+                    bubble.stretch = STRIKE_STRETCH
+                    if u >= 1 then
+                        impact(self, game, bubble, throw)
+                        cx, cy = destX, destY
+                    end
+                end
+            elseif bubble.frozen then
+                -- Holds still until the incoming answer knocks it out.
+                bubble.vx, bubble.vy = 0, 0
+            else
+                local feel = if held then FEEL_DRAG elseif placed or bubble.flying then FEEL_FLY else FEEL_ROW
+                cx, bubble.vx = Spring.step(cx, bubble.vx, wantCx, feel, seconds)
+                cy, bubble.vy = Spring.step(cy, bubble.vy, wantCy, feel, seconds)
+                if bubble.flying and Spring.settled(cx, bubble.vx, wantCx, 1, 30) and Spring.settled(cy, bubble.vy, wantCy, 1, 30) then
+                    bubble.flying = false
+                end
+                bubble.scale, bubble.vscale = Spring.step(bubble.scale, bubble.vscale, wantScale, FEEL_SCALE, seconds)
             end
             bubble.x = cx - bubble.cw / 2
             bubble.y = cy - bubble.ch / 2
 
-            bubble.scale, bubble.vscale = Spring.step(bubble.scale, bubble.vscale, wantScale, FEEL_SCALE, seconds)
+            if bubble.rot ~= 0 or bubble.vrot ~= 0 then
+                bubble.rot, bubble.vrot = Spring.step(bubble.rot, bubble.vrot, 0, FEEL_WOBBLE, seconds)
+                if Spring.settled(bubble.rot, bubble.vrot, 0, 0.0005, 0.01) then
+                    bubble.rot, bubble.vrot = 0, 0
+                end
+            end
         end
         bubble.art:advance(seconds)
     end
 
     for i, slot in self.slots do
         local wanted = if game.slots[i] ~= 0 then 'filled' else 'empty'
-        if dragging and self.hoverSlot == i then
+        if (dragging and self.hoverSlot == i) or incoming[i] then
             wanted = 'target'
         end
         slot.look = setLook(slot.vm, slot.look, wanted)
@@ -480,6 +677,9 @@ local function drawBubble(renderer: Renderer, bubble: Bubble)
     local scale = math.max(0.2, bubble.scale)
     renderer:save()
     renderer:transform(Mat2D.withTranslation(bubble.x + bubble.cw / 2, bubble.y + bubble.ch / 2))
+    if bubble.rot ~= 0 then
+        renderer:transform(Mat2D.withRotation(bubble.rot))
+    end
     renderer:transform(Mat2D.withScale(
         scale * (1 + alongX - alongY * STRETCH_SQUASH),
         scale * (1 + alongY - alongX * STRETCH_SQUASH)
@@ -511,7 +711,7 @@ function draw(self: Director, renderer: Renderer)
     renderer:clipPath(clip)
     for _, bubble in self.bubbles do
         local inPool = Rules.slotOf(game, bubble.answer) == 0
-        if inPool and not bubble.flying and bubble ~= self.drag then
+        if inPool and not bubble.flying and not bubble.frozen and bubble ~= self.drag then
             if bubble.y + bubble.ch >= view.y - 4 and bubble.y <= view.y + view.h + 4 then
                 drawBubble(renderer, bubble)
             end
@@ -534,9 +734,23 @@ function draw(self: Director, renderer: Renderer)
     end
 
     -- Placed bubbles and ones on their way home draw above the pool.
+    -- Ones flying home go first, so an answer that was just knocked out falls
+    -- away behind the one that replaced it.
     for _, bubble in self.bubbles do
         local inPool = Rules.slotOf(game, bubble.answer) == 0
-        if (not inPool or bubble.flying) and bubble ~= self.drag then
+        if inPool and bubble.flying and not bubble.frozen and bubble ~= self.drag then
+            drawBubble(renderer, bubble)
+        end
+    end
+    for _, bubble in self.bubbles do
+        local inPool = Rules.slotOf(game, bubble.answer) == 0
+        if (not inPool or bubble.frozen) and bubble ~= self.drag and bubble.throw == nil then
+            drawBubble(renderer, bubble)
+        end
+    end
+    -- A bubble being thrown draws above the one it is about to knock out.
+    for _, bubble in self.bubbles do
+        if bubble.throw ~= nil and bubble ~= self.drag then
             drawBubble(renderer, bubble)
         end
     end
@@ -555,7 +769,9 @@ local function bubbleAt(self: Director, p: Vector): Bubble?
     local view = poolView(self)
     for _, bubble in self.bubbles do
         local rect = { x = bubble.x, y = bubble.y, w = bubble.cw, h = bubble.ch }
-        if inRect(p, rect, 0) then
+        -- An answer about to be knocked out cannot be grabbed. One in mid-throw
+        -- can: see pointerDown.
+        if not bubble.frozen and inRect(p, rect, 0) then
             local inPool = Rules.slotOf(game, bubble.answer) == 0
             if not inPool or inRect(p, view, 4) then
                 return bubble
@@ -595,7 +811,7 @@ function pointerDown(self: Director, event: PointerEvent)
         if answer ~= 0 then
             local placed = self.bubbles[answer]
             local zone = { x = placed.x + placed.cw - REMOVE_ZONE, y = placed.y, w = REMOVE_ZONE, h = REMOVE_ZONE }
-            if inRect(p, zone, 0) then
+            if placed.throw == nil and inRect(p, zone, 0) then
                 sendHome(self, Rules.remove(game, i))
                 -- It is flying away from the pointer, so it is no longer hovered.
                 self.hoverBubble = nil
@@ -608,6 +824,18 @@ function pointerDown(self: Director, event: PointerEvent)
 
     local bubble = bubbleAt(self, p)
     if bubble then
+        -- Catching a bubble in mid-throw cancels the throw: it is in the hand
+        -- again at once. It already owns the slot, so whatever it was about to
+        -- knock out goes home now.
+        local throw = bubble.throw
+        if throw then
+            bubble.throw = nil
+            bubble.vx, bubble.vy = 0, 0
+            if throw.displaced ~= 0 then
+                self.bubbles[throw.displaced].frozen = false
+                sendHome(self, throw.displaced)
+            end
+        end
         self.drag = bubble
         self.dragOffset = Vector.xy((p.x - bubble.x) / bubble.cw, (p.y - bubble.y) / bubble.ch)
         self.pointer = p
@@ -656,15 +884,14 @@ function pointerUp(self: Director, event: PointerEvent)
         local empty = Rules.firstEmpty(game)
         if from == 0 and empty ~= 0 then
             Rules.place(game, drag.answer, empty)
-            drag.vscale = POP_LAND
-            self.slots[empty].vscale = POP_SLOT
+            startThrow(self, drag, empty, 0, true)
         end
     else
         local slot = slotAt(self, p)
         if slot ~= 0 then
-            sendHome(self, Rules.place(game, drag.answer, slot))
-            drag.vscale = POP_LAND
-            self.slots[slot].vscale = POP_SLOT
+            if slot ~= from then
+                startThrow(self, drag, slot, Rules.place(game, drag.answer, slot), false)
+            end
         elseif from ~= 0 and inRect(p, self.poolArea, 0) then
             -- A placed bubble dropped back on the pool is removed.
             Rules.remove(game, from)
@@ -729,6 +956,8 @@ return function(context: Context): Layout<Director>
         poolArea = { x = 40, y = 546, w = 1200, h = 290 },
         scroll = 0,
         contentHeight = 0,
+        rowOf = {},
+        rowsWidth = -1,
         snap = true,
 
         drag = nil,
