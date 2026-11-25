@@ -51,7 +51,7 @@ We work through these one at a time; the Status column tracks where each one is.
 | 2 | Side Eye | Pupils snap left, toward Roosevelt; eyes narrow, brows lower; head tilts 2.6° away while his features slide 9 toward Roosevelt; mouth tilts, left end down. The head rotation spans the whole 2.4s: it is first to move and last to stop, out and back. The face parts go out and return, staggered, inside it | 2.4s | Done |
 | 3 | Head Shake | A quick "nope". His features slide side to side across the head five times: a bigger, slower first swing, then each one smaller and quicker, with the head tipping slightly against each. Eyes and brows only ride along | 0.8s | Done |
 | 4 | Eye Roll | Pupils snap right and wait a moment (the gather), then roll in one smooth arc up, over and down the left side, and return quickly to centre. He blinks as they arrive. Brows barely move. Lids lift slightly near the top of the arc; the head leans a little with the roll | 1.6s | Done |
-| 5 | Whoa | Eyes shut, brows lift, mouth becomes an O that swells and shrinks like a breath out; head tips back 3°; returns. The crease under his mouth stays visible below the O | 2.0s | In review |
+| 5 | Whoa | A wince and an "ooh", after Kyle's reference GIF. Eyes shut with > < squint marks drawn over them, and squeeze toward the middle of the face; brows knit and squeeze in with them, inner ends tipping up; the nose scrunches up slightly; the mouth line pinches in and opens into small pursed lips, which narrow as the breath goes out, then close back to the line. His right eye squeezes in further than his left. The head recoils a touch and settles | 1.85s | Done |
 
 ## Interactions (parked)
 
