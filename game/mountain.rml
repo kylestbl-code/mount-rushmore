@@ -2522,10 +2522,10 @@
                     <KeyFrameDouble value="9" frame="20" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="9" frame="112" interpolationType="cubic">
+                    <KeyFrameDouble value="9" frame="104" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.35" y1="0" x2="0.3" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="128" interpolationType="cubic">
+                    <KeyFrameDouble value="0" frame="138" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
                     <KeyFrameDouble value="0" frame="144" interpolationType="linear"/>
