@@ -8,6 +8,8 @@ We work through these one at a time; the Status column tracks where each one is.
 - Reactions play when `PresidentVM.reaction` is set to the number shown, then return to idle.
 - Status: **First pass** = Claude's first version, not yet reviewed by Kyle. **Carried over** = rebuilt from Lincoln's signed-off version as a new starting point, scaled to this face; not yet reviewed by Kyle. **In review** = being worked on now. **Done** = Kyle signed it off.
 - Roosevelt's words: his mustache is his mouth, and the short line under it is a crease (the rig names that line `roosevelt-mouth`).
+- Washington's brows are arched at rest (their curve handles turned 0.35 rad upward, 2026-11-27). Jefferson's and Roosevelt's are not yet.
+- Jefferson has a small crease under his mouth (`jefferson-lip-crease`), smaller than Lincoln's. Nothing animates it yet.
 - Notes for later: Kyle wants more arch in the brows of the other presidents. Lincoln's mouth has a spare middle point (`lincoln-mouth-bend`) for bending it. Every president has a `<name>-features` group (brows, eyes, nose, mouth) that can slide across the head.
 
 ## Washington
@@ -15,7 +17,7 @@ We work through these one at a time; the Status column tracks where each one is.
 | # | Animation | What happens | Length | Status |
 |---|---|---|---|---|
 | – | Idle | Blinks once per loop | 5.6s loop | First pass |
-| 1 | Brow Raise | Left brow lifts and tilts, the other lowers; the eye under it opens wider, the other narrows; head tips slightly. Pupils dart right. The mouth rotates. Holds, then returns | 1.4s | Carried over |
+| 1 | Brow Raise | Head turn, brow raise, head returns. First his whole face slides 10 to the left over 14 frames, like a slight turn of the head, the head tilting a touch right against it. The brow raise starts as the turn is ending and plays with the face still turned: left brow lifts and tilts, the other lowers; the eye under it opens wider, the other narrows; head tips slightly left. Pupils dart right. The mouth rotates. Holds, then returns slowly (brows and eyes over about 22 frames), the face coming back to centre last. (Tried and removed: a glance down at the answer with a blink; a press-down anticipation) | 1.7s | Done |
 | 2 | Side Eye | Paired with Jefferson; Washington looks first. Pupils snap right, toward Jefferson; eyes narrow, brows lower; head tilts 2.6° away while his features slide 9 toward Jefferson; mouth tilts, right end down. The head rotation spans the whole 2.4s: first to move and last to stop, out and back. The face parts go out and return, staggered, inside it | 2.4s | Carried over |
 | 3 | Head Shake | A quick "nope". His features slide side to side across the head five times, first swing to the right: a bigger, slower first swing, then each one smaller and quicker, with the head tipping slightly against each. Eyes and brows only ride along | 0.8s | Carried over |
 | 4 | Eye Roll | Pupils snap left and wait a moment (the gather), then roll in one smooth arc up, over and down the far side, and return quickly to centre. He blinks as they arrive. Brows barely move. Lids lift slightly near the top of the arc; the head leans a little with the roll | 1.6s | Carried over |
