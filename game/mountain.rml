@@ -879,6 +879,8 @@
                                 </Node>
                             </Node>
                         </Node>
+                        <!-- A fixed point for Washington's shadow on Jefferson to hold on to. It never moves. -->
+                        <Node name="washington-shadow-anchor" id="0:974"/>
                         <Node x="874.2" y="572.56" name="jefferson" id="0:450">
                             <Node x="-874.2" y="-572.56" name="jefferson-art" id="0:451">
                                 <!-- His features as one group. Sliding it sideways while the head tilts the
@@ -1119,7 +1121,21 @@
                                         <SolidColor colorValue="FF97A1AE" name="Color"/>
                                     </Fill>
                                 </Shape>
-                                <Shape x="874.207" y="402.831" name="jefferson-face">
+                                <!-- Washington's shadow, falling on Jefferson's face. It sits here, above the face and below the lock of hair, so it darkens the face only. The constraint pins it to a fixed anchor outside Jefferson, so it does not move with him: the shaded strip down the left of his face widens when he moves left and narrows when he moves right. Its points are in the anchor's space. -->
+                                <Shape opacity="0.5" blendModeValue="multiply" name="washington-shadow-on-jefferson" id="0:971">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <StraightVertex x="694.9" y="178"/>
+                                        <StraightVertex x="789.8" y="178"/>
+                                        <StraightVertex x="778" y="618.6"/>
+                                        <StraightVertex x="694.9" y="618.6"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF9AA4B2" name="Color"/>
+                                    </Fill>
+                                    <ClippingShape sourceId="0:973" name="Clip"/>
+                                    <TransformConstraint targetId="0:974" name="Stay put"/>
+                                </Shape>
+                                <Shape x="874.207" y="402.831" name="jefferson-face" id="0:973">
                                     <PointsPath isClosed="true" name="Path">
                                         <CubicDetachedVertex x="-112.447" y="-84.9514" outRotation="-1.5708" outDistance="19.28"/>
                                         <CubicDetachedVertex x="-97.6868" y="-138.831" inRotation="2.10483" inDistance="19.3317"/>
@@ -1179,6 +1195,18 @@
                                 </Shape>
                             </Node>
                         </Node>
+                        <!-- The same shadow on the rock behind, filling the slot between Washington and Jefferson. Same right edge as the shadow on Jefferson, so the two read as one shadow. It starts below Washington's curl, where there is rock and not sky behind. -->
+                        <Shape opacity="0.5" blendModeValue="multiply" name="washington-shadow-on-rock" id="0:972">
+                            <PointsPath isClosed="true" name="Path">
+                                <StraightVertex x="694.9" y="288.1"/>
+                                <StraightVertex x="786.9" y="288.1"/>
+                                <StraightVertex x="778" y="618.6"/>
+                                <StraightVertex x="694.9" y="618.6"/>
+                            </PointsPath>
+                            <Fill name="Fill">
+                                <SolidColor colorValue="FF9AA4B2" name="Color"/>
+                            </Fill>
+                        </Shape>
                         <!-- A two-tone rock standing between Jefferson and Roosevelt. It is part of the mountain and does not move. It draws in front of Roosevelt and behind Jefferson and the front rocks, and covers the edge of Roosevelt's hair that Jefferson's shorter hair exposed. It slopes down from a peak against Jefferson and turns out into a base that runs under the left of Roosevelt's jaw, like a capital L. A lighter facet sits in front of the darker main shape. -->
                         <Node name="static-mid">
                             <!-- The ground in front of the rock: the same light colour as the base rock below, lapping over the bottom of the rock so it sits in the ground instead of ending on a hard line. -->

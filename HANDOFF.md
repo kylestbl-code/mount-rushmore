@@ -16,19 +16,22 @@ built locally with the Rive CLI. The Rive project is the `game/` folder.
 |---|---|
 | 0 Setup, 1 Greybox, 2 Feel | Done |
 | 3 Presidents (rig) | Built. Never pushed to Rive, so Kyle has not seen it in the editor |
-| 4 Reactions | In progress: reviewing the animations one at a time with Kyle |
+| 4 Reactions | All 20 animations reviewed and signed off. The picker that chooses them is not built |
 | 5 Topics and postcard, 6 Web page, 7 Polish | Not started |
 
-**The current task** is the animation review. `ANIMATIONS.md` has a table per president
-with a Status for each animation.
+**The animation review is finished** (2026-11-27). All five reactions for all four
+presidents are Done in `ANIMATIONS.md`, which also records what each one does and what was
+tried and removed. Two are no longer what their number suggests: Washington's reaction 4 is
+a Surprise and his reaction 5 is a Grin.
 
-- Lincoln: all five Done.
-- Roosevelt: Side Eye Done. The other four are "Carried over" (rebuilt from Lincoln's
-  signed-off versions, not yet reviewed).
-- Washington, Jefferson: all five "Carried over".
-- **Next up: Roosevelt 1, Brow Raise.** Kyle had just been shown it and had not given notes.
-  Claude's own observations: his glasses hide the lowered brow, and the mouth is barely
-  visible under the mustache, so the mustache carries the reaction.
+Art changes made along the way, all noted at the top of `ANIMATIONS.md`: Washington's
+arched brows, Jefferson's middle part and shorter hair on the right, a rock between
+Jefferson and Roosevelt, Roosevelt moved 8 to the right, and Washington's static shadow
+on Jefferson.
+
+- **Still to do, from Kyle:** redo Roosevelt's hair (its left corner is now exposed).
+- **Next:** not decided. Phase 4 proper (which president reacts to which answer) is the
+  next unbuilt piece in `PLAN.md`.
 
 Everything is committed. Nothing has ever been pushed to a git remote or to Rive.
 
@@ -45,7 +48,7 @@ Everything is committed. Nothing has ever been pushed to a git remote or to Rive
    rive doctor
    rive login
    ```
-   This was built with CLI 1.11.0. If `rive` is not found from a shell, it lives at
+   This was built with CLI 1.11.0; it needs at least 1.9.2 (`rive update`). If `rive` is not found from a shell, it lives at
    `~/.rive/bin/rive` (`rive.exe` on Windows).
 3. Check the project builds and the tests pass, from the project root:
    ```powershell
