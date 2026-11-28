@@ -18,7 +18,7 @@ export type Face = {
 Faces.list = {
     { name = 'washington', eyeX = 556, eyeY = 281, quickness = 1.0 },
     { name = 'jefferson', eyeX = 879, eyeY = 390, quickness = 0.75 },
-    { name = 'roosevelt', eyeX = 1154, eyeY = 564, quickness = 1.25 },
+    { name = 'roosevelt', eyeX = 1162, eyeY = 564, quickness = 1.25 },
     -- Lincoln is enlarged and moved inside the cast, so his eyes are where that puts them.
     { name = 'lincoln', eyeX = 1423, eyeY = 535, quickness = 0.9 },
 } :: { Face }

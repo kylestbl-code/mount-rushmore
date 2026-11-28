@@ -1179,7 +1179,60 @@
                                 </Shape>
                             </Node>
                         </Node>
-                        <Node x="1117.08" y="742.48" name="roosevelt" id="0:480">
+                        <!-- A two-tone rock standing between Jefferson and Roosevelt. It is part of the mountain and does not move. It draws in front of Roosevelt and behind Jefferson and the front rocks, and covers the edge of Roosevelt's hair that Jefferson's shorter hair exposed. It slopes down from a peak against Jefferson and turns out into a base that runs under the left of Roosevelt's jaw, like a capital L. A lighter facet sits in front of the darker main shape. -->
+                        <Node name="static-mid">
+                            <!-- The ground in front of the rock: the same light colour as the base rock below, lapping over the bottom of the rock so it sits in the ground instead of ending on a hard line. -->
+                            <Shape name="mid-rock-ground" id="0:970">
+                                <PointsPath isClosed="true" name="Path">
+                                    <StraightVertex x="1000" y="772"/>
+                                    <StraightVertex x="1040" y="764" radius="14"/>
+                                    <StraightVertex x="1100" y="768" radius="16"/>
+                                    <StraightVertex x="1150" y="762" radius="14"/>
+                                    <StraightVertex x="1200" y="768" radius="10"/>
+                                    <StraightVertex x="1216" y="774"/>
+                                    <StraightVertex x="1218" y="786"/>
+                                    <StraightVertex x="1000" y="786"/>
+                                </PointsPath>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFE6E9EC" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="mid-rock-facet" id="0:969">
+                                <PointsPath isClosed="true" name="Path">
+                                    <StraightVertex x="968" y="560"/>
+                                    <StraightVertex x="980" y="552" radius="6"/>
+                                    <StraightVertex x="994" y="606" radius="10"/>
+                                    <StraightVertex x="1002" y="640" radius="8"/>
+                                    <StraightVertex x="1028" y="716" radius="18"/>
+                                    <StraightVertex x="1076" y="734" radius="14"/>
+                                    <StraightVertex x="1130" y="758" radius="8"/>
+                                    <StraightVertex x="1150" y="776"/>
+                                    <StraightVertex x="968" y="776"/>
+                                </PointsPath>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFBAC1CB" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="mid-rock" id="0:968">
+                                <PointsPath isClosed="true" name="Path">
+                                    <StraightVertex x="968" y="400"/>
+                                    <StraightVertex x="984" y="392" radius="8"/>
+                                    <StraightVertex x="1004" y="430" radius="12"/>
+                                    <StraightVertex x="1020" y="480" radius="14"/>
+                                    <StraightVertex x="1022" y="560" radius="16"/>
+                                    <StraightVertex x="1034" y="680" radius="24"/>
+                                    <StraightVertex x="1060" y="714" radius="20"/>
+                                    <StraightVertex x="1110" y="736" radius="20"/>
+                                    <StraightVertex x="1160" y="758" radius="10"/>
+                                    <StraightVertex x="1200" y="776"/>
+                                    <StraightVertex x="968" y="776"/>
+                                </PointsPath>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FFA7B0BB" name="Color"/>
+                                </Fill>
+                            </Shape>
+                        </Node>
+                        <Node x="1125.08" y="742.48" name="roosevelt" id="0:480">
                             <Node x="-1117.08" y="-742.48" name="roosevelt-art" id="0:481">
                                 <!-- His features as one group. Sliding it sideways while the head tilts the
                                      other way makes the head look like it is turning. -->
