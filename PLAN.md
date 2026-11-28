@@ -77,7 +77,7 @@ Bubble stretches as it is pulled out of its row, row closes up, slot reacts as t
 hovers, satisfying snap into place, removed bubble pops back into its row. Styled to the site.
 **Done when:** dragging feels good to Kyle. This is the phase most likely to need rounds of feedback.
 
-### 3 — Presidents (built, waiting on Kyle's review)
+### 3 — Presidents (done; pushed to Rive 2026-11-28)
 Built: `game/mountain.rml`, the `Mountain` component, converted once from the SVG with
 `rive svg` and then rigged. It is hand-edited source from here on; do not re-convert.
 Each president (`washington`, `jefferson`, `roosevelt`, `lincoln`) is a node that pivots
@@ -108,7 +108,7 @@ Import the SVG, build one `President` component rigged for eyes, lids, brows, mo
 tilt, with idle blinks. Commit, then `rive push` so Kyle can adjust the rig in the editor.
 **Done when:** all four faces can be posed from their view models.
 
-### 4 — Reactions (built, waiting on Kyle's review)
+### 4 — Reactions (done)
 Built: all 20 animations are signed off (`ANIMATIONS.md`), and `scripts/picker.luau`
 chooses what plays when an answer lands. Its rules are tables and constants at the top of
 the file: 30% of landings get no reaction; who reacts is weighted by slot (`AFFINITY`:

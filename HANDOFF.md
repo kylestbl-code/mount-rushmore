@@ -1,8 +1,7 @@
 # Mount Rushmore — handoff
 
-Written 2026-11-25 to continue this project on another computer, with a new Claude Code
-session that has none of this conversation. Read this first, then `PLAN.md` and
-`ANIMATIONS.md`.
+Last updated 2026-11-28, for a new Claude Code session in this folder that has none of the
+earlier conversation. Read this first, then `PLAN.md` and `ANIMATIONS.md`.
 
 ## What this is
 
@@ -15,41 +14,82 @@ built locally with the Rive CLI. The Rive project is the `game/` folder.
 | Phase (see `PLAN.md`) | State |
 |---|---|
 | 0 Setup, 1 Greybox, 2 Feel | Done |
-| 3 Presidents (rig) | Built. Never pushed to Rive, so Kyle has not seen it in the editor |
-| 4 Reactions | All 20 animations signed off. The picker (`scripts/picker.luau`) is built and waiting on Kyle's review |
+| 3 Presidents (rig) | Done, and pushed to Rive |
+| 4 Reactions | Done: all 20 animations signed off, and the picker that plays them is built, tuned with Kyle and committed |
 | 5 Topics and postcard, 6 Web page, 7 Polish | Not started |
 
-**The animation review is finished** (2026-11-27). All five reactions for all four
-presidents are Done in `ANIMATIONS.md`, which also records what each one does and what was
-tried and removed. Two are no longer what their number suggests: Washington's reaction 4 is
-a Surprise and his reaction 5 is a Grin.
+Everything is committed (nothing has been pushed to a git remote). `rive game --verify`
+gives 0 errors and `rive game --test` passes 77 tests.
 
-Art changes made along the way, all noted at the top of `ANIMATIONS.md`: Washington's
-arched brows, Jefferson's middle part and shorter hair on the right, a rock between
-Jefferson and Roosevelt, Roosevelt moved 8 to the right, and Washington's static shadow
-on Jefferson.
+### What is happening right now
 
-- **Still to do, from Kyle:** redo Roosevelt's hair (its left corner is now exposed).
-- **Next:** not decided. Phase 4 proper (which president reacts to which answer) is the
-  next unbuilt piece in `PLAN.md`.
+**The project was pushed to Rive on 2026-11-28, and Kyle is about to make art changes in
+the Rive editor.** The file is `mount-rushmore` (id 2759694) in his Personal Files; the
+link is in `game/rive.yaml`. Kyle opened it and said it looks correct.
 
-Everything is committed. Nothing has been pushed to a git remote.
+Kyle's art list for the editor:
 
-**Pushed to Rive on 2026-11-28**: file `mount-rushmore` (id 2759694) in Kyle's Personal
-Files; the link is in `game/rive.yaml`. That first push wrote an id onto every element and
-renumbered the existing ones, so ids quoted in older notes and commit messages no longer
-match: look things up by name. Kyle is making art changes in the editor (Roosevelt's right
-hair, head sizes and positions). Before pulling: commit. A pull writes the whole scene
-into one markup file, and this project has six, so expect the first pull to change the
-file layout; then update the eye positions in `scripts/faces.luau` for any head he moved.
-`rive login` does not persist between terminal windows on this machine.
+- Draw the right half of Roosevelt's hair. Only the left half (`roosevelt-hair-l`) and the
+  sideburn exist; the right of his head is bare on purpose until he draws it.
+- Slightly adjust the heads' sizes and positions, using the `<name>-group` nodes. He does
+  not plan to make any head smaller.
+
+**The editor file and the local `.rml` files are two copies, and nothing merges them.**
+Only one side should be edited at a time. Right now the editor side is Kyle's. So:
+
+- Do not `rive push` while Kyle has unpulled changes in the editor: a push overwrites them.
+- When Kyle says his art changes are done: commit, then `rive pull --yes`, then verify,
+  test and commit again. A pull writes the whole scene into one markup file and this
+  project has six (`assets`, `bubble`, `data`, `game`, `mountain`, `slot`), so expect the
+  first pull to change the file layout. That has not been tried yet.
+- After the pull, update each moved head's eye position in `scripts/faces.luau`
+  (`Faces.list`, and `Faces.CAST_*` if the `cast` node changed), or the eyes aim wrong.
+- `rive login` does not persist between terminal windows on this machine. Claude cannot
+  sign in; ask Kyle to run `rive login` before a push or pull. Check with `rive workspace`.
+- The first push renumbered every id, so ids quoted in older commit messages no longer
+  match. Look things up by name.
 
 **The Rive editor's MCP server** was added to Claude Code for this project on 2026-11-28
-(`claude mcp add --transport http rive http://127.0.0.1:9791/mcp`). It only works while
-the Rive desktop app is open. With it, Claude can work in the open editor file directly.
-The same rule applies as with push and pull: the editor file and the local `.rml` files
-are two copies, so decide which one is being edited and bring the other up to date
-(pull, or push) before switching.
+(`claude mcp add --transport http rive http://127.0.0.1:9791/mcp`), and this new session
+was started so its tools would load. It only works while the Rive desktop app is open.
+Nobody has used it yet, so find out what it can do before relying on it. It edits the
+editor's copy, so the two-copies rule above applies to it as well.
+
+### What comes next, after the art pass
+
+Kyle's rough thoughts on the page layout (2026-11-28), not decided and not built:
+
+- The `0 / 4` counter might animate into the Save button, but it is too far from the heads,
+  especially on a wide page.
+- The answer list can be much wider than the heads on a wide page; he is considering a
+  maximum width.
+- A side panel, left or right, with a vertical stack of topic buttons: click "50 States" to
+  load that game.
+
+Claude's suggestions, which Kyle has not answered: one centred column with a shared
+maximum width for the mountain, slots and list; the counter attached to the slots row;
+the topic stack on the left, becoming a row above the game on a narrow page.
+
+After that, `PLAN.md` phases 5 (topics and postcard) and 6 (web page). Only the US States
+topic exists; Kyle will supply two more lists.
+
+### Art and behaviour added since the animation review
+
+All recorded at the top of `ANIMATIONS.md`:
+
+- Washington's reaction 4 is a Surprise and his reaction 5 is a Grin (with new grin, teeth
+  and dimple shapes). Roosevelt's reaction 5 is his own "oh lawd". The numbers no longer
+  mean the same thing on every president.
+- Washington's brows are arched. Jefferson has a small crease under his mouth, a middle
+  part in his hair, and shorter hair on the right with a darker tip.
+- Roosevelt moved 8 to the right. His hair was redrawn as a short left half with a middle
+  part, plus a curved sideburn on the left of his face.
+- Cast shadows: Washington's on Jefferson, Jefferson's on Roosevelt, each also on the rock
+  between them. Roosevelt's jaw shadow lies on the mountain and turns with his head.
+- A two-tone rock between Jefferson and Roosevelt (`static-mid`) exists but is hidden
+  (opacity 0). Kyle chose the shadow instead. It is kept, not deleted.
+- Idle behaviour is calmer: blinks are rarer, and the presidents mostly look straight
+  ahead until an answer is picked up.
 
 ## Setting up the other computer
 
@@ -91,6 +131,13 @@ this repository only (in `.git/config`, so it travels with the folder).
 - **Ask when a note is ambiguous** (a single quick question), do not guess on timing words.
 - **Commit only when Kyle signs something off** or asks. Never `rive push` or `rive pull`
   unless Kyle asks; commit first when he does, because a pull overwrites local files.
+- **Never commit with a test failing.** Check that the test run says every test passed
+  before committing. Claude once committed with one failing because a chained command
+  carried on; the failure turned out to be a real flaw.
+- **For art, Kyle often gives reference images. Use their essence, do not copy them.** He
+  usually wants one small change at a time and will say "done, next" or "commit".
+- **When Kyle asks for options or a recommendation, give them and wait.** Do not build
+  ahead of his answer.
 - **Kyle's priority:** something that works, fairly quickly, and shows off Rive. Plain UI
   such as the topic dropdown does not need to be built in Rive.
 - Kyle is a motion designer. He will refine art and timing himself in the Rive editor later.
@@ -105,9 +152,12 @@ tools/review.sh roosevelt 1
 tools/review.sh lincoln 2 roosevelt 2    # a pair
 ```
 
-Reactions are numbered 1 Brow Raise, 2 Side Eye, 3 Head Shake, 4 Eye Roll, 5 Whoa. The
-window rebuilds on every save and keeps looping. The script's header says how to switch
-what is looping. This script is a tidied copy of what was used; it has not itself been run.
+Reactions are numbered 1 Brow Raise, 2 Side Eye, 3 Head Shake, 4 Eye Roll (Washington:
+Surprise), 5 Whoa (Washington: Grin; Roosevelt: "oh lawd"). The window rebuilds on every
+save and keeps looping. The script's header says how to switch what is looping. It has
+been used throughout and works. It switches reactions and eye movement off between
+loops, so to play the real game, close it and run `rive game` instead. Closing the
+terminal that started a preview closes the preview.
 
 To check work without a window, drive it headless. Example: play Roosevelt's Brow Raise
 on the Mountain artboard and capture a frame 30 frames in:
@@ -117,6 +167,17 @@ printf 'artboard Mountain\nadvance 5\ndata roosevelt/reaction=1\nadvance 3\ndata
 ```
 
 From the Game artboard the same property is `mountain/roosevelt/reaction`.
+
+Other things that proved useful:
+
+- **Headless runs use a fixed random seed**, so the same commands give the same result
+  every time. The real window seeds from the clock.
+- **To prove an edit changed nothing visible**, render a set of frames before and after
+  and compare the files byte for byte. This is how the regrouping was checked.
+- **To play the game headless**, set `viewport 1280x860`, then `pointer click@x,y` on an
+  answer (it flies to the first empty slot) or `pointer drag@x,y>x,y`; `data-dump <file>`
+  writes the view model, where each president's `reaction` shows what fired;
+  `data reset=true` starts a new round.
 
 ### Editing animations
 
@@ -140,15 +201,17 @@ rules for agents: look types up with `rive schema`, read `rive docs <topic>`, ru
 | `game/assets.rml` | Fonts, script list, component list |
 | `game/scripts/director.luau` | Runs the game: bubbles, drag and drop, the throw, gaze, landing reactions |
 | `game/scripts/rules.luau`, `flow.luau`, `spring.luau`, `faces.luau`, `topics.luau` | Game rules, pool rows, spring motion, where eyes point, answer lists |
+| `game/scripts/picker.luau` | Which presidents react when an answer lands, and how. Its rules are tables and constants at the top of the file |
 | `game/tests/` | 77 unit tests |
 
 Things that are easy to break:
 
 - **`mountain.rml` was converted once from the SVG and rigged by one-off scripts. Never
   re-convert it.** It is hand-edited source now.
-- **`Faces.CAST_*` and Lincoln's eye position in `scripts/faces.luau` must match the
-  `cast`, `lincoln` and `lincoln-block` nodes in `mountain.rml`.** If the presidents are
-  moved or resized in the editor, the eye-following will aim wrong until these are updated.
+- **`Faces.CAST_*` and every eye position in `scripts/faces.luau` must match
+  `mountain.rml`**: the `cast` node, and where each president's eyes end up after his
+  group's transform. If the presidents are moved or resized in the editor, the
+  eye-following will aim wrong until these are updated.
 - **Each president has a `<name>-group` node for moving and resizing him in the editor**
   (added 2026-11-28). Transform the group, never the head node inside it: the animations
   key the head node's position. Washington's group also holds his lapels, neck, chin shadow
@@ -205,15 +268,37 @@ So these do not need re-litigating on the other presidents:
 - **Smiles did not work** on Lincoln or Roosevelt and were removed. Roosevelt's mustache
   tipping over (cockeyed is fine) is his reaction instead. A mustache "chuckle" hop was
   tried and removed.
-- **Still wanted:** more arch in the brows of Washington, Jefferson and Roosevelt.
+- **Brow arch:** Washington's brows are arched and Kyle likes them. Jefferson's were tried
+  arched and Kyle prefers them flat. Roosevelt's are unchanged.
+- **Since the review, each president's reactions have their own character**, so the
+  shared descriptions above are the starting point, not the final word. `ANIMATIONS.md`
+  has what each one actually does and what was tried and removed.
 - **Parked:** paired "interaction" animations beyond the Side Eyes, and
   `Lincoln Brow Raise Down` (eyes down at the answer below him), which nothing plays yet.
 
+## What Kyle has decided about the reaction picker
+
+All of these are settings at the top of `scripts/picker.luau`:
+
+- Something happens on 70% of landings; the rest get nothing.
+- Who reacts is weighted by slot. Washington and Jefferson favour slots 1 and 2, Roosevelt
+  and Lincoln 3 and 4. Washington never reacts to slot 4, and Lincoln never to slot 1.
+- Brow Raise, Side Eye and Head Shake are the everyday reactions; reactions 4 and 5 are
+  special and rare. Kyle asked for Side Eyes slightly more often and specials slightly
+  less: the weights are 3.5, 4.5, 3.5, 0.8, 0.8.
+- A Side Eye is always shared with the neighbour it was built with.
+- About one reaction in ten is a double: a second president follows with a different
+  reaction, starting when the first is 80 to 90% through. Never with a Side Eye. Kyle did
+  not want the two playing at the same moment.
+- Everyday reactions may repeat within a round, but never twice running; each special
+  plays at most once a round.
+- Removing an answer never gets a reaction. Neither does moving a placed answer to
+  another slot. Only an answer coming from the pool can.
+
 ## Open questions for later phases
 
-- The topic text in the heading ("US States") becomes the dropdown button. Whether the
-  dropdown itself is drawn in Rive or is a web control on the page is undecided.
+- The page layout: see "What comes next" near the top.
+- Whether the topic picker is drawn in Rive or is a web control on the page is undecided.
 - Only the US States topic exists. Kyle will supply two more lists.
-- Phase 4 proper (which president reacts, how strongly, to which slot) is not built. Right
-  now one or two random presidents play a random reaction when an answer lands.
 - Rebalancing pool rows for topics with few answers is not built.
+- Parked from the rig: `Lincoln Brow Raise Down`, which nothing plays.
