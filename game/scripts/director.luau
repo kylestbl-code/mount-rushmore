@@ -165,6 +165,9 @@ type Gaze = {
     -- PresidentVM.reaction, and how long until it is cleared again.
     reaction: Property<number>?,
     reactionClear: number,
+    -- A reaction waiting to start (0 for none), and the seconds left until it does.
+    pendingReaction: number,
+    pendingDelay: number,
 }
 
 type Director = {
@@ -378,6 +381,10 @@ local function newGame(self: Director, topicIndex: number)
     self.game = Rules.new(topic.answers, SLOT_COUNT)
     -- A new round: every reaction is available again.
     self.picker = Picker.new()
+    -- And nothing is left waiting to play from the old one.
+    for _, gaze in self.gazes do
+        gaze.pendingReaction = 0
+    end
     self.bubbles = {}
     self.rowOf = {}
     self.rowsWidth = -1
@@ -479,6 +486,8 @@ function init(self: Director, context: Context): boolean
             watching = false,
             reaction = nil,
             reactionClear = 0,
+            pendingReaction = 0,
+            pendingDelay = 0,
         }
         local president = if mountain then mountain.value:getViewModel(face.name) else nil
         if president then
@@ -597,13 +606,22 @@ local function reactToLanding(self: Director, slot: number)
     if acting ~= nil and not acting.value then
         return
     end
-    local rolls = { math.random(), math.random(), math.random(), math.random(), math.random(), math.random() }
+    local rolls = {}
+    for i = 1, 7 do
+        rolls[i] = math.random()
+    end
     for _, cue in Picker.next(self.picker, slot, rolls) do
         local gaze = self.gazes[cue.president]
         if gaze and gaze.reaction then
-            gaze.reaction.value = cue.reaction
-            -- The state machine only needs to see the number once.
-            gaze.reactionClear = REACTION_HOLD
+            if cue.delay > 0 then
+                -- The second half of a double: it starts as the first finishes.
+                gaze.pendingReaction = cue.reaction
+                gaze.pendingDelay = cue.delay
+            else
+                gaze.reaction.value = cue.reaction
+                -- The state machine only needs to see the number once.
+                gaze.reactionClear = REACTION_HOLD
+            end
         end
     end
 end
@@ -630,6 +648,16 @@ local function updateGaze(self: Director, seconds: number)
         self.attentionTimer = ATTENTION_MIN + math.random() * (ATTENTION_MAX - ATTENTION_MIN)
     end
     for _, gaze in self.gazes do
+        if gaze.pendingReaction ~= 0 then
+            gaze.pendingDelay -= seconds
+            if gaze.pendingDelay <= 0 then
+                if gaze.reaction then
+                    gaze.reaction.value = gaze.pendingReaction
+                    gaze.reactionClear = REACTION_HOLD
+                end
+                gaze.pendingReaction = 0
+            end
+        end
         if gaze.reactionClear > 0 then
             gaze.reactionClear -= seconds
             if gaze.reactionClear <= 0 and gaze.reaction then

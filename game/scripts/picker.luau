@@ -12,8 +12,9 @@
 --     plays the same one twice in a round. Each special reaction (4 and 5)
 --     plays at most once a round, so they stay rare.
 --   * A Side Eye is always shared: the neighbour it was built with joins in.
---   * Now and then (DOUBLE_CHANCE) a second president reacts at the same time
---     with a different reaction. Never alongside a Side Eye.
+--   * Now and then (DOUBLE_CHANCE) a second president follows with a different
+--     reaction, starting as the first one is finishing so the two overlap only
+--     slightly. Never alongside a Side Eye.
 --
 -- It only decides. The director plays what it returns. All randomness comes in
 -- through `rolls` (each 0..1), so the choices can be tested.
@@ -25,6 +26,9 @@ local Picker = {}
 export type Cue = {
     president: number,
     reaction: number,
+    -- Seconds to wait before starting it. 0 for everything except the second
+    -- half of a double.
+    delay: number,
 }
 
 export type State = {
@@ -74,9 +78,23 @@ Picker.REACTION_WEIGHTS = {
     { 3.5, 4.5, 3.5, 0.8, 0.8 }, -- Lincoln
 }
 
--- How often a reaction that is not a Side Eye is joined by a second president
--- playing a different one at the same moment.
+-- How often a reaction that is not a Side Eye is followed by a second president
+-- playing a different one.
 Picker.DOUBLE_CHANCE = 0.1
+-- The second starts when the first is this far through, somewhere between the
+-- two, so they overlap by its last tenth or fifth.
+Picker.DOUBLE_START_MIN = 0.8
+Picker.DOUBLE_START_MAX = 0.9
+
+-- How long each president's reactions last, in frames at 60 a second, in the
+-- same order as REACTION_WEIGHTS. These are the animation lengths in
+-- mountain.rml: change them here if an animation's length changes.
+Picker.REACTION_FRAMES = {
+    { 103, 144, 60, 90, 108 }, -- Washington
+    { 84, 144, 80, 96, 126 }, -- Jefferson
+    { 84, 144, 54, 72, 111 }, -- Roosevelt
+    { 84, 144, 46, 96, 111 }, -- Lincoln
+}
 
 -- The neighbour each president shares a Side Eye with.
 Picker.PARTNER = { 2, 1, 4, 3 }
@@ -148,8 +166,9 @@ end
 -- What plays when an answer lands in `slot` (1..4, left to right): nothing,
 -- one president, two neighbours sharing a Side Eye, or now and then two
 -- presidents with different reactions. Uses up to six rolls: whether anything
--- happens, who, which reaction; then whether a second president joins, who, and
--- which reaction. Without the fourth roll nobody joins.
+-- happens, who, which reaction; then whether a second president follows, who,
+-- which reaction, and how far through the first he starts. Without the fourth
+-- roll nobody follows.
 function Picker.next(state: State, slot: number, rolls: { number }): { Cue }
     local rollAny, rollWho, rollReaction = rolls[1] or 0, rolls[2] or 0, rolls[3] or 0
     local cues: { Cue } = {}
@@ -205,20 +224,24 @@ function Picker.next(state: State, slot: number, rolls: { number }): { Cue }
     end
     played(state, president, reaction)
 
-    table.insert(cues, { president = president, reaction = reaction })
+    table.insert(cues, { president = president, reaction = reaction, delay = 0 })
     if reaction == Picker.SIDE_EYE then
         local partner = Picker.PARTNER[president]
         played(state, partner, reaction)
-        table.insert(cues, { president = partner, reaction = reaction })
+        table.insert(cues, { president = partner, reaction = reaction, delay = 0 })
     elseif (rolls[4] or 1) < Picker.DOUBLE_CHANCE then
-        -- A second president, by the same rules, with a different reaction.
+        -- A second president, by the same rules, with a different reaction,
+        -- starting as the first one is finishing.
         who[president] = 0
         local second = weighted(who, rolls[5] or 0)
         if second > 0 then
             local other = weighted(kindWeights(state, second, slot, true, reaction), rolls[6] or 0)
             if other > 0 then
                 played(state, second, other)
-                table.insert(cues, { president = second, reaction = other })
+                local through = Picker.DOUBLE_START_MIN
+                    + math.clamp(rolls[7] or 0.5, 0, 1) * (Picker.DOUBLE_START_MAX - Picker.DOUBLE_START_MIN)
+                local delay = Picker.REACTION_FRAMES[president][reaction] / 60 * through
+                table.insert(cues, { president = second, reaction = other, delay = delay })
             end
         end
     end

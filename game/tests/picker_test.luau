@@ -122,6 +122,33 @@ return function(): Tests
                 -- Not when the fourth roll is at or above the chance.
                 expect(#Picker.next(Picker.new(), 2, { YES, 0, 0, Picker.DOUBLE_CHANCE, 0, 0 })).is(1)
             end)
+            test.case('the second of a double starts as the first is finishing', function(expect)
+                -- Washington's Brow Raise (103 frames) first, then someone else.
+                local early = Picker.next(Picker.new(), 2, { YES, 0, 0, 0, 0, 0, 0 })
+                local late = Picker.next(Picker.new(), 2, { YES, 0, 0, 0, 0, 0, 1 })
+                expect(early[1].president).is(1)
+                expect(early[1].reaction).is(1)
+                expect(early[1].delay).is(0)
+                expect(math.abs(early[2].delay - 103 / 60 * 0.8) < 0.001).is(true)
+                expect(math.abs(late[2].delay - 103 / 60 * 0.9) < 0.001).is(true)
+            end)
+            test.case('nothing else is ever delayed', function(expect)
+                local roll = stream(61)
+                for _ = 1, 400 do
+                    local cues = Picker.next(Picker.new(), 3, { YES, roll(), roll(), roll(), roll(), roll(), roll() })
+                    expect(cues[1].delay).is(0)
+                    if #cues == 2 and cues[1].reaction == Picker.SIDE_EYE then
+                        expect(cues[2].delay).is(0)
+                    end
+                end
+            end)
+            test.case('every reaction has a length', function(expect)
+                for president = 1, 4 do
+                    for kind = 1, Picker.KINDS do
+                        expect(Picker.REACTION_FRAMES[president][kind]).greaterThan(0)
+                    end
+                end
+            end)
             test.case('a double never involves a Side Eye', function(expect)
                 local roll = stream(41)
                 local doubles = 0

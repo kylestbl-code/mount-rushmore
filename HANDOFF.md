@@ -55,7 +55,7 @@ Everything is committed. Nothing has ever been pushed to a git remote or to Rive
    rive game --verify
    rive game --test
    ```
-   Expect 0 errors and 74 tests passed.
+   Expect 0 errors and 77 tests passed.
 4. Open the preview to play it:
    ```powershell
    rive game
@@ -124,7 +124,7 @@ rules for agents: look types up with `rive schema`, read `rive docs <topic>`, ru
 | `game/assets.rml` | Fonts, script list, component list |
 | `game/scripts/director.luau` | Runs the game: bubbles, drag and drop, the throw, gaze, landing reactions |
 | `game/scripts/rules.luau`, `flow.luau`, `spring.luau`, `faces.luau`, `topics.luau` | Game rules, pool rows, spring motion, where eyes point, answer lists |
-| `game/tests/` | 74 unit tests |
+| `game/tests/` | 77 unit tests |
 
 Things that are easy to break:
 
@@ -133,8 +133,20 @@ Things that are easy to break:
 - **`Faces.CAST_*` and Lincoln's eye position in `scripts/faces.luau` must match the
   `cast`, `lincoln` and `lincoln-block` nodes in `mountain.rml`.** If the presidents are
   moved or resized in the editor, the eye-following will aim wrong until these are updated.
-- **Lincoln's head and his rock are two nodes carrying the same move** (`lincoln`,
-  `lincoln-block`), because Roosevelt draws between them. Change both together.
+- **Each president has a `<name>-group` node for moving and resizing him in the editor**
+  (added 2026-11-28). Transform the group, never the head node inside it: the animations
+  key the head node's position. Washington's group also holds his lapels, neck, chin shadow
+  and chest; Lincoln's holds his head and his rock (`lincoln-block`), which a `DrawRules`
+  keeps drawing behind Roosevelt.
+- **Each shadow follows the group of the president it belongs to, but not his animation.**
+  Each group holds a `<name>-shadow-anchor`; a shadow is pinned to one with a
+  `TransformConstraint`. Washington's anchor carries his shadow on Jefferson and on the rock;
+  Jefferson's carries his shadow on Roosevelt and on the rock, and his own jaw shadow;
+  Roosevelt's carries his jaw shadow, which also turns with his head.
+- **If a reaction animation's length changes, update `Picker.REACTION_FRAMES`** in
+  `scripts/picker.luau`, which times the second half of a double reaction.
+- **After any president is moved or resized, `scripts/faces.luau` needs his new eye
+  position**, or his eyes will aim wrong.
 - **The `NestedStateMachine` under `Mountain Art` in `game.rml` is what makes blinks and
   reactions play inside the game.** Without it they only play on the Mountain artboard alone.
 - **Reactions are triggered by setting `PresidentVM.reaction` to 1..5 and back to 0.** The

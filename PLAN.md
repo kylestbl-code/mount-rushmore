@@ -38,7 +38,7 @@ The Rive project is the `game/` folder. Preview it with `rive game`.
 | spring | `scripts/spring.luau` | the damped spring behind every bubble move |
 | topics | `scripts/topics.luau` | answer lists per topic |
 | picker | `scripts/picker.luau` | which presidents react to an answer landing, and how |
-| tests | `tests/*_test.luau` | 74 cases, run with `rive game --test` |
+| tests | `tests/*_test.luau` | 77 cases, run with `rive game --test` |
 | fonts, scripts list | `assets.rml`, `fonts/` | |
 | `Mountain` + `MountainVM`, `PresidentVM` | `mountain.rml`, `data.rml` | the rigged presidents; eyes driven through `GameVM.mountain` |
 | faces | `scripts/faces.luau` | where each president's eyes point to look at something |
@@ -121,8 +121,9 @@ about one pick in eight: weights 3.5, 4.5, 3.5, 0.8, 0.8); the three everyday re
 twice running and never the same one from the same president; each special reaction plays
 at most once a round; if nobody can react without breaking that, the answer passes in
 silence; a Side Eye always brings
-in the neighbour it was built with; one reaction in ten that is not a Side Eye is joined
-by a second president playing a different one at the same time. Removing an answer gets no reaction, and neither
+in the neighbour it was built with; one reaction in ten that is not a Side Eye is followed
+by a second president playing a different one, starting when the first is 80 to 90% through
+(the animation lengths are in `Picker.REACTION_FRAMES`). Removing an answer gets no reaction, and neither
 does moving a placed answer to another slot (swapping or reordering): only an answer coming
 from the pool can. A new game or
 topic starts the round over.
