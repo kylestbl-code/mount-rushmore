@@ -28,7 +28,7 @@ We work through these one at a time; the Status column tracks where each one is.
 | # | Animation | What happens | Length | Status |
 |---|---|---|---|---|
 | – | Idle | Double blink once per loop | 7.1s loop | First pass |
-| 1 | Brow Raise | Right brow lifts and tilts, the other lowers; the eye under it opens wider, the other narrows; head tips slightly. Pupils dart left. The mouth rotates. Holds, then returns | 1.4s | Carried over |
+| 1 | Brow Raise | Right brow lifts and tilts, the other lowers; the eye under it opens wider, the other narrows; head tips slightly. Pupils dart left. The mouth rotates. Holds, then returns | 1.4s | Done |
 | 2 | Side Eye | Paired with Washington; Jefferson looks a beat (0.17s) after him. Pupils snap left, toward Washington; eyes narrow a little, brows lower; head tilts 2.6° away while his features slide 6 toward Washington; mouth tilts, left end down. Same 2.4s head envelope as Washington. His face returns quicker than Washington's, on purpose | 2.4s | Done |
 | 3 | Head Shake | A quick "nope". His features slide side to side across the head five times, first swing to the left: a bigger, slower first swing, then each one smaller and quicker, with the head tipping slightly against each. Eyes and brows only ride along | 0.8s | Carried over |
 | 4 | Eye Roll | Pupils snap right and wait a moment (the gather), then roll in one smooth arc up, over and down the far side, and return quickly to centre. He blinks as they arrive. Brows barely move. Lids lift slightly near the top of the arc; the head leans a little with the roll | 1.6s | Carried over |
