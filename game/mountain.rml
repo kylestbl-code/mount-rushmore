@@ -913,7 +913,7 @@
                                         </Stroke>
                                     </Shape>
                                     <Shape x="898.8" y="495.6" opacity="0" name="jefferson-mouth-o" id="0:464">
-                                        <Ellipse originX="0.5" originY="0.5" width="39.8" height="47.4" name="Path"/>
+                                        <Rectangle originX="0.5" originY="0.5" width="48" height="47.4" cornerRadiusTL="17" name="Path"/>
                                         <Fill name="Fill">
                                             <SolidColor colorValue="FF77808D" name="Color"/>
                                         </Fill>
@@ -1094,6 +1094,31 @@
                                         </Node>
                                     </Node>
                                 </Node>
+                                <!-- A middle part, layered like Lincoln's hair. A lock starts at the centre top of his face and sweeps down to the left, ending behind Washington. On top, a lighter lock that covers the whole of that side of his hair, its upper edge following the hair outline exactly; under it, showing along its lower edge nearest the eyes, a darker shade for depth. They sit in front of the face and behind his features. -->
+                                <Shape x="884" y="224" name="jefferson-part-lock" id="0:964">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <CubicDetachedVertex x="0" y="0" inRotation="2.7" inDistance="26" outRotation="-1.4" outDistance="4"/>
+                                        <CubicDetachedVertex x="2.44" y="-14.48" inRotation="1.7" inDistance="4" outRotation="-2.76294" outDistance="24.0216"/>
+                                        <CubicDetachedVertex x="-71.48" y="-30.2" inRotation="-0.00520808" inDistance="23.0403" outRotation="3.13118" outDistance="23.0412"/>
+                                        <CubicDetachedVertex x="-136.04" y="-13.52" inRotation="-1.26179" inDistance="32.7512" outRotation="1.88329" outDistance="32.7879"/>
+                                        <CubicDetachedVertex x="-146" y="98" inRotation="-1.45" inDistance="30" outRotation="-1" outDistance="30"/>
+                                        <CubicDetachedVertex x="-66" y="38" inRotation="2.5" inDistance="28" outRotation="-0.64" outDistance="28"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FFB7BFC9" name="Color"/>
+                                    </Fill>
+                                </Shape>
+                                <Shape x="884" y="224" name="jefferson-part-shade" id="0:963">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <CubicDetachedVertex x="2" y="4" inRotation="2.7" inDistance="26" outRotation="-2.94" outDistance="34"/>
+                                        <CubicDetachedVertex x="-76" y="-8" inRotation="-0.1" inDistance="28" outRotation="3" outDistance="30"/>
+                                        <CubicDetachedVertex x="-146" y="118" inRotation="-1.4" inDistance="42" outRotation="-1" outDistance="30"/>
+                                        <CubicDetachedVertex x="-62" y="58" inRotation="2.5" inDistance="28" outRotation="-0.64" outDistance="28"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF97A1AE" name="Color"/>
+                                    </Fill>
+                                </Shape>
                                 <Shape x="874.207" y="402.831" name="jefferson-face">
                                     <PointsPath isClosed="true" name="Path">
                                         <CubicDetachedVertex x="-112.447" y="-84.9514" outRotation="-1.5708" outDistance="19.28"/>
@@ -1121,20 +1146,32 @@
                                         <SolidColor colorValue="FFC9CFD7" name="Color"/>
                                     </Fill>
                                 </Shape>
-                                <Shape x="892.921" y="388.02" name="jefferson-hair">
+                                <!-- A slightly darker shade on the bottom of his hair. It is a loose shape clipped to the hair, so the hair's own outline is untouched. -->
+                                <Shape name="jefferson-hair-shade" id="0:967">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <StraightVertex x="960" y="412"/>
+                                        <StraightVertex x="1060" y="384" radius="0"/>
+                                        <StraightVertex x="1060" y="480"/>
+                                        <StraightVertex x="960" y="480"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF949EAB" name="Color"/>
+                                    </Fill>
+                                    <ClippingShape sourceId="0:966" name="Clip"/>
+                                </Shape>
+                                <!-- His hair ends on the right just below eye level, tapering in to a tip behind the edge of his face above the mouth. It does not run down the side of his head or under his jaw. The points after the tip are hidden behind his face and behind Washington. -->
+                                <Shape x="892.921" y="388.02" name="jefferson-hair" id="0:966">
                                     <PointsPath isClosed="true" name="Path">
                                         <CubicDetachedVertex x="-144.961" y="-177.54" inRotation="1.88329" inDistance="32.7879" outRotation="-1.26179" outDistance="32.7512"/>
                                         <CubicDetachedVertex x="-80.4012" y="-194.22" inRotation="3.13118" inDistance="23.0412" outRotation="-0.00520808" outDistance="23.0403"/>
-                                        <CubicDetachedVertex x="-6.48126" y="-178.5" inRotation="-2.76294" inDistance="24.0216" outRotation="0.385157" outDistance="23.955"/>
-                                        <CubicDetachedVertex x="53.5187" y="-140.58" inRotation="-2.53436" inDistance="22.5028" outRotation="0.605884" outDistance="22.3358"/>
+                                        <CubicDetachedVertex x="-6.48126" y="-178.5" inRotation="-2.76294" inDistance="24.0216" outRotation="0.2" outDistance="30"/>
+                                        <CubicDetachedVertex x="60" y="-151" inRotation="-2.53436" inDistance="22.5028" outRotation="0.605884" outDistance="22.3358"/>
                                         <CubicDetachedVertex x="104.279" y="-101.82" inRotation="-2.36474" inDistance="19.8563" outRotation="0.772524" outDistance="19.7723"/>
                                         <CubicDetachedVertex x="138.359" y="-57.5396" inRotation="-1.93405" inDistance="21.9524" outRotation="1.20047" outDistance="21.8835"/>
-                                        <CubicMirroredVertex x="151.319" y="20.9404" rotation="1.53706" distance="28.4562"/>
-                                        <CubicDetachedVertex x="143.879" y="113.22" inRotation="-1.35544" inDistance="27.5156" outRotation="1.78189" outDistance="27.4902"/>
-                                        <CubicMirroredVertex x="116.279" y="182.46" rotation="2.29524" distance="18.1073"/>
-                                        <CubicAsymmetricVertex x="71.8788" y="194.46" rotation="-2.91624" inDistance="31.2646" outDistance="31.1476"/>
-                                        <CubicAsymmetricVertex x="-66.4812" y="140.94" rotation="-2.38228" inDistance="48.6373" outDistance="48.807"/>
-                                        <CubicMirroredVertex x="-140.401" y="-6.77966" rotation="-1.81258" distance="54.629"/>
+                                        <CubicDetachedVertex x="151.319" y="20.9404" inRotation="-1.60453" inDistance="28.4562" outRotation="2.2" outDistance="26"/>
+                                        <CubicDetachedVertex x="87.079" y="69.980" inRotation="-0.5" inDistance="24" outRotation="0" outDistance="0"/>
+                                        <StraightVertex x="-92.921" y="51.980"/>
+                                        <CubicDetachedVertex x="-140.401" y="-6.77966" inRotation="0" inDistance="0" outRotation="-1.81258" outDistance="54.629"/>
                                     </PointsPath>
                                     <Fill name="Fill">
                                         <SolidColor colorValue="FFA2ABB7" name="Color"/>
@@ -4270,7 +4307,7 @@
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation duration="111" name="Jefferson Whoa" id="0:645">
+        <LinearAnimation duration="126" name="Jefferson Whoa" id="0:645">
             <!-- Pursed lips: the mouth line pinches in to a short pill, then hands over to the O at the frame the two are the same size, so there is no visible swap. -->
             <KeyedObject objectId="0:462">
                 <KeyedProperty property="scaleX">
@@ -4280,20 +4317,20 @@
                     <KeyFrameDouble value="1" frame="5" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0.372659" frame="15" interpolationType="hold"/>
-                    <KeyFrameDouble value="0.372659" frame="78" interpolationType="cubic">
+                    <KeyFrameDouble value="0.449438" frame="15" interpolationType="hold"/>
+                    <KeyFrameDouble value="0.449438" frame="93" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="90" interpolationType="cubic">
+                    <KeyFrameDouble value="1" frame="105" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
                 <KeyedProperty property="opacity">
                     <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
                     <KeyFrameDouble value="0" frame="15" interpolationType="hold"/>
-                    <KeyFrameDouble value="1" frame="78" interpolationType="hold"/>
-                    <KeyFrameDouble value="1" frame="111" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="93" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="126" interpolationType="hold"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- The O opens into a small "ooh", narrows slowly as the breath goes out, then closes back to the pill and hands back to the mouth line. -->
@@ -4301,8 +4338,8 @@
                 <KeyedProperty property="opacity">
                     <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
                     <KeyFrameDouble value="1" frame="15" interpolationType="hold"/>
-                    <KeyFrameDouble value="0" frame="78" interpolationType="hold"/>
-                    <KeyFrameDouble value="0" frame="111" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="93" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="hold"/>
                 </KeyedProperty>
                 <KeyedProperty property="scaleY">
                     <KeyFrameDouble value="0.253165" frame="0" interpolationType="hold"/>
@@ -4312,13 +4349,13 @@
                     <KeyFrameDouble value="0.72" frame="27" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0.6" frame="69" interpolationType="cubic">
+                    <KeyFrameDouble value="0.6" frame="84" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0.253165" frame="78" interpolationType="cubic">
+                    <KeyFrameDouble value="0.253165" frame="93" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0.253165" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="0.253165" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
                 <KeyedProperty property="scaleX">
                     <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
@@ -4328,13 +4365,13 @@
                     <KeyFrameDouble value="0.92" frame="27" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0.8" frame="69" interpolationType="cubic">
+                    <KeyFrameDouble value="0.8" frame="84" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="78" interpolationType="cubic">
+                    <KeyFrameDouble value="1" frame="93" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="1" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- The lids shut first. -->
@@ -4349,13 +4386,13 @@
                     <KeyFrameDouble value="387.98" frame="12" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="387.98" frame="69" interpolationType="cubic">
+                    <KeyFrameDouble value="387.98" frame="84" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="365.58" frame="81" interpolationType="cubic">
+                    <KeyFrameDouble value="365.58" frame="96" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="365.58" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="365.58" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:455">
@@ -4369,56 +4406,13 @@
                     <KeyFrameDouble value="389.78" frame="12" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="389.78" frame="69" interpolationType="cubic">
+                    <KeyFrameDouble value="389.78" frame="84" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="367.38" frame="81" interpolationType="cubic">
+                    <KeyFrameDouble value="367.38" frame="96" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="367.38" frame="111" interpolationType="linear"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <!-- The squint: > and < marks replace the shut eyes and pop open sideways. -->
-            <KeyedObject objectId="0:468">
-                <KeyedProperty property="opacity">
-                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
-                    <KeyFrameDouble value="1" frame="12" interpolationType="hold"/>
-                    <KeyFrameDouble value="0" frame="69" interpolationType="hold"/>
-                    <KeyFrameDouble value="0" frame="111" interpolationType="hold"/>
-                </KeyedProperty>
-                <KeyedProperty property="scaleX">
-                    <KeyFrameDouble value="0.5" frame="0" interpolationType="hold"/>
-                    <KeyFrameDouble value="0.5" frame="12" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="21" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="111" interpolationType="linear"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:469">
-                <KeyedProperty property="opacity">
-                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
-                    <KeyFrameDouble value="1" frame="12" interpolationType="hold"/>
-                    <KeyFrameDouble value="0" frame="69" interpolationType="hold"/>
-                    <KeyFrameDouble value="0" frame="111" interpolationType="hold"/>
-                </KeyedProperty>
-                <KeyedProperty property="scaleX">
-                    <KeyFrameDouble value="0.5" frame="0" interpolationType="hold"/>
-                    <KeyFrameDouble value="0.5" frame="12" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="21" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="1" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="367.38" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- The open eyes disappear on the frame the squint marks appear, and come back when they go. -->
@@ -4426,16 +4420,16 @@
                 <KeyedProperty property="opacity">
                     <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
                     <KeyFrameDouble value="0" frame="12" interpolationType="hold"/>
-                    <KeyFrameDouble value="1" frame="69" interpolationType="hold"/>
-                    <KeyFrameDouble value="1" frame="111" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="84" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="126" interpolationType="hold"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:467">
                 <KeyedProperty property="opacity">
                     <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
                     <KeyFrameDouble value="0" frame="12" interpolationType="hold"/>
-                    <KeyFrameDouble value="1" frame="69" interpolationType="hold"/>
-                    <KeyFrameDouble value="1" frame="111" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="84" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="126" interpolationType="hold"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- The eyes squeeze toward the middle of the face, then go back. -->
@@ -4450,13 +4444,13 @@
                     <KeyFrameDouble value="6" frame="15" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="5.1" frame="69" interpolationType="cubic">
+                    <KeyFrameDouble value="5.1" frame="84" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="93" interpolationType="cubic">
+                    <KeyFrameDouble value="0" frame="108" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:453">
@@ -4470,114 +4464,13 @@
                     <KeyFrameDouble value="-6" frame="15" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-5.1" frame="69" interpolationType="cubic">
+                    <KeyFrameDouble value="-5.1" frame="84" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="93" interpolationType="cubic">
+                    <KeyFrameDouble value="0" frame="108" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="111" interpolationType="linear"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <!-- Brows knit: both drop slightly, squeeze inward, and their inner ends tip up. -->
-            <KeyedObject objectId="0:460">
-                <KeyedProperty property="y">
-                    <KeyFrameDouble value="367.14" frame="0" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="369.359" frame="14" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="369.359" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="367.14" frame="93" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="367.14" frame="111" interpolationType="linear"/>
-                </KeyedProperty>
-                <KeyedProperty property="x">
-                    <KeyFrameDouble value="825" frame="0" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="825" frame="3" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="829.438" frame="15" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="828.772" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="825" frame="95" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="825" frame="111" interpolationType="linear"/>
-                </KeyedProperty>
-                <KeyedProperty property="rotation">
-                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="-0.13" frame="14" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="-0.13" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="93" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="111" interpolationType="linear"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:461">
-                <KeyedProperty property="y">
-                    <KeyFrameDouble value="371.4" frame="0" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="373.619" frame="14" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="373.619" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="371.4" frame="93" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="371.4" frame="111" interpolationType="linear"/>
-                </KeyedProperty>
-                <KeyedProperty property="x">
-                    <KeyFrameDouble value="937.8" frame="0" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="937.8" frame="3" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="933.362" frame="15" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="934.028" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="937.8" frame="95" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="937.8" frame="111" interpolationType="linear"/>
-                </KeyedProperty>
-                <KeyedProperty property="rotation">
-                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="0.13" frame="14" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="0.13" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="93" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- The nose scrunches up a little. -->
@@ -4592,58 +4485,334 @@
                     <KeyFrameDouble value="-2.95868" frame="17" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="-2.21901" frame="69" interpolationType="cubic">
+                    <KeyFrameDouble value="-2.21901" frame="84" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="95" interpolationType="cubic">
+                    <KeyFrameDouble value="0" frame="110" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
-            <!-- Secondary: the head recoils a touch with the wince, settles most of the way back while he holds it, and eases home at the end. -->
+            <!-- The squint: > and < marks replace the shut eyes and pop open sideways. On him they are 30 percent bigger than on the others, so they hold their own under his brows. -->
+            <KeyedObject objectId="0:468">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="12" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="84" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.65" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.65" frame="12" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="21" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.3" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:469">
+                <KeyedProperty property="opacity">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+                    <KeyFrameDouble value="1" frame="12" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="84" interpolationType="hold"/>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="0.65" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.65" frame="12" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="21" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY">
+                    <KeyFrameDouble value="1.3" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.3" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- Brows knit: both lift clear of the squint marks, squeeze inward, and their inner ends tip up. -->
+            <KeyedObject objectId="0:460">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="367.14" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="367.14" frame="3" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="359.14" frame="14" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="359.14" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="367.14" frame="108" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="367.14" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="825" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="825" frame="3" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="829.438" frame="15" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="828.772" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="825" frame="110" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="825" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="3" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.13" frame="14" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.13" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="108" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:461">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="371.4" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="371.4" frame="3" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="363.4" frame="14" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="363.4" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="371.4" frame="108" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="371.4" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="x">
+                    <KeyFrameDouble value="937.8" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="937.8" frame="3" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="933.362" frame="15" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="934.028" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="937.8" frame="110" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="937.8" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="3" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.13" frame="14" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.13" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="108" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- The crease under his mouth shrinks to half its width while the "ooh" is open, so it stays smaller than the mouth, and drops to keep clear of it. -->
+            <KeyedObject objectId="0:951">
+                <KeyedProperty property="scaleX">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="15" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.5" frame="27" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.5" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="100" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="519.6" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="519.6" frame="5" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="527.6" frame="27" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="527.6" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="519.6" frame="105" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="519.6" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- The mouth, line and "ooh" alike, sits a little lower for the whole wince, so it clears the nose. -->
+            <KeyedObject objectId="0:462">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="495.6" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="495.6" frame="5" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="499.6" frame="15" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="499.6" frame="93" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="495.6" frame="105" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="495.6" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:464">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="495.6" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="495.6" frame="5" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="499.6" frame="15" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="499.6" frame="93" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="495.6" frame="105" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="495.6" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- The pull-back: first a clear dip, the head dropping and tipping forward, then the whole head rears up and back, the way you would before a big laugh, going a little too far and settling. It holds there through the wince and is the last thing to come home. No bob. -->
             <KeyedObject objectId="0:450">
                 <KeyedProperty property="rotation">
                     <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="5" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="0.035" frame="18" interpolationType="cubic">
+                    <KeyFrameDouble value="0.03" frame="7" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0.0175" frame="39" interpolationType="cubic">
+                    <KeyFrameDouble value="-0.075" frame="20" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0.0175" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="99" interpolationType="cubic">
+                    <KeyFrameDouble value="-0.045" frame="41" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="0" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="-0.045" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="117" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="572.56" frame="0" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="572.56" frame="5" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="568.56" frame="17" interpolationType="cubic">
+                    <KeyFrameDouble value="580.56" frame="7" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="571.56" frame="36" interpolationType="cubic">
+                    <KeyFrameDouble value="562.56" frame="19" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="571.56" frame="69" interpolationType="cubic">
-                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.3" y2="1"/>
-                    </KeyFrameDouble>
-                    <KeyFrameDouble value="572.56" frame="96" interpolationType="cubic">
+                    <KeyFrameDouble value="566.56" frame="39" interpolationType="cubic">
                         <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
                     </KeyFrameDouble>
-                    <KeyFrameDouble value="572.56" frame="111" interpolationType="linear"/>
+                    <KeyFrameDouble value="566.56" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="572.56" frame="113" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="572.56" frame="126" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <!-- His face drops with the dip, then slides up the head as it rears back, so it reads as the chin lifting, not just the head rising. -->
+            <KeyedObject objectId="0:465">
+                <KeyedProperty property="y">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="4" frame="7" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.2" y1="0.7" x2="0.2" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-11" frame="18" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-7" frame="37" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-7" frame="84" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="0.3" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="109" interpolationType="cubic">
+                        <CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="126" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
