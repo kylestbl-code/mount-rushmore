@@ -44,6 +44,13 @@ into one markup file, and this project has six, so expect the first pull to chan
 file layout; then update the eye positions in `scripts/faces.luau` for any head he moved.
 `rive login` does not persist between terminal windows on this machine.
 
+**The Rive editor's MCP server** was added to Claude Code for this project on 2026-11-28
+(`claude mcp add --transport http rive http://127.0.0.1:9791/mcp`). It only works while
+the Rive desktop app is open. With it, Claude can work in the open editor file directly.
+The same rule applies as with push and pull: the editor file and the local `.rml` files
+are two copies, so decide which one is being edited and bring the other up to date
+(pull, or push) before switching.
+
 ## Setting up the other computer
 
 1. Download the whole folder, **including the hidden `.git` folder**. `game/build/` is
