@@ -8,7 +8,7 @@ We work through these one at a time; the Status column tracks where each one is.
 - Reactions play when `PresidentVM.reaction` is set to the number shown, then return to idle.
 - Status: **First pass** = Claude's first version, not yet reviewed by Kyle. **Carried over** = rebuilt from Lincoln's signed-off version as a new starting point, scaled to this face; not yet reviewed by Kyle. **In review** = being worked on now. **Done** = Kyle signed it off.
 - Roosevelt's words: his mustache is his mouth, and the short line under it is a crease (the rig names that line `roosevelt-mouth`).
-- Washington's brows are arched at rest (their curve handles turned 0.35 rad upward, 2026-11-27). Jefferson's and Roosevelt's are not yet.
+- Washington's brows are arched at rest (their curve handles turned 0.35 rad upward, 2026-11-27). Jefferson's and Roosevelt's are not: Kyle prefers Jefferson's flat brows at rest, and an arch during his Head Shake was tried and removed.
 - Jefferson has a small crease under his mouth (`jefferson-lip-crease`), smaller than Lincoln's. Nothing animates it yet.
 - Notes for later: Kyle wants more arch in the brows of the other presidents. Lincoln's mouth has a spare middle point (`lincoln-mouth-bend`) for bending it. Every president has a `<name>-features` group (brows, eyes, nose, mouth) that can slide across the head.
 
@@ -30,7 +30,7 @@ We work through these one at a time; the Status column tracks where each one is.
 | – | Idle | Double blink once per loop | 7.1s loop | First pass |
 | 1 | Brow Raise | Right brow lifts and tilts, the other lowers; the eye under it opens wider, the other narrows; head tips slightly. Pupils dart left. The mouth rotates. Holds, then returns | 1.4s | Done |
 | 2 | Side Eye | Paired with Washington; Jefferson looks a beat (0.17s) after him. Pupils snap left, toward Washington; eyes narrow a little, brows lower; head tilts 2.6° away while his features slide 6 toward Washington; mouth tilts, left end down. Same 2.4s head envelope as Washington. His face returns quicker than Washington's, on purpose | 2.4s | Done |
-| 3 | Head Shake | A quick "nope". His features slide side to side across the head five times, first swing to the left: a bigger, slower first swing, then each one smaller and quicker, with the head tipping slightly against each. Eyes and brows only ride along | 0.8s | Carried over |
+| 3 | Head Shake | A double shake: a quick "nope", a pause of 20 frames, then "nope" again, a little smaller and a little slower. In each one his features slide side to side across the head three times, first to the left (14, 10.5, 5.5, then 12, 9, 4.5), each swing smaller and quicker. The head barely tips against each (under 1°), so it does not read as a wobble. Eyes and brows only ride along. (Tried and removed: arching the brows during the shake; lifting them 5) | 1.35s | Done |
 | 4 | Eye Roll | Pupils snap right and wait a moment (the gather), then roll in one smooth arc up, over and down the far side, and return quickly to centre. He blinks as they arrive. Brows barely move. Lids lift slightly near the top of the arc; the head leans a little with the roll | 1.6s | Carried over |
 | 5 | Whoa | A wince and an "ooh". Eyes shut and are replaced by > < squint marks, which squeeze toward the middle of the face; brows knit and squeeze inward, inner ends tipping up; the nose scrunches up slightly; the mouth line pinches in and opens into small pursed lips, which narrow as the breath goes out, then close back to the line. The head recoils a touch and settles | 1.85s | Carried over |
 
