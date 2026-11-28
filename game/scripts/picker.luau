@@ -180,16 +180,16 @@ function Picker.next(state: State, slot: number, rolls: { number }): { Cue }
     local who = candidates()
     local president = weighted(who, rollWho)
     if president == 0 then
-        if next(state.last) ~= nil or next(state.recentKinds) ~= nil then
+        if next(state.last) ~= nil then
             -- Nobody can react without repeating something. Let this answer
             -- pass in silence; with nobody having just reacted, the next one
-            -- has more to choose from.
+            -- has more presidents to choose from. What played last is still
+            -- remembered, so it cannot come straight back.
             state.last = {}
-            state.recentKinds = {}
             return cues
         end
         -- Everything has been played (a long round, with answers replaced):
-        -- start the round's memory over.
+        -- start the round's memory over, still barring what played last.
         state.usedSpecials = {}
         state.usedPairs = {}
         who = candidates()

@@ -272,9 +272,6 @@ return function(): Tests
                         played += 1
                         expect(cues[1].reaction ~= previous).is(true)
                         previous = cues[1].reaction
-                    else
-                        -- An answer that passed in silence: anything may follow it.
-                        previous = 0
                     end
                 end
                 expect(played).greaterThan(40)
