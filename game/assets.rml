@@ -7,14 +7,14 @@
     <FontAsset file="fonts/IBMPlexSans_Condensed-Medium.ttf" name="IBMPlexSansCondensed-Medium" id="0:904"/>
 
     <!-- Modules first: a script can only require a module declared above it. -->
-    <ScriptAsset file="scripts/topics.luau" isModule="true" folderPath="scripts" name="topics" id="0:910"/>
-    <ScriptAsset file="scripts/rules.luau" isModule="true" folderPath="scripts" name="rules" id="0:911"/>
-    <ScriptAsset file="scripts/flow.luau" isModule="true" folderPath="scripts" name="flow" id="0:912"/>
-    <ScriptAsset file="scripts/spring.luau" isModule="true" folderPath="scripts" name="spring" id="0:913"/>
-    <ScriptAsset file="scripts/faces.luau" isModule="true" folderPath="scripts" name="faces" id="0:914"/>
-    <ScriptAsset file="scripts/picker.luau" isModule="true" folderPath="scripts" name="picker" id="0:915"/>
+    <ScriptAsset file="scripts/topics.luau" isModule="true" folderPath="scripts" name="topics" id="0:910" codeFileId="0:6508"/>
+    <ScriptAsset file="scripts/rules.luau" isModule="true" folderPath="scripts" name="rules" id="0:911" codeFileId="0:7923"/>
+    <ScriptAsset file="scripts/flow.luau" isModule="true" folderPath="scripts" name="flow" id="0:912" codeFileId="0:10838"/>
+    <ScriptAsset file="scripts/spring.luau" isModule="true" folderPath="scripts" name="spring" id="0:913" codeFileId="0:13614"/>
+    <ScriptAsset file="scripts/faces.luau" isModule="true" folderPath="scripts" name="faces" id="0:914" codeFileId="0:15024"/>
+    <ScriptAsset file="scripts/picker.luau" isModule="true" folderPath="scripts" name="picker" id="0:915" codeFileId="0:18299"/>
 
-    <ScriptAsset file="scripts/director.luau" folderPath="scripts" name="director" id="0:920"/>
+    <ScriptAsset file="scripts/director.luau" folderPath="scripts" name="director" id="0:920" codeFileId="0:28846"/>
 
     <ScriptAsset file="tests/rules_test.luau" folderPath="tests" name="rules_test" id="0:930"/>
     <ScriptAsset file="tests/flow_test.luau" folderPath="tests" name="flow_test" id="0:931"/>
@@ -22,7 +22,7 @@
     <ScriptAsset file="tests/faces_test.luau" folderPath="tests" name="faces_test" id="0:933"/>
     <ScriptAsset file="tests/picker_test.luau" folderPath="tests" name="picker_test" id="0:990"/>
 
-    <ComponentAsset artboardId="0:200" name="Bubble"/>
-    <ComponentAsset artboardId="0:300" name="Slot"/>
-    <ComponentAsset artboardId="0:400" name="Mountain"/>
+    <ComponentAsset artboardId="0:200" name="Bubble" id="0:987"/>
+    <ComponentAsset artboardId="0:300" name="Slot" id="0:988"/>
+    <ComponentAsset artboardId="0:400" name="Mountain" id="0:989"/>
 </Rive>

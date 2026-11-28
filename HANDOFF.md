@@ -33,7 +33,16 @@ on Jefferson.
 - **Next:** not decided. Phase 4 proper (which president reacts to which answer) is the
   next unbuilt piece in `PLAN.md`.
 
-Everything is committed. Nothing has ever been pushed to a git remote or to Rive.
+Everything is committed. Nothing has been pushed to a git remote.
+
+**Pushed to Rive on 2026-11-28**: file `mount-rushmore` (id 2759694) in Kyle's Personal
+Files; the link is in `game/rive.yaml`. That first push wrote an id onto every element and
+renumbered the existing ones, so ids quoted in older notes and commit messages no longer
+match: look things up by name. Kyle is making art changes in the editor (Roosevelt's right
+hair, head sizes and positions). Before pulling: commit. A pull writes the whole scene
+into one markup file, and this project has six, so expect the first pull to change the
+file layout; then update the eye positions in `scripts/faces.luau` for any head he moved.
+`rive login` does not persist between terminal windows on this machine.
 
 ## Setting up the other computer
 

@@ -6,8 +6,8 @@
     <Artboard defaultStateMachineId="0:7" viewModelId="0:140" viewModelInstanceId="0:141" clip="true"
               x="0" y="0" width="1280" height="860" styleId="0:5" name="Game" id="0:2">
         <LayoutComponentStyle name="Game Artboard Style" id="0:5"/>
-        <Fill name="Background">
-            <SolidColor colorValue="FFF8F2ED" name="Color"/>
+        <Fill name="Background" id="0:1176">
+            <SolidColor colorValue="FFF8F2ED" name="Color" id="0:1177"/>
         </Fill>
 
         <!-- Declared first so it paints on top: dragged bubbles must cover everything. -->
@@ -43,35 +43,35 @@
                                           gapHorizontal="10"
                                           name="Title Style" id="0:23"/>
                     <Text sizingValue="autoWidth" name="Title Lead" id="0:24">
-                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Title Lead Layout"/>
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Title Lead Layout" id="0:1178"/>
                         <TextStylePaint fontSize="30" fontAssetId="0:900" name="Title Lead Style" id="0:25">
-                            <Fill name="Fill">
-                                <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                            <Fill name="Fill" id="0:1179">
+                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1180"/>
                             </Fill>
                         </TextStylePaint>
-                        <TextValueRun styleId="0:25" text="MOUNT RUSHMORE:" name="Run"/>
+                        <TextValueRun styleId="0:25" text="MOUNT RUSHMORE:" name="Run" id="0:1181"/>
                     </Text>
                     <Text sizingValue="autoWidth" name="Topic" id="0:26">
-                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Topic Layout"/>
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Topic Layout" id="0:1182"/>
                         <TextStylePaint fontSize="30" fontAssetId="0:902" name="Topic Style" id="0:27">
-                            <Fill name="Fill">
-                                <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                            <Fill name="Fill" id="0:1183">
+                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1184"/>
                             </Fill>
                         </TextStylePaint>
-                        <TextValueRun styleId="0:27" text="Topic" name="Run">
-                            <DataBindContext sourcePathIds="0:140-0:144" propertyKey="268"/>
+                        <TextValueRun styleId="0:27" text="Topic" name="Run" id="0:1185">
+                            <DataBindContext sourcePathIds="0:140-0:144" propertyKey="268" id="0:1186"/>
                         </TextValueRun>
                     </Text>
                 </LayoutComponent>
                 <Text sizingValue="autoWidth" name="Count" id="0:28">
-                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Count Layout"/>
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Count Layout" id="0:1187"/>
                     <TextStylePaint fontSize="22" fontAssetId="0:901" name="Count Style" id="0:29">
-                        <Fill name="Fill">
-                            <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                        <Fill name="Fill" id="0:1188">
+                            <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1189"/>
                         </Fill>
                     </TextStylePaint>
-                    <TextValueRun styleId="0:29" text="0 / 4" name="Run">
-                        <DataBindContext sourcePathIds="0:140-0:146" propertyKey="268"/>
+                    <TextValueRun styleId="0:29" text="0 / 4" name="Run" id="0:1190">
+                        <DataBindContext sourcePathIds="0:140-0:146" propertyKey="268" id="0:1191"/>
                     </TextValueRun>
                 </Text>
             </LayoutComponent>
@@ -84,7 +84,7 @@
                 <NestedArtboardLeaf artboardId="0:400" dataBindPathIds="0:140-0:152" fit="contain"
                                     name="Mountain Art" id="0:32">
                     <!-- Runs the Mountain's own state machine: blinks and reactions. -->
-                    <NestedStateMachine animationId="0:600" name="Mountain States"/>
+                    <NestedStateMachine animationId="0:600" name="Mountain States" id="0:1192"/>
                 </NestedArtboardLeaf>
             </LayoutComponent>
 
@@ -100,25 +100,25 @@
                                       paddingLeft="20" paddingRight="20" paddingTop="20" paddingBottom="20"
                                       cornerRadiusTL="26" cornerRadiusTR="26" cornerRadiusBL="26" cornerRadiusBR="26"
                                       name="PoolArea Style" id="0:51"/>
-                <Fill name="Fill">
-                    <SolidColor colorValue="FFFFF0B3" name="Color"/>
+                <Fill name="Fill" id="0:1193">
+                    <SolidColor colorValue="FFFFF0B3" name="Color" id="0:1194"/>
                 </Fill>
-                <Fill fillRule="clockwise" name="Inner Shadow">
-                    <SolidColor colorValue="33A02800" name="Color"/>
-                    <Feather inner="true" strength="0" offsetY="-8" name="Feather"/>
+                <Fill fillRule="clockwise" name="Inner Shadow" id="0:1195">
+                    <SolidColor colorValue="33A02800" name="Color" id="0:1196"/>
+                    <Feather inner="true" strength="0" offsetY="-8" name="Feather" id="0:1197"/>
                 </Fill>
-                <Stroke thickness="1" name="Border">
-                    <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                <Stroke thickness="1" name="Border" id="0:1198">
+                    <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1199"/>
                 </Stroke>
             </LayoutComponent>
         </LayoutComponent>
 
         <StateMachine name="Game States" id="0:7">
             <StateMachineLayer name="Layer 1" id="0:8">
-                <AnyState x="200" y="-120"/>
-                <ExitState x="400" y="-120"/>
-                <EntryState>
-                    <StateTransition stateToId="0:12"/>
+                <AnyState x="200" y="-120" id="0:1200"/>
+                <ExitState x="400" y="-120" id="0:1201"/>
+                <EntryState id="0:1202">
+                    <StateTransition stateToId="0:12" id="0:1203"/>
                 </EntryState>
                 <AnimationState x="200" y="0" animationId="0:6" id="0:12"/>
             </StateMachineLayer>

@@ -20,96 +20,96 @@
                                       layoutWidthScaleType="hug" layoutHeightScaleType="hug"
                                       name="Remove Style" id="0:226"/>
                 <Text sizingValue="autoWidth" name="Remove X" id="0:227">
-                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Remove X Layout"/>
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Remove X Layout" id="0:991"/>
                     <TextStylePaint fontSize="16" fontAssetId="0:900" name="Remove X Style" id="0:228">
-                        <Fill name="Fill">
-                            <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                        <Fill name="Fill" id="0:992">
+                            <SolidColor colorValue="FF1D1D1D" name="Color" id="0:993"/>
                         </Fill>
                     </TextStylePaint>
-                    <TextValueRun styleId="0:228" text="X" name="Run"/>
+                    <TextValueRun styleId="0:228" text="X" name="Run" id="0:994"/>
                 </Text>
             </LayoutComponent>
             <Text sizingValue="autoWidth" name="Label" id="0:220">
-                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Label Layout"/>
+                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Label Layout" id="0:995"/>
                 <TextStylePaint fontSize="20" fontAssetId="0:901" name="Label Style" id="0:221">
-                    <Fill name="Fill">
-                        <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                    <Fill name="Fill" id="0:996">
+                        <SolidColor colorValue="FF1D1D1D" name="Color" id="0:997"/>
                     </Fill>
                 </TextStylePaint>
-                <TextValueRun styleId="0:221" text="Answer" name="Run">
-                    <DataBindContext sourcePathIds="0:120-0:122" propertyKey="268"/>
+                <TextValueRun styleId="0:221" text="Answer" name="Run" id="0:998">
+                    <DataBindContext sourcePathIds="0:120-0:122" propertyKey="268" id="0:999"/>
                 </TextValueRun>
             </Text>
-            <Fill name="Fill">
+            <Fill name="Fill" id="0:1000">
                 <SolidColor colorValue="FFF9EA60" name="Color" id="0:212">
-                    <DataBindContext sourcePathIds="0:120-0:124" propertyKey="37"/>
+                    <DataBindContext sourcePathIds="0:120-0:124" propertyKey="37" id="0:1001"/>
                 </SolidColor>
             </Fill>
             <!-- The site's bubble shadow: a hard 8px band inside the bottom edge. -->
-            <Fill fillRule="clockwise" name="Inner Shadow">
-                <SolidColor colorValue="33A02800" name="Color"/>
+            <Fill fillRule="clockwise" name="Inner Shadow" id="0:1002">
+                <SolidColor colorValue="33A02800" name="Color" id="0:1003"/>
                 <Feather inner="true" strength="0" offsetY="-5" name="Feather" id="0:214"/>
             </Fill>
             <Stroke thickness="1" name="Border" id="0:213">
-                <SolidColor colorValue="FF1D1D1D" name="Color"/>
+                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1004"/>
             </Stroke>
         </LayoutComponent>
 
         <StateMachine name="Bubble States" id="0:230">
             <StateMachineLayer name="Look" id="0:231">
-                <EntryState x="0" y="0">
-                    <StateTransition stateToId="0:241"/>
+                <EntryState x="0" y="0" id="0:1005">
+                    <StateTransition stateToId="0:241" id="0:1006"/>
                 </EntryState>
-                <ExitState x="600" y="-120"/>
-                <AnyState x="0" y="160">
-                    <StateTransition stateToId="0:241" duration="120">
-                        <TransitionViewModelCondition>
-                            <TransitionPropertyViewModelComparator>
-                                <BindablePropertyEnum>
-                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637"/>
+                <ExitState x="600" y="-120" id="0:1007"/>
+                <AnyState x="0" y="160" id="0:1008">
+                    <StateTransition stateToId="0:241" duration="120" id="0:1009">
+                        <TransitionViewModelCondition id="0:1010">
+                            <TransitionPropertyViewModelComparator id="0:1011">
+                                <BindablePropertyEnum id="0:1012">
+                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637" id="0:1013"/>
                                 </BindablePropertyEnum>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="0:101"/>
+                            <TransitionValueEnumComparator value="0:101" id="0:1014"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                    <StateTransition stateToId="0:242" duration="80">
-                        <TransitionViewModelCondition>
-                            <TransitionPropertyViewModelComparator>
-                                <BindablePropertyEnum>
-                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637"/>
+                    <StateTransition stateToId="0:242" duration="80" id="0:1015">
+                        <TransitionViewModelCondition id="0:1016">
+                            <TransitionPropertyViewModelComparator id="0:1017">
+                                <BindablePropertyEnum id="0:1018">
+                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637" id="0:1019"/>
                                 </BindablePropertyEnum>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="0:102"/>
+                            <TransitionValueEnumComparator value="0:102" id="0:1020"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                    <StateTransition stateToId="0:243" duration="80">
-                        <TransitionViewModelCondition>
-                            <TransitionPropertyViewModelComparator>
-                                <BindablePropertyEnum>
-                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637"/>
+                    <StateTransition stateToId="0:243" duration="80" id="0:1021">
+                        <TransitionViewModelCondition id="0:1022">
+                            <TransitionPropertyViewModelComparator id="0:1023">
+                                <BindablePropertyEnum id="0:1024">
+                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637" id="0:1025"/>
                                 </BindablePropertyEnum>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="0:103"/>
+                            <TransitionValueEnumComparator value="0:103" id="0:1026"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                    <StateTransition stateToId="0:244" duration="80">
-                        <TransitionViewModelCondition>
-                            <TransitionPropertyViewModelComparator>
-                                <BindablePropertyEnum>
-                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637"/>
+                    <StateTransition stateToId="0:244" duration="80" id="0:1027">
+                        <TransitionViewModelCondition id="0:1028">
+                            <TransitionPropertyViewModelComparator id="0:1029">
+                                <BindablePropertyEnum id="0:1030">
+                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637" id="0:1031"/>
                                 </BindablePropertyEnum>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="0:104"/>
+                            <TransitionValueEnumComparator value="0:104" id="0:1032"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                    <StateTransition stateToId="0:245" duration="120">
-                        <TransitionViewModelCondition>
-                            <TransitionPropertyViewModelComparator>
-                                <BindablePropertyEnum>
-                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637"/>
+                    <StateTransition stateToId="0:245" duration="120" id="0:1033">
+                        <TransitionViewModelCondition id="0:1034">
+                            <TransitionPropertyViewModelComparator id="0:1035">
+                                <BindablePropertyEnum id="0:1036">
+                                    <DataBindContext sourcePathIds="0:120-0:123" propertyKey="637" id="0:1037"/>
                                 </BindablePropertyEnum>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="0:105"/>
+                            <TransitionValueEnumComparator value="0:105" id="0:1038"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
                 </AnyState>
@@ -126,196 +126,196 @@
              Phase 2 adds the stretch, snap and pop-back motion here. -->
         <LinearAnimation duration="1" name="Idle" id="0:251">
             <!-- Inner shadow depth: deeper on the large placed bubble. -->
-            <KeyedObject objectId="0:214">
-                <KeyedProperty property="offsetY">
-                    <KeyFrameDouble value="-5" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:214" id="0:1039">
+                <KeyedProperty property="offsetY" id="0:1040">
+                    <KeyFrameDouble value="-5" frame="0" interpolationType="hold" id="0:1041"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Label size: larger once placed. -->
-            <KeyedObject objectId="0:221">
-                <KeyedProperty property="fontSize">
-                    <KeyFrameDouble value="20" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:221" id="0:1042">
+                <KeyedProperty property="fontSize" id="0:1043">
+                    <KeyFrameDouble value="20" frame="0" interpolationType="hold" id="0:1044"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Corner rounding: a pill in the pool, squared off to match the slot once placed. -->
-            <KeyedObject objectId="0:211">
-                <KeyedProperty property="cornerRadiusTL">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:211" id="0:1045">
+                <KeyedProperty property="cornerRadiusTL" id="0:1046">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1047"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusTR">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusTR" id="0:1048">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1049"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBL">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBL" id="0:1050">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1051"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBR">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:213">
-                <KeyedProperty property="thickness">
-                    <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBR" id="0:1052">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1053"/>
                 </KeyedProperty>
             </KeyedObject>
-            <KeyedObject objectId="0:225">
-                <KeyedProperty property="opacity">
-                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:213" id="0:1054">
+                <KeyedProperty property="thickness" id="0:1055">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="hold" id="0:1056"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:225" id="0:1057">
+                <KeyedProperty property="opacity" id="0:1058">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold" id="0:1059"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="Hover" id="0:252">
             <!-- Inner shadow depth: deeper on the large placed bubble. -->
-            <KeyedObject objectId="0:214">
-                <KeyedProperty property="offsetY">
-                    <KeyFrameDouble value="-5" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:214" id="0:1060">
+                <KeyedProperty property="offsetY" id="0:1061">
+                    <KeyFrameDouble value="-5" frame="0" interpolationType="hold" id="0:1062"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Label size: larger once placed. -->
-            <KeyedObject objectId="0:221">
-                <KeyedProperty property="fontSize">
-                    <KeyFrameDouble value="20" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:221" id="0:1063">
+                <KeyedProperty property="fontSize" id="0:1064">
+                    <KeyFrameDouble value="20" frame="0" interpolationType="hold" id="0:1065"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Corner rounding: a pill in the pool, squared off to match the slot once placed. -->
-            <KeyedObject objectId="0:211">
-                <KeyedProperty property="cornerRadiusTL">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:211" id="0:1066">
+                <KeyedProperty property="cornerRadiusTL" id="0:1067">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1068"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusTR">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusTR" id="0:1069">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1070"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBL">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBL" id="0:1071">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1072"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBR">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:213">
-                <KeyedProperty property="thickness">
-                    <KeyFrameDouble value="2" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBR" id="0:1073">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1074"/>
                 </KeyedProperty>
             </KeyedObject>
-            <KeyedObject objectId="0:225">
-                <KeyedProperty property="opacity">
-                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:213" id="0:1075">
+                <KeyedProperty property="thickness" id="0:1076">
+                    <KeyFrameDouble value="2" frame="0" interpolationType="hold" id="0:1077"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:225" id="0:1078">
+                <KeyedProperty property="opacity" id="0:1079">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold" id="0:1080"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="Grabbed" id="0:253">
             <!-- Inner shadow depth: deeper on the large placed bubble. -->
-            <KeyedObject objectId="0:214">
-                <KeyedProperty property="offsetY">
-                    <KeyFrameDouble value="-5" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:214" id="0:1081">
+                <KeyedProperty property="offsetY" id="0:1082">
+                    <KeyFrameDouble value="-5" frame="0" interpolationType="hold" id="0:1083"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Label size: larger once placed. -->
-            <KeyedObject objectId="0:221">
-                <KeyedProperty property="fontSize">
-                    <KeyFrameDouble value="20" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:221" id="0:1084">
+                <KeyedProperty property="fontSize" id="0:1085">
+                    <KeyFrameDouble value="20" frame="0" interpolationType="hold" id="0:1086"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Corner rounding: a pill in the pool, squared off to match the slot once placed. -->
-            <KeyedObject objectId="0:211">
-                <KeyedProperty property="cornerRadiusTL">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:211" id="0:1087">
+                <KeyedProperty property="cornerRadiusTL" id="0:1088">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1089"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusTR">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusTR" id="0:1090">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1091"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBL">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBL" id="0:1092">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1093"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBR">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:213">
-                <KeyedProperty property="thickness">
-                    <KeyFrameDouble value="2.5" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBR" id="0:1094">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1095"/>
                 </KeyedProperty>
             </KeyedObject>
-            <KeyedObject objectId="0:225">
-                <KeyedProperty property="opacity">
-                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:213" id="0:1096">
+                <KeyedProperty property="thickness" id="0:1097">
+                    <KeyFrameDouble value="2.5" frame="0" interpolationType="hold" id="0:1098"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:225" id="0:1099">
+                <KeyedProperty property="opacity" id="0:1100">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold" id="0:1101"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="Over Slot" id="0:254">
             <!-- Inner shadow depth: deeper on the large placed bubble. -->
-            <KeyedObject objectId="0:214">
-                <KeyedProperty property="offsetY">
-                    <KeyFrameDouble value="-5" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:214" id="0:1102">
+                <KeyedProperty property="offsetY" id="0:1103">
+                    <KeyFrameDouble value="-5" frame="0" interpolationType="hold" id="0:1104"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Label size: larger once placed. -->
-            <KeyedObject objectId="0:221">
-                <KeyedProperty property="fontSize">
-                    <KeyFrameDouble value="20" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:221" id="0:1105">
+                <KeyedProperty property="fontSize" id="0:1106">
+                    <KeyFrameDouble value="20" frame="0" interpolationType="hold" id="0:1107"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Corner rounding: a pill in the pool, squared off to match the slot once placed. -->
-            <KeyedObject objectId="0:211">
-                <KeyedProperty property="cornerRadiusTL">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:211" id="0:1108">
+                <KeyedProperty property="cornerRadiusTL" id="0:1109">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1110"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusTR">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusTR" id="0:1111">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1112"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBL">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBL" id="0:1113">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1114"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBR">
-                    <KeyFrameDouble value="22" frame="0" interpolationType="hold"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:213">
-                <KeyedProperty property="thickness">
-                    <KeyFrameDouble value="2.5" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBR" id="0:1115">
+                    <KeyFrameDouble value="22" frame="0" interpolationType="hold" id="0:1116"/>
                 </KeyedProperty>
             </KeyedObject>
-            <KeyedObject objectId="0:225">
-                <KeyedProperty property="opacity">
-                    <KeyFrameDouble value="0" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:213" id="0:1117">
+                <KeyedProperty property="thickness" id="0:1118">
+                    <KeyFrameDouble value="2.5" frame="0" interpolationType="hold" id="0:1119"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:225" id="0:1120">
+                <KeyedProperty property="opacity" id="0:1121">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="hold" id="0:1122"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="Placed" id="0:255">
             <!-- Inner shadow depth: deeper on the large placed bubble. -->
-            <KeyedObject objectId="0:214">
-                <KeyedProperty property="offsetY">
-                    <KeyFrameDouble value="-8" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:214" id="0:1123">
+                <KeyedProperty property="offsetY" id="0:1124">
+                    <KeyFrameDouble value="-8" frame="0" interpolationType="hold" id="0:1125"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Label size: larger once placed. -->
-            <KeyedObject objectId="0:221">
-                <KeyedProperty property="fontSize">
-                    <KeyFrameDouble value="25" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:221" id="0:1126">
+                <KeyedProperty property="fontSize" id="0:1127">
+                    <KeyFrameDouble value="25" frame="0" interpolationType="hold" id="0:1128"/>
                 </KeyedProperty>
             </KeyedObject>
             <!-- Corner rounding: a pill in the pool, squared off to match the slot once placed. -->
-            <KeyedObject objectId="0:211">
-                <KeyedProperty property="cornerRadiusTL">
-                    <KeyFrameDouble value="20" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:211" id="0:1129">
+                <KeyedProperty property="cornerRadiusTL" id="0:1130">
+                    <KeyFrameDouble value="20" frame="0" interpolationType="hold" id="0:1131"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusTR">
-                    <KeyFrameDouble value="20" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusTR" id="0:1132">
+                    <KeyFrameDouble value="20" frame="0" interpolationType="hold" id="0:1133"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBL">
-                    <KeyFrameDouble value="20" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBL" id="0:1134">
+                    <KeyFrameDouble value="20" frame="0" interpolationType="hold" id="0:1135"/>
                 </KeyedProperty>
-                <KeyedProperty property="cornerRadiusBR">
-                    <KeyFrameDouble value="20" frame="0" interpolationType="hold"/>
-                </KeyedProperty>
-            </KeyedObject>
-            <KeyedObject objectId="0:213">
-                <KeyedProperty property="thickness">
-                    <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
+                <KeyedProperty property="cornerRadiusBR" id="0:1136">
+                    <KeyFrameDouble value="20" frame="0" interpolationType="hold" id="0:1137"/>
                 </KeyedProperty>
             </KeyedObject>
-            <KeyedObject objectId="0:225">
-                <KeyedProperty property="opacity">
-                    <KeyFrameDouble value="1" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:213" id="0:1138">
+                <KeyedProperty property="thickness" id="0:1139">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="hold" id="0:1140"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:225" id="0:1141">
+                <KeyedProperty property="opacity" id="0:1142">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="hold" id="0:1143"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>

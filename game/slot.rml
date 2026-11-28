@@ -12,49 +12,49 @@
                                   flexDirectionValue="row" layoutAlignmentType="center"
                                   cornerRadiusTL="20" cornerRadiusTR="20" cornerRadiusBL="20" cornerRadiusBR="20"
                                   name="Body Style" id="0:311"/>
-            <Stroke thickness="1" name="Border">
-                <SolidColor colorValue="FF1D1D1D" name="Color"/>
+            <Stroke thickness="1" name="Border" id="0:6469">
+                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:6470"/>
             </Stroke>
-            <Fill name="Fill">
+            <Fill name="Fill" id="0:6471">
                 <SolidColor colorValue="FFF8F2ED" name="Color" id="0:312"/>
             </Fill>
         </LayoutComponent>
 
         <StateMachine name="Slot States" id="0:330">
             <StateMachineLayer name="Look" id="0:331">
-                <EntryState x="0" y="0">
-                    <StateTransition stateToId="0:341"/>
+                <EntryState x="0" y="0" id="0:6472">
+                    <StateTransition stateToId="0:341" id="0:6473"/>
                 </EntryState>
-                <ExitState x="600" y="-120"/>
-                <AnyState x="0" y="160">
-                    <StateTransition stateToId="0:341" duration="120">
-                        <TransitionViewModelCondition>
-                            <TransitionPropertyViewModelComparator>
-                                <BindablePropertyEnum>
-                                    <DataBindContext sourcePathIds="0:130-0:132" propertyKey="637"/>
+                <ExitState x="600" y="-120" id="0:6474"/>
+                <AnyState x="0" y="160" id="0:6475">
+                    <StateTransition stateToId="0:341" duration="120" id="0:6476">
+                        <TransitionViewModelCondition id="0:6477">
+                            <TransitionPropertyViewModelComparator id="0:6478">
+                                <BindablePropertyEnum id="0:6479">
+                                    <DataBindContext sourcePathIds="0:130-0:132" propertyKey="637" id="0:6480"/>
                                 </BindablePropertyEnum>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="0:111"/>
+                            <TransitionValueEnumComparator value="0:111" id="0:6481"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                    <StateTransition stateToId="0:342" duration="80">
-                        <TransitionViewModelCondition>
-                            <TransitionPropertyViewModelComparator>
-                                <BindablePropertyEnum>
-                                    <DataBindContext sourcePathIds="0:130-0:132" propertyKey="637"/>
+                    <StateTransition stateToId="0:342" duration="80" id="0:6482">
+                        <TransitionViewModelCondition id="0:6483">
+                            <TransitionPropertyViewModelComparator id="0:6484">
+                                <BindablePropertyEnum id="0:6485">
+                                    <DataBindContext sourcePathIds="0:130-0:132" propertyKey="637" id="0:6486"/>
                                 </BindablePropertyEnum>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="0:112"/>
+                            <TransitionValueEnumComparator value="0:112" id="0:6487"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
-                    <StateTransition stateToId="0:343" duration="120">
-                        <TransitionViewModelCondition>
-                            <TransitionPropertyViewModelComparator>
-                                <BindablePropertyEnum>
-                                    <DataBindContext sourcePathIds="0:130-0:132" propertyKey="637"/>
+                    <StateTransition stateToId="0:343" duration="120" id="0:6488">
+                        <TransitionViewModelCondition id="0:6489">
+                            <TransitionPropertyViewModelComparator id="0:6490">
+                                <BindablePropertyEnum id="0:6491">
+                                    <DataBindContext sourcePathIds="0:130-0:132" propertyKey="637" id="0:6492"/>
                                 </BindablePropertyEnum>
                             </TransitionPropertyViewModelComparator>
-                            <TransitionValueEnumComparator value="0:113"/>
+                            <TransitionValueEnumComparator value="0:113" id="0:6493"/>
                         </TransitionViewModelCondition>
                     </StateTransition>
                 </AnyState>
@@ -65,23 +65,23 @@
         </StateMachine>
 
         <LinearAnimation duration="1" name="Empty" id="0:351">
-            <KeyedObject objectId="0:312">
-                <KeyedProperty property="colorValue">
-                    <KeyFrameColor value="FFF8F2ED" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:312" id="0:6494">
+                <KeyedProperty property="colorValue" id="0:6495">
+                    <KeyFrameColor value="FFF8F2ED" frame="0" interpolationType="hold" id="0:6496"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="Target" id="0:352">
-            <KeyedObject objectId="0:312">
-                <KeyedProperty property="colorValue">
-                    <KeyFrameColor value="FFDCCFC5" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:312" id="0:6497">
+                <KeyedProperty property="colorValue" id="0:6498">
+                    <KeyFrameColor value="FFDCCFC5" frame="0" interpolationType="hold" id="0:6499"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="Filled" id="0:353">
-            <KeyedObject objectId="0:312">
-                <KeyedProperty property="colorValue">
-                    <KeyFrameColor value="FFF8F2ED" frame="0" interpolationType="hold"/>
+            <KeyedObject objectId="0:312" id="0:6500">
+                <KeyedProperty property="colorValue" id="0:6501">
+                    <KeyFrameColor value="FFF8F2ED" frame="0" interpolationType="hold" id="0:6502"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
