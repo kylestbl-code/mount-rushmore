@@ -1207,7 +1207,7 @@
                                 <SolidColor colorValue="FF9AA4B2" name="Color"/>
                             </Fill>
                         </Shape>
-                        <!-- HIDDEN for now (opacity 0 on the node below) while a shadow is tried in its place. A two-tone rock standing between Jefferson and Roosevelt. It is part of the mountain and does not move. It draws in front of Roosevelt and behind Jefferson and the front rocks, and covers the edge of Roosevelt's hair that Jefferson's shorter hair exposed. It slopes down from a peak against Jefferson and turns out into a base that runs under the left of Roosevelt's jaw, like a capital L. A lighter facet sits in front of the darker main shape. -->
+                        <!-- HIDDEN (opacity 0 on the node below): Jefferson's shadow on Roosevelt is used in its place. Tried together on 2026-11-28; the rock covered the shadow and Roosevelt's sideburn. A two-tone rock standing between Jefferson and Roosevelt. It is part of the mountain and does not move. It draws in front of Roosevelt and behind Jefferson and the front rocks, and covers the edge of Roosevelt's hair that Jefferson's shorter hair exposed. It slopes down from a peak against Jefferson and turns out into a base that runs under the left of Roosevelt's jaw, like a capital L. A lighter facet sits in front of the darker main shape. -->
                         <Node opacity="0" name="static-mid">
                             <!-- The ground in front of the rock: the same light colour as the base rock below, lapping over the bottom of the rock so it sits in the ground instead of ending on a hard line. -->
                             <Shape name="mid-rock-ground" id="0:970">
@@ -1512,26 +1512,43 @@
                                         </Node>
                                     </Node>
                                 </Node>
-                                <Shape x="1116.81" y="419.095" name="roosevelt-hair">
+                                <!-- His hair, redrawn 2026-11-28: for now only the left half, a short flat-topped block ending at a part in the middle of his face, with a darker shade clipped along its underside. The right half was tried several ways and deleted; it still needs drawing. -->
+                                <Shape name="roosevelt-hair-l-shade">
                                     <PointsPath isClosed="true" name="Path">
-                                        <CubicDetachedVertex x="-111.812" y="31.6252" outRotation="-1.67655" outDistance="14.4005"/>
-                                        <CubicDetachedVertex x="-107.132" y="-10.2548" inRotation="1.89959" inDistance="14.3698"/>
-                                        <CubicDetachedVertex x="-95.2524" y="-45.1748" outRotation="-1.24201" outDistance="14.3697"/>
-                                        <CubicDetachedVertex x="-66.6924" y="-66.1748" inRotation="3.11382" inDistance="14.4056"/>
-                                        <CubicDetachedVertex x="30.3876" y="-68.6948" outRotation="-0.0277702" outDistance="14.4056"/>
-                                        <CubicDetachedVertex x="65.3076" y="-52.2548" inRotation="-2.23427" inDistance="14.4189"/>
-                                        <CubicDetachedVertex x="97.8276" y="-10.6148" outRotation="0.907319" outDistance="14.4189"/>
-                                        <CubicDetachedVertex x="111.628" y="28.0252" inRotation="-1.59302" inDistance="14.4036"/>
-                                        <CubicDetachedVertex x="112.348" y="56.8252" outRotation="1.54302" outDistance="14.4055"/>
-                                        <CubicDetachedVertex x="100.468" y="60.7852" inRotation="0.955069" inDistance="14.4055"/>
-                                        <CubicDetachedVertex x="90.2677" y="46.2652" outRotation="-2.18198" outDistance="14.3595"/>
-                                        <CubicDetachedVertex x="56.7877" y="24.0652" inRotation="0.212646" inDistance="14.4044"/>
-                                        <CubicDetachedVertex x="12.2677" y="14.5852" outRotation="-2.93438" outDistance="14.3877"/>
-                                        <CubicDetachedVertex x="-29.7323" y="15.9052" inRotation="-0.269166" inDistance="14.44"/>
-                                        <CubicDetachedVertex x="-41.6123" y="19.1452" outRotation="2.87094" outDistance="14.3628"/>
-                                        <CubicDetachedVertex x="-79.2924" y="38.3452" inRotation="-0.671272" inDistance="14.4056"/>
-                                        <CubicDetachedVertex x="-91.7723" y="48.3052" outRotation="2.46251" outDistance="14.3931"/>
-                                        <CubicDetachedVertex x="-110.852" y="40.3852" inRotation="1.46505" inDistance="14.4005"/>
+                                        <StraightVertex x="1000" y="404"/>
+                                        <StraightVertex x="1060" y="412" radius="40"/>
+                                        <StraightVertex x="1125" y="392"/>
+                                        <StraightVertex x="1125" y="476"/>
+                                        <StraightVertex x="1000" y="476"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF7A8491" name="Color"/>
+                                    </Fill>
+                                    <ClippingShape sourceId="0:980" name="Clip"/>
+                                </Shape>
+                                <Shape name="roosevelt-hair-l" id="0:980">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <StraightVertex x="1004" y="446" radius="14"/>
+                                        <StraightVertex x="1004" y="382" radius="14"/>
+                                        <StraightVertex x="1022" y="346" radius="16"/>
+                                        <StraightVertex x="1090" y="340" radius="20"/>
+                                        <StraightVertex x="1118" y="352" radius="12"/>
+                                        <StraightVertex x="1122" y="398" radius="8"/>
+                                        <StraightVertex x="1070" y="418" radius="60"/>
+                                        <StraightVertex x="1026" y="426" radius="30"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF89929F" name="Color"/>
+                                    </Fill>
+                                </Shape>
+                                <!-- A sideburn on the left of his face, after Kyle's sketch: wide and flat at the top under the hair, then its inner edge curves in and down to a point at the edge of his face. -->
+                                <Shape name="roosevelt-sideburn" id="0:979">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <StraightVertex x="1008" y="416"/>
+                                        <StraightVertex x="1040" y="416"/>
+                                        <StraightVertex x="1046" y="490" radius="6"/>
+                                        <StraightVertex x="1021" y="508" radius="40"/>
+                                        <StraightVertex x="1008" y="548"/>
                                     </PointsPath>
                                     <Fill name="Fill">
                                         <SolidColor colorValue="FF89929F" name="Color"/>
