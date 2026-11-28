@@ -1207,8 +1207,8 @@
                                 <SolidColor colorValue="FF9AA4B2" name="Color"/>
                             </Fill>
                         </Shape>
-                        <!-- A two-tone rock standing between Jefferson and Roosevelt. It is part of the mountain and does not move. It draws in front of Roosevelt and behind Jefferson and the front rocks, and covers the edge of Roosevelt's hair that Jefferson's shorter hair exposed. It slopes down from a peak against Jefferson and turns out into a base that runs under the left of Roosevelt's jaw, like a capital L. A lighter facet sits in front of the darker main shape. -->
-                        <Node name="static-mid">
+                        <!-- HIDDEN for now (opacity 0 on the node below) while a shadow is tried in its place. A two-tone rock standing between Jefferson and Roosevelt. It is part of the mountain and does not move. It draws in front of Roosevelt and behind Jefferson and the front rocks, and covers the edge of Roosevelt's hair that Jefferson's shorter hair exposed. It slopes down from a peak against Jefferson and turns out into a base that runs under the left of Roosevelt's jaw, like a capital L. A lighter facet sits in front of the darker main shape. -->
+                        <Node opacity="0" name="static-mid">
                             <!-- The ground in front of the rock: the same light colour as the base rock below, lapping over the bottom of the rock so it sits in the ground instead of ending on a hard line. -->
                             <Shape name="mid-rock-ground" id="0:970">
                                 <PointsPath isClosed="true" name="Path">
@@ -1537,7 +1537,21 @@
                                         <SolidColor colorValue="FF89929F" name="Color"/>
                                     </Fill>
                                 </Shape>
-                                <Shape x="1117.08" y="556.855" name="roosevelt-face">
+                                <!-- Jefferson's shadow, falling on Roosevelt's face. Built like Washington's shadow on Jefferson: above the face and below the hair, multiplied, clipped to the face, and pinned to the fixed anchor so it does not move with Roosevelt. Its points are in the anchor's space. -->
+                                <Shape opacity="0.5" blendModeValue="multiply" name="jefferson-shadow-on-roosevelt" id="0:976">
+                                    <PointsPath isClosed="true" name="Path">
+                                        <StraightVertex x="949.2" y="330"/>
+                                        <StraightVertex x="1044.1" y="330"/>
+                                        <StraightVertex x="1033.9" y="770"/>
+                                        <StraightVertex x="949.2" y="770"/>
+                                    </PointsPath>
+                                    <Fill name="Fill">
+                                        <SolidColor colorValue="FF9AA4B2" name="Color"/>
+                                    </Fill>
+                                    <ClippingShape sourceId="0:975" name="Clip"/>
+                                    <TransformConstraint targetId="0:974" name="Stay put"/>
+                                </Shape>
+                                <Shape x="1117.08" y="556.855" name="roosevelt-face" id="0:975">
                                     <PointsPath isClosed="true" name="Path">
                                         <CubicDetachedVertex x="-108.841" y="-122.335" outRotation="-1.5708" outDistance="17.04"/>
                                         <CubicDetachedVertex x="-95.8807" y="-170.095" inRotation="2.09921" inDistance="17.1374"/>
@@ -1561,19 +1575,6 @@
                                         <SolidColor colorValue="FFC9CFD7" name="Color"/>
                                     </Fill>
                                 </Shape>
-                                <Shape x="1116.27" y="728.5" name="path">
-                                    <PointsPath isClosed="true" name="Path">
-                                        <StraightVertex x="-105.464" y="-51.5"/>
-                                        <CubicDetachedVertex x="-46.6038" y="51.5" inRotation="3.14159" inDistance="41.75"/>
-                                        <CubicDetachedVertex x="77.3163" y="37.55" outRotation="0" outDistance="7.20996"/>
-                                        <CubicAsymmetricVertex x="95.4563" y="27.81" rotation="-0.975289" inDistance="7.39439" outDistance="13.2993"/>
-                                        <CubicAsymmetricVertex x="99.4363" y="-13.79" rotation="-2.33795" inDistance="17.4472" outDistance="26.7402"/>
-                                        <StraightVertex x="-105.474" y="-51.5"/>
-                                    </PointsPath>
-                                    <Fill name="Fill">
-                                        <SolidColor colorValue="FF89929F" name="Color"/>
-                                    </Fill>
-                                </Shape>
                             </Node>
                         </Node>
                         <Node name="static-back">
@@ -1593,6 +1594,18 @@
                                 </PointsPath>
                                 <Fill name="Fill">
                                     <SolidColor colorValue="FF89929F" name="Color"/>
+                                </Fill>
+                            </Shape>
+                            <!-- Jefferson's shadow on the rock behind, in the space between him and Roosevelt. Same right edge as the shadow on Roosevelt's face. It starts below Jefferson's hair, where there is rock and not sky behind, and sits behind the shadow under Jefferson's jaw so it does not darken that twice. -->
+                            <Shape opacity="0.5" blendModeValue="multiply" name="jefferson-shadow-on-rock" id="0:977">
+                                <PointsPath isClosed="true" name="Path">
+                                    <StraightVertex x="949.2" y="406.8"/>
+                                    <StraightVertex x="1042.3" y="406.8"/>
+                                    <StraightVertex x="1033.9" y="770"/>
+                                    <StraightVertex x="949.2" y="770"/>
+                                </PointsPath>
+                                <Fill name="Fill">
+                                    <SolidColor colorValue="FF9AA4B2" name="Color"/>
                                 </Fill>
                             </Shape>
                             <Shape x="1532.53" y="885.563" name="ledge">
@@ -1619,6 +1632,25 @@
                                     <SolidColor colorValue="FFF4F5F7" name="Color"/>
                                 </Fill>
                             </Shape>
+                            <!-- The shadow under Roosevelt's jaw. It used to be part of his head and swung with it like a solid object. Now it lies on the mountain, behind the light ledge, so the ledge's edge cuts it off. It follows his head fully: the outer node sits on his head's pivot and copies its rotation. -->
+                            <Node x="1125.08" y="742.48" name="roosevelt-jaw-shadow-follow" id="0:978">
+                                <RotationConstraint targetId="0:480" name="Follow"/>
+                                <Node x="-1117.08" y="-742.48" name="roosevelt-jaw-shadow-art">
+                                    <Shape x="1116.27" y="728.5" name="roosevelt-jaw-shadow">
+                                        <PointsPath isClosed="true" name="Path">
+                                            <StraightVertex x="-105.464" y="-51.5"/>
+                                            <CubicDetachedVertex x="-56" y="42" inRotation="3.14159" inDistance="34"/>
+                                            <CubicDetachedVertex x="77.3163" y="30" outRotation="0" outDistance="7.20996"/>
+                                            <CubicAsymmetricVertex x="95.4563" y="21" rotation="-0.975289" inDistance="7.39439" outDistance="13.2993"/>
+                                            <CubicAsymmetricVertex x="99.4363" y="-13.79" rotation="-2.33795" inDistance="17.4472" outDistance="26.7402"/>
+                                            <StraightVertex x="-105.474" y="-51.5"/>
+                                        </PointsPath>
+                                        <Fill name="Fill">
+                                            <SolidColor colorValue="FF89929F" name="Color"/>
+                                        </Fill>
+                                    </Shape>
+                                </Node>
+                            </Node>
                             <Shape x="1527.06" y="965.13" name="rock-base">
                                 <PointsPath isClosed="true" name="Path">
                                     <StraightVertex x="-477.6" y="-192"/>
