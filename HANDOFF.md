@@ -16,7 +16,7 @@ built locally with the Rive CLI. The Rive project is the `game/` folder.
 |---|---|
 | 0 Setup, 1 Greybox, 2 Feel | Done |
 | 3 Presidents (rig) | Built. Never pushed to Rive, so Kyle has not seen it in the editor |
-| 4 Reactions | All 20 animations reviewed and signed off. The picker that chooses them is not built |
+| 4 Reactions | All 20 animations signed off. The picker (`scripts/picker.luau`) is built and waiting on Kyle's review |
 | 5 Topics and postcard, 6 Web page, 7 Polish | Not started |
 
 **The animation review is finished** (2026-11-27). All five reactions for all four
@@ -55,7 +55,7 @@ Everything is committed. Nothing has ever been pushed to a git remote or to Rive
    rive game --verify
    rive game --test
    ```
-   Expect 0 errors and 54 tests passed.
+   Expect 0 errors and 74 tests passed.
 4. Open the preview to play it:
    ```powershell
    rive game
@@ -124,7 +124,7 @@ rules for agents: look types up with `rive schema`, read `rive docs <topic>`, ru
 | `game/assets.rml` | Fonts, script list, component list |
 | `game/scripts/director.luau` | Runs the game: bubbles, drag and drop, the throw, gaze, landing reactions |
 | `game/scripts/rules.luau`, `flow.luau`, `spring.luau`, `faces.luau`, `topics.luau` | Game rules, pool rows, spring motion, where eyes point, answer lists |
-| `game/tests/` | 54 unit tests |
+| `game/tests/` | 74 unit tests |
 
 Things that are easy to break:
 

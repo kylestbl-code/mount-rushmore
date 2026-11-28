@@ -12,6 +12,7 @@
     <ScriptAsset file="scripts/flow.luau" isModule="true" folderPath="scripts" name="flow" id="0:912"/>
     <ScriptAsset file="scripts/spring.luau" isModule="true" folderPath="scripts" name="spring" id="0:913"/>
     <ScriptAsset file="scripts/faces.luau" isModule="true" folderPath="scripts" name="faces" id="0:914"/>
+    <ScriptAsset file="scripts/picker.luau" isModule="true" folderPath="scripts" name="picker" id="0:915"/>
 
     <ScriptAsset file="scripts/director.luau" folderPath="scripts" name="director" id="0:920"/>
 
@@ -19,6 +20,7 @@
     <ScriptAsset file="tests/flow_test.luau" folderPath="tests" name="flow_test" id="0:931"/>
     <ScriptAsset file="tests/spring_test.luau" folderPath="tests" name="spring_test" id="0:932"/>
     <ScriptAsset file="tests/faces_test.luau" folderPath="tests" name="faces_test" id="0:933"/>
+    <ScriptAsset file="tests/picker_test.luau" folderPath="tests" name="picker_test" id="0:990"/>
 
     <ComponentAsset artboardId="0:200" name="Bubble"/>
     <ComponentAsset artboardId="0:300" name="Slot"/>

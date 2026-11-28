@@ -40,12 +40,17 @@ Faces.FULL_AT = 320
 -- numbers them (1-based). Each is an animation in mountain.rml.
 Faces.REACTIONS = { 'Brow Raise', 'Side Eye', 'Head Shake', 'Eye Roll', 'Whoa' }
 
--- How many presidents should be watching the mouse for the next few seconds,
--- from a random roll between 0 and 1. Mostly none or one, sometimes two.
-function Faces.watcherCount(roll: number): number
-    if roll < 0.4 then
+-- How many presidents should be watching for the next few seconds, from a
+-- random roll between 0 and 1. With nothing going on it is nearly always
+-- nobody. While an answer is being dragged it is usually one, often two.
+function Faces.watcherCount(roll: number, dragging: boolean?): number
+    local none, one = 0.75, 0.95
+    if dragging then
+        none, one = 0.15, 0.6
+    end
+    if roll < none then
         return 0
-    elseif roll < 0.8 then
+    elseif roll < one then
         return 1
     end
     return 2

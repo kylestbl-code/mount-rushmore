@@ -24,7 +24,7 @@ We work through these one at a time; the Status column tracks where each one is.
 
 | # | Animation | What happens | Length | Status |
 |---|---|---|---|---|
-| – | Idle | Blinks once per loop | 5.6s loop | First pass |
+| – | Idle | Blinks once per loop | 9.8s loop | First pass |
 | 1 | Brow Raise | Head turn, brow raise, head returns. First his whole face slides 10 to the left over 14 frames, like a slight turn of the head, the head tilting a touch right against it. The brow raise starts as the turn is ending and plays with the face still turned: left brow lifts and tilts, the other lowers; the eye under it opens wider, the other narrows; head tips slightly left. Pupils dart right. The mouth rotates. Holds, then returns slowly (brows and eyes over about 22 frames), the face coming back to centre last. (Tried and removed: a glance down at the answer with a blink; a press-down anticipation) | 1.7s | Done |
 | 2 | Side Eye | Paired with Jefferson; Washington looks first. Pupils snap right, toward Jefferson; eyes narrow, brows lower; head tilts 2.6° away while his features slide 9 toward Jefferson; mouth tilts, right end down. The head rotation spans the whole 2.4s: first to move and last to stop, out and back. The face parts go out and return, staggered, inside it; his features slide back slowly, over 34 frames | 2.4s | Done |
 | 3 | Head Shake | A "nope", a little slower than the others. His features slide side to side across the head five times, first swing to the right (21, then 16, 10, 6.5, 3): a bigger, slower first swing, then each one smaller and quicker. The head barely tips against each (1° at most), because on his big head a larger tip read as a wobble. As secondary motion his hair swings 0.8° after the face, three frames behind each swing, and takes one small extra swing to settle. Eyes and brows only ride along | 1.0s | Done |
@@ -35,7 +35,7 @@ We work through these one at a time; the Status column tracks where each one is.
 
 | # | Animation | What happens | Length | Status |
 |---|---|---|---|---|
-| – | Idle | Double blink once per loop | 7.1s loop | First pass |
+| – | Idle | Double blink once per loop | 12.4s loop | First pass |
 | 1 | Brow Raise | Right brow lifts and tilts, the other lowers; the eye under it opens wider, the other narrows; head tips slightly. Pupils dart left. The mouth rotates. Holds, then returns | 1.4s | Done |
 | 2 | Side Eye | Paired with Washington; Jefferson looks a beat (0.17s) after him. Pupils snap left, toward Washington; eyes narrow a little, brows lower; head tilts 2.6° away while his features slide 6 toward Washington; mouth tilts, left end down. Same 2.4s head envelope as Washington. His face returns quicker than Washington's, on purpose | 2.4s | Done |
 | 3 | Head Shake | A double shake: a quick "nope", a pause of 20 frames, then "nope" again, a little smaller and a little slower. In each one his features slide side to side across the head three times, first to the left (14, 10.5, 5.5, then 12, 9, 4.5), each swing smaller and quicker. The head barely tips against each (under 1°), so it does not read as a wobble. Eyes and brows only ride along. (Tried and removed: arching the brows during the shake; lifting them 5) | 1.35s | Done |
@@ -46,7 +46,7 @@ We work through these one at a time; the Status column tracks where each one is.
 
 | # | Animation | What happens | Length | Status |
 |---|---|---|---|---|
-| – | Idle | Blinks once per loop | 6.4s loop | First pass |
+| – | Idle | Blinks once per loop | 11.2s loop | First pass |
 | 1 | Brow Raise | Left brow lifts and tilts, the other lowers; the eye under it opens wider, the other narrows; head tips slightly. Pupils dart right. The mouth rotates, and his mustache tips with it, a little less. Holds, then returns | 1.4s | Done |
 | 2 | Side Eye | Waits a beat (0.17s), then pupils snap right, toward Lincoln; eyes narrow a little, brows lower; head tilts 2.6° away while his features slide 5 toward Lincoln; mouth tilts, right end down, and the mustache tips over about 6° while shifting 6 toward Lincoln, cockeyed on purpose. The head rotation spans the whole 2.4s: it is first to move and last to stop, out and back. The face parts go out and return, staggered, inside it | 2.4s | Done |
 | 3 | Head Shake | A firm "nope": right, left, right, not a spring. His features slide side to side across the head five times, first swing to the right (14, then 11, 7.5, 5, 2.5), each move a firm slide that sticks at the extreme for a couple of frames, each swing smaller and quicker, with the head tipping slightly against each. His mustache and glasses lag behind each slide and catch up about two frames after the face stops, the glasses a little less. Eyes and brows only ride along | 0.9s | Done |
@@ -57,7 +57,7 @@ We work through these one at a time; the Status column tracks where each one is.
 
 | # | Animation | What happens | Length | Status |
 |---|---|---|---|---|
-| – | Idle | Blinks twice per loop, well apart | 8.1s loop | First pass |
+| – | Idle | Blinks twice per loop, well apart | 14.2s loop | First pass |
 | 1 | Brow Raise | Left brow lifts and tilts, right brow lowers; left eye opens wider, right narrows; head tips 2° left. Pupils dart right. The mouth rotates, right end up, and the crease under it follows a little. Holds, then returns | 1.4s | Done |
 | 2 | Side Eye | Pupils snap left, toward Roosevelt; eyes narrow, brows lower; head tilts 2.6° away while his features slide 9 toward Roosevelt; mouth tilts, left end down. The head rotation spans the whole 2.4s: it is first to move and last to stop, out and back. The face parts go out and return, staggered, inside it | 2.4s | Done |
 | 3 | Head Shake | A quick "nope". His features slide side to side across the head five times: a bigger, slower first swing, then each one smaller and quicker, with the head tipping slightly against each. Eyes and brows only ride along | 0.8s | Done |

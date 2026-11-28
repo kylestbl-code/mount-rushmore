@@ -37,7 +37,8 @@ The Rive project is the `game/` folder. Preview it with `rive game`.
 | flow | `scripts/flow.luau` | wrapping rows and scroll limits |
 | spring | `scripts/spring.luau` | the damped spring behind every bubble move |
 | topics | `scripts/topics.luau` | answer lists per topic |
-| tests | `tests/*_test.luau` | 54 cases, run with `rive game --test` |
+| picker | `scripts/picker.luau` | which presidents react to an answer landing, and how |
+| tests | `tests/*_test.luau` | 74 cases, run with `rive game --test` |
 | fonts, scripts list | `assets.rml`, `fonts/` | |
 | `Mountain` + `MountainVM`, `PresidentVM` | `mountain.rml`, `data.rml` | the rigged presidents; eyes driven through `GameVM.mountain` |
 | faces | `scripts/faces.luau` | where each president's eyes point to look at something |
@@ -107,7 +108,31 @@ Import the SVG, build one `President` component rigged for eyes, lids, brows, mo
 tilt, with idle blinks. Commit, then `rive push` so Kyle can adjust the rig in the editor.
 **Done when:** all four faces can be posed from their view models.
 
-### 4 — Reactions
+### 4 — Reactions (built, waiting on Kyle's review)
+Built: all 20 animations are signed off (`ANIMATIONS.md`), and `scripts/picker.luau`
+chooses what plays when an answer lands. Its rules are tables and constants at the top of
+the file: 30% of landings get no reaction; who reacts is weighted by slot (`AFFINITY`:
+Washington and Jefferson favour slots 1 and 2, Roosevelt and Lincoln 3 and 4; Washington
+never reacts to slot 4, nor Lincoln to slot 1); whoever just reacted sits the next one
+out, and presidents who have not reacted yet are preferred; which reaction plays is
+weighted (`REACTION_WEIGHTS`: for every president the Brow Raise, Side Eye and Head Shake
+are the likely ones, the Side Eye most of all, and his two special reactions together are
+about one pick in eight: weights 3.5, 4.5, 3.5, 0.8, 0.8); the three everyday reactions can come round again in a round, but never the same kind
+twice running and never the same one from the same president; each special reaction plays
+at most once a round; if nobody can react without breaking that, the answer passes in
+silence; a Side Eye always brings
+in the neighbour it was built with; one reaction in ten that is not a Side Eye is joined
+by a second president playing a different one at the same time. Removing an answer gets no reaction, and neither
+does moving a placed answer to another slot (swapping or reordering): only an answer coming
+from the pool can. A new game or
+topic starts the round over.
+
+Idle behaviour was calmed on 2026-11-28: the idle loops are 1.75 times longer, so blinks
+are that much rarer, and eye-following is re-decided every 3 to 7 seconds with nobody
+watching three times in four. Picking an answer up makes them decide again at once, and
+while it is dragged somebody watches 85% of the time (`Faces.watcherCount`).
+
+Original scope:
 A library of reactions (glance between two, eyebrow raise, eyes down plus head shake,
 Roosevelt's "whoa", barely-a-blink, and more) and the picker that plays them on each answer.
 Decide here whether removing an answer gets a reaction.

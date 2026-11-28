@@ -12,6 +12,7 @@ local Flow = require('scripts/flow')
 local Topics = require('scripts/topics')
 local Spring = require('scripts/spring')
 local Faces = require('scripts/faces')
+local Picker = require('scripts/picker')
 
 -- Sizes. Bubble and slot heights match their artboards.
 local SLOT_COUNT = 4
@@ -36,8 +37,8 @@ local FEEL_DRAG: Spring.Feel = { stiffness = 520, damping = 30 } -- held bubble 
 local FEEL_FLY: Spring.Feel = { stiffness = 260, damping = 21 } -- dropping into a slot, flying home
 local FEEL_ROW: Spring.Feel = { stiffness = 230, damping = 26 } -- pool rows closing up and reopening
 local FEEL_SIZE: Spring.Feel = { stiffness = 320, damping = 19 } -- growing into a slot, shrinking out
-local ATTENTION_MIN = 1.8 -- the presidents re-decide who is watching every
-local ATTENTION_MAX = 4.5 -- few seconds, somewhere between these
+local ATTENTION_MIN = 3 -- the presidents re-decide who is watching every
+local ATTENTION_MAX = 7 -- few seconds, somewhere between these
 local REACTION_HOLD = 0.25 -- how long PresidentVM.reaction stays set
 local FEEL_GAZE: Spring.Feel = { stiffness = 170, damping = 22 } -- the presidents' eyes turning
 local FEEL_SCALE: Spring.Feel = { stiffness = 420, damping = 18 } -- hover, grab and landing pops
@@ -99,6 +100,9 @@ type Throw = {
     strikeTime: number,
     -- The answer this throw knocks out of the slot, or 0.
     displaced: number,
+    -- Whether the answer came from the pool. Only a new answer can get a
+    -- reaction: moving one that is already placed to another slot never does.
+    fromPool: boolean,
 }
 
 type Bubble = {
@@ -186,6 +190,10 @@ type Director = {
     cursorInside: boolean,
     -- Seconds until the presidents next change who, if anyone, is watching.
     attentionTimer: number,
+    -- Whether an answer was being dragged the last time the gaze was updated.
+    gazeDragging: boolean,
+    -- What has been played this round, so reactions do not repeat.
+    picker: Picker.State,
     poolArea: Rect,
     scroll: number,
     contentHeight: number,
@@ -368,6 +376,8 @@ local function newGame(self: Director, topicIndex: number)
     local topic = Topics.get(topicIndex)
     self.topicIndex = topicIndex
     self.game = Rules.new(topic.answers, SLOT_COUNT)
+    -- A new round: every reaction is available again.
+    self.picker = Picker.new()
     self.bubbles = {}
     self.rowOf = {}
     self.rowsWidth = -1
@@ -505,8 +515,9 @@ end
 -- Begins throwing a bubble into a slot: it will pull back from where it is,
 -- away from the slot, then strike. `displaced` is the answer it knocks out.
 -- With `windup` false it skips the pull-back and strikes at once: used when
--- the bubble was already held poised over the slot.
-local function startThrow(self: Director, bubble: Bubble, slot: number, displaced: number, windup: boolean)
+-- the bubble was already held poised over the slot. `fromPool` says the answer
+-- is new to the board, rather than being moved from another slot.
+local function startThrow(self: Director, bubble: Bubble, slot: number, displaced: number, windup: boolean, fromPool: boolean)
     local rect = slotRect(self, slot)
     local destX = rect.x + SLOT_W / 2
     local destY = rect.y + SLOT_H / 2
@@ -535,6 +546,7 @@ local function startThrow(self: Director, bubble: Bubble, slot: number, displace
         slot = slot,
         strikeTime = math.clamp(reach / STRIKE_SPEED, STRIKE_MIN, if windup then STRIKE_MAX_CLICK else STRIKE_MAX),
         displaced = displaced,
+        fromPool = fromPool,
     }
     bubble.flying = false
     if displaced ~= 0 then
@@ -576,18 +588,20 @@ local function impact(self: Director, game: Rules.Game, bubble: Bubble, throw: T
     end
 end
 
--- Has one or two presidents react to an answer landing. A placeholder for
--- phase 4, which will choose who reacts and how.
-local function reactToLanding(self: Director)
+-- Has the presidents react to an answer landing in a slot. The picker chooses
+-- who and how, so a round of four answers gets four different reactions.
+-- Taking an answer away gets no reaction, and neither does moving a placed
+-- answer to another slot: the caller only asks for answers new to the board.
+local function reactToLanding(self: Director, slot: number)
     local acting = if self.vm then self.vm:getBoolean('idleActing') else nil
     if acting ~= nil and not acting.value then
         return
     end
-    local count = if math.random() < 0.6 then 1 else 2
-    for _, index in Faces.pick(#self.gazes, count, { math.random(), math.random() }) do
-        local gaze = self.gazes[index]
-        if gaze.reaction then
-            gaze.reaction.value = math.random(1, #Faces.REACTIONS)
+    local rolls = { math.random(), math.random(), math.random(), math.random(), math.random(), math.random() }
+    for _, cue in Picker.next(self.picker, slot, rolls) do
+        local gaze = self.gazes[cue.president]
+        if gaze and gaze.reaction then
+            gaze.reaction.value = cue.reaction
             -- The state machine only needs to see the number once.
             gaze.reactionClear = REACTION_HOLD
         end
@@ -595,15 +609,21 @@ local function reactToLanding(self: Director)
 end
 
 -- Turns the presidents' eyes. Most of the time they look straight ahead. Every
--- few seconds they re-decide who is paying attention: usually nobody or one of
--- them, sometimes two. Whoever is watches the bubble in play, or the mouse.
+-- few seconds they re-decide who is paying attention: nearly always nobody
+-- when nothing is going on. Picking an answer up makes them decide again at
+-- once, and while it is dragged one or two of them usually watch it.
 local function updateGaze(self: Director, seconds: number)
+    local dragging = self.drag ~= nil and self.dragMoved
     self.attentionTimer -= seconds
+    if dragging and not self.gazeDragging then
+        self.attentionTimer = 0
+    end
+    self.gazeDragging = dragging
     if self.attentionTimer <= 0 then
         for _, gaze in self.gazes do
             gaze.watching = false
         end
-        local count = Faces.watcherCount(math.random())
+        local count = Faces.watcherCount(math.random(), dragging)
         for _, index in Faces.pick(#self.gazes, count, { math.random(), math.random() }) do
             self.gazes[index].watching = true
         end
@@ -759,7 +779,9 @@ function advance(self: Director, seconds: number): boolean
                     bubble.stretch = STRIKE_STRETCH
                     if u >= 1 then
                         impact(self, game, bubble, throw)
-                        reactToLanding(self)
+                        if throw.fromPool then
+                            reactToLanding(self, throw.slot)
+                        end
                         cx, cy = destX, destY
                     end
                 end
@@ -1029,13 +1051,13 @@ function pointerUp(self: Director, event: PointerEvent)
         local empty = Rules.firstEmpty(game)
         if from == 0 and empty ~= 0 then
             Rules.place(game, drag.answer, empty)
-            startThrow(self, drag, empty, 0, true)
+            startThrow(self, drag, empty, 0, true, true)
         end
     else
         local slot = slotAt(self, p)
         if slot ~= 0 then
             if slot ~= from then
-                startThrow(self, drag, slot, Rules.place(game, drag.answer, slot), false)
+                startThrow(self, drag, slot, Rules.place(game, drag.answer, slot), false, from == 0)
             end
         elseif from ~= 0 and inRect(p, self.poolArea, 0) then
             -- A placed bubble dropped back on the pool is removed.
@@ -1104,6 +1126,8 @@ return function(context: Context): Layout<Director>
         cursor = Vector.xy(0, 0),
         cursorInside = false,
         attentionTimer = 1.5,
+        gazeDragging = false,
+        picker = Picker.new(),
         poolArea = { x = 40, y = 546, w = 1200, h = 290 },
         scroll = 0,
         contentHeight = 0,

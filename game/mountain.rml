@@ -2263,7 +2263,7 @@
                 </AnimationState>
             </StateMachineLayer>
         </StateMachine>
-        <LinearAnimation loopValue="loop" duration="336" name="Washington Idle" id="0:621">
+        <LinearAnimation loopValue="loop" duration="588" name="Washington Idle" id="0:621">
             <KeyedObject objectId="0:424">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="251.22" frame="0" interpolationType="linear"/>
@@ -2271,7 +2271,7 @@
                     <KeyFrameDouble value="281.22" frame="204" interpolationType="linear"/>
                     <KeyFrameDouble value="281.22" frame="206" interpolationType="linear"/>
                     <KeyFrameDouble value="251.22" frame="211" interpolationType="linear"/>
-                    <KeyFrameDouble value="251.22" frame="336" interpolationType="linear"/>
+                    <KeyFrameDouble value="251.22" frame="588" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:425">
@@ -2281,11 +2281,11 @@
                     <KeyFrameDouble value="280.26" frame="204" interpolationType="linear"/>
                     <KeyFrameDouble value="280.26" frame="206" interpolationType="linear"/>
                     <KeyFrameDouble value="250.26" frame="211" interpolationType="linear"/>
-                    <KeyFrameDouble value="250.26" frame="336" interpolationType="linear"/>
+                    <KeyFrameDouble value="250.26" frame="588" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="loop" duration="424" name="Jefferson Idle" id="0:622">
+        <LinearAnimation loopValue="loop" duration="742" name="Jefferson Idle" id="0:622">
             <KeyedObject objectId="0:454">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="365.58" frame="0" interpolationType="linear"/>
@@ -2297,7 +2297,7 @@
                     <KeyFrameDouble value="395.58" frame="156" interpolationType="linear"/>
                     <KeyFrameDouble value="395.58" frame="158" interpolationType="linear"/>
                     <KeyFrameDouble value="365.58" frame="163" interpolationType="linear"/>
-                    <KeyFrameDouble value="365.58" frame="424" interpolationType="linear"/>
+                    <KeyFrameDouble value="365.58" frame="742" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:455">
@@ -2311,11 +2311,11 @@
                     <KeyFrameDouble value="397.38" frame="156" interpolationType="linear"/>
                     <KeyFrameDouble value="397.38" frame="158" interpolationType="linear"/>
                     <KeyFrameDouble value="367.38" frame="163" interpolationType="linear"/>
-                    <KeyFrameDouble value="367.38" frame="424" interpolationType="linear"/>
+                    <KeyFrameDouble value="367.38" frame="742" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="loop" duration="384" name="Roosevelt Idle" id="0:623">
+        <LinearAnimation loopValue="loop" duration="672" name="Roosevelt Idle" id="0:623">
             <KeyedObject objectId="0:484">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="539.28" frame="0" interpolationType="linear"/>
@@ -2323,7 +2323,7 @@
                     <KeyFrameDouble value="569.28" frame="284" interpolationType="linear"/>
                     <KeyFrameDouble value="569.28" frame="286" interpolationType="linear"/>
                     <KeyFrameDouble value="539.28" frame="291" interpolationType="linear"/>
-                    <KeyFrameDouble value="539.28" frame="384" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="672" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:485">
@@ -2333,11 +2333,11 @@
                     <KeyFrameDouble value="569.28" frame="284" interpolationType="linear"/>
                     <KeyFrameDouble value="569.28" frame="286" interpolationType="linear"/>
                     <KeyFrameDouble value="539.28" frame="291" interpolationType="linear"/>
-                    <KeyFrameDouble value="539.28" frame="384" interpolationType="linear"/>
+                    <KeyFrameDouble value="539.28" frame="672" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
-        <LinearAnimation loopValue="loop" duration="488" name="Lincoln Idle" id="0:624">
+        <LinearAnimation loopValue="loop" duration="854" name="Lincoln Idle" id="0:624">
             <KeyedObject objectId="0:514">
                 <KeyedProperty property="y">
                     <KeyFrameDouble value="533.7" frame="0" interpolationType="linear"/>
@@ -2349,7 +2349,7 @@
                     <KeyFrameDouble value="563.7" frame="337" interpolationType="linear"/>
                     <KeyFrameDouble value="563.7" frame="339" interpolationType="linear"/>
                     <KeyFrameDouble value="533.7" frame="344" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="488" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="854" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:515">
@@ -2363,7 +2363,7 @@
                     <KeyFrameDouble value="563.7" frame="337" interpolationType="linear"/>
                     <KeyFrameDouble value="563.7" frame="339" interpolationType="linear"/>
                     <KeyFrameDouble value="533.7" frame="344" interpolationType="linear"/>
-                    <KeyFrameDouble value="533.7" frame="488" interpolationType="linear"/>
+                    <KeyFrameDouble value="533.7" frame="854" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
