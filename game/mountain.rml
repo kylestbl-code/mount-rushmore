@@ -313,16 +313,14 @@
                                         <Node name="Group" id="0:1378">
                                             <Shape x="699.9" y="298.14" name="washington-face-shade" id="0:1379">
                                                 <PointsPath isClosed="true" name="Path" id="0:1380">
-                                                    <StraightVertex x="-52.62" y="-203.1" id="0:1381"/>
-                                                    <StraightVertex x="-52.62" y="-203.1" id="0:1382"/>
-                                                    <StraightVertex x="52.62" y="-203.1" id="0:1383"/>
-                                                    <StraightVertex x="52.62" y="-203.1" id="0:1384"/>
-                                                    <StraightVertex x="52.62" y="203.1" id="0:1385"/>
-                                                    <StraightVertex x="52.62" y="203.1" id="0:1386"/>
-                                                    <StraightVertex x="-43.38" y="203.1" id="0:1387"/>
-                                                    <StraightVertex x="-43.38" y="203.1" id="0:1388"/>
-                                                    <StraightVertex x="-45.18" y="-9.17999" id="0:1389"/>
-                                                    <StraightVertex x="-45.18" y="-9.17999" id="0:1390"/>
+                                                    <CubicDetachedVertex x="-11.612" y="123.623" inRotation="1.74" inDistance="25.715" outRotation="-1.402" outDistance="87.441" id="0:6503"/>
+                                                    <CubicDetachedVertex x="-25.536" y="-135.445" inRotation="1.294" inDistance="87.685" outRotation="-1.848" outDistance="8.528" id="0:6504"/>
+                                                    <CubicDetachedVertex x="-34.053" y="-159.547" inRotation="1.169" inDistance="8.528" id="0:6505"/>
+                                                    <StraightVertex x="-52.62" y="-203.106" id="0:6506"/>
+                                                    <StraightVertex x="52.617" y="-203.106" id="0:6507"/>
+                                                    <StraightVertex x="52.617" y="203.097" id="0:6508"/>
+                                                    <StraightVertex x="-43.383" y="203.097" id="0:6509"/>
+                                                    <CubicDetachedVertex x="-38.536" y="195.191" outRotation="-1.021" outDistance="25.72" id="0:6510"/>
                                                 </PointsPath>
                                                 <Fill name="Fill" id="0:1391">
                                                     <SolidColor colorValue="FFD5D9DF" name="Color" id="0:1392"/>
@@ -1595,14 +1593,15 @@
                                                 </Node>
                                             </Node>
                                         </Node>
-                                        <!-- His hair, redrawn 2026-11-28: for now only the left half, a short flat-topped block ending at a part in the middle of his face, with a darker shade clipped along its underside. The right half was tried several ways and deleted; it still needs drawing. -->
+                                        <!-- His hair. The left half, redrawn 2026-11-28 and moved down slightly by Kyle 2026-11-30: a short flat-topped block ending at a part in the middle of his face, with a darker shade clipped along its underside. -->
                                         <Shape name="roosevelt-hair-l-shade" id="0:2213">
                                             <PointsPath isClosed="true" name="Path" id="0:2214">
-                                                <StraightVertex x="1000" y="404" id="0:2215"/>
-                                                <StraightVertex x="1060" y="412" radius="40" id="0:2216"/>
-                                                <StraightVertex x="1125" y="392" id="0:2217"/>
-                                                <StraightVertex x="1125" y="476" id="0:2218"/>
-                                                <StraightVertex x="1000" y="476" id="0:2219"/>
+                                                <StraightVertex x="1002.144" y="410.839" id="0:6527"/>
+                                                <CubicDetachedVertex x="1032.144" y="414.966" outRotation="0.137" outDistance="20.188" id="0:6528"/>
+                                                <CubicDetachedVertex x="1091.068" y="409.915" inRotation="2.834" inDistance="20.23" id="0:6529"/>
+                                                <StraightVertex x="1127.144" y="398.475" id="0:6530"/>
+                                                <StraightVertex x="1127.144" y="485.085" id="0:6531"/>
+                                                <StraightVertex x="1002.144" y="485.085" id="0:6532"/>
                                             </PointsPath>
                                             <Fill name="Fill" id="0:2220">
                                                 <SolidColor colorValue="FF7A8491" name="Color" id="0:2221"/>
@@ -1611,17 +1610,67 @@
                                         </Shape>
                                         <Shape name="roosevelt-hair-l" id="0:980">
                                             <PointsPath isClosed="true" name="Path" id="0:2223">
-                                                <StraightVertex x="1004" y="446" radius="14" id="0:2224"/>
-                                                <StraightVertex x="1004" y="382" radius="14" id="0:2225"/>
-                                                <StraightVertex x="1022" y="346" radius="16" id="0:2226"/>
-                                                <StraightVertex x="1090" y="340" radius="20" id="0:2227"/>
-                                                <StraightVertex x="1118" y="352" radius="12" id="0:2228"/>
-                                                <StraightVertex x="1122" y="398" radius="8" id="0:2229"/>
-                                                <StraightVertex x="1070" y="418" radius="60" id="0:2230"/>
-                                                <StraightVertex x="1026" y="426" radius="30" id="0:2231"/>
+                                                <CubicDetachedVertex x="1016.5" y="444.432" outRotation="2.388" outDistance="6.691" id="0:6511"/>
+                                                <CubicDetachedVertex x="1006.144" y="439.703" inRotation="1.571" inDistance="6.805" id="0:6512"/>
+                                                <CubicDetachedVertex x="1006.144" y="402.585" outRotation="-1.571" outDistance="9.621" id="0:6513"/>
+                                                <CubicDetachedVertex x="1012.407" y="375.237" inRotation="2.022" inDistance="9.569" id="0:6514"/>
+                                                <CubicDetachedVertex x="1016.992" y="365.788" outRotation="-1.119" outDistance="14.733" id="0:6515"/>
+                                                <CubicDetachedVertex x="1040.085" y="349.585" inRotation="3.051" inDistance="14.381" id="0:6516"/>
+                                                <CubicDetachedVertex x="1076.975" y="346.229" outRotation="-0.091" outDistance="10.155" id="0:6517"/>
+                                                <CubicDetachedVertex x="1106.144" y="351.034" inRotation="-2.726" inDistance="10.204" id="0:6518"/>
+                                                <CubicDetachedVertex x="1109.11" y="352.347" outRotation="0.416" outDistance="10.191" id="0:6519"/>
+                                                <CubicDetachedVertex x="1121.178" y="369.551" inRotation="-1.654" inDistance="10.46" id="0:6520"/>
+                                                <CubicDetachedVertex x="1119.864" y="386.483" outRotation="1.486" outDistance="5.698" id="0:6521"/>
+                                                <CubicDetachedVertex x="1110.39" y="407.517" inRotation="-0.377" inDistance="5.55" id="0:6522"/>
+                                                <CubicDetachedVertex x="1093.008" y="416.992" outRotation="2.764" outDistance="14.97" id="0:6523"/>
+                                                <CubicDetachedVertex x="1050.136" y="429.39" inRotation="-0.185" inDistance="14.921" id="0:6524"/>
+                                                <CubicDetachedVertex x="1042.763" y="430.771" outRotation="2.956" outDistance="9.922" id="0:6525"/>
+                                                <CubicDetachedVertex x="1017.136" y="443.822" inRotation="-0.753" inDistance="10.049" id="0:6526"/>
                                             </PointsPath>
                                             <Fill name="Fill" id="0:2232">
                                                 <SolidColor colorValue="FF89929F" name="Color" id="0:2233"/>
+                                            </Fill>
+                                        </Shape>
+                                        <!-- The right half of his hair, drawn by Kyle in Illustrator 2026-11-30: it sweeps from the part down over his right temple. Its shade is drawn to the hair's own outline, so it needs no clip. Both sit behind the left half. -->
+                                        <Shape name="roosevelt-hair-r-shade" id="0:6533">
+                                            <PointsPath isClosed="true" name="Path" id="0:6534">
+                                                <CubicDetachedVertex x="1203.483" y="423.203" inRotation="0.806" inDistance="6.036" outRotation="-2.335" outDistance="5.448" id="0:6535"/>
+                                                <CubicDetachedVertex x="1189.881" y="414.602" inRotation="0.318" inDistance="5.443" outRotation="-2.823" outDistance="14.351" id="0:6536"/>
+                                                <CubicDetachedVertex x="1128.492" y="396.551" inRotation="0.725" inDistance="23.106" outRotation="-2.416" outDistance="18.7" id="0:6537"/>
+                                                <StraightVertex x="1111.932" y="353.669" id="0:6538"/>
+                                                <StraightVertex x="1104.373" y="395.085" id="0:6539"/>
+                                                <CubicDetachedVertex x="1109.975" y="408.568" inRotation="-1.989" inDistance="8.153" outRotation="0.437" outDistance="0.561" id="0:6540"/>
+                                                <CubicDetachedVertex x="1111.602" y="409.212" inRotation="-2.82" inDistance="0.616" id="0:6541"/>
+                                                <StraightVertex x="1136.297" y="415.229" id="0:6542"/>
+                                                <CubicDetachedVertex x="1185.992" y="424.788" outRotation="0.131" outDistance="14.873" id="0:6543"/>
+                                                <CubicDetachedVertex x="1212.856" y="439.958" inRotation="-2.442" inDistance="15.054" id="0:6544"/>
+                                                <CubicDetachedVertex x="1213.525" y="440.525" outRotation="0.7" outDistance="6.682" id="0:6545"/>
+                                                <CubicDetachedVertex x="1223.627" y="435.246" inRotation="1.52" inDistance="6.797" id="0:6546"/>
+                                                <StraightVertex x="1223.492" y="432.661" id="0:6547"/>
+                                                <CubicDetachedVertex x="1215.576" y="435.712" inRotation="0.785" inDistance="4.71" outRotation="-2.356" outDistance="2.912" id="0:6548"/>
+                                            </PointsPath>
+                                            <Fill name="Fill" id="0:6549">
+                                                <SolidColor colorValue="FF7A8491" name="Color" id="0:6550"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="roosevelt-hair-r" id="0:6551">
+                                            <PointsPath isClosed="true" name="Path" id="0:6552">
+                                                <CubicDetachedVertex x="1202.941" y="367.966" inRotation="-2.643" inDistance="12.014" outRotation="0.498" outDistance="5.806" id="0:6553"/>
+                                                <CubicDetachedVertex x="1216" y="383.381" inRotation="-2.017" inDistance="5.815" outRotation="1.125" outDistance="6.114" id="0:6554"/>
+                                                <CubicDetachedVertex x="1221.712" y="408.661" inRotation="-1.622" inDistance="10.412" id="0:6555"/>
+                                                <CubicDetachedVertex x="1223.619" y="435.229" outRotation="1.52" outDistance="6.805" id="0:6556"/>
+                                                <CubicDetachedVertex x="1213.517" y="440.508" inRotation="0.7" inDistance="6.682" id="0:6557"/>
+                                                <CubicDetachedVertex x="1212.847" y="439.941" outRotation="-2.442" outDistance="15.054" id="0:6558"/>
+                                                <CubicDetachedVertex x="1185.983" y="424.771" inRotation="0.13" inDistance="14.872" id="0:6559"/>
+                                                <StraightVertex x="1136.288" y="415.212" id="0:6560"/>
+                                                <CubicDetachedVertex x="1111.593" y="409.195" outRotation="-2.818" outDistance="5.55" id="0:6561"/>
+                                                <CubicDetachedVertex x="1104.254" y="398.398" inRotation="1.603" inDistance="5.706" id="0:6562"/>
+                                                <CubicDetachedVertex x="1105.136" y="371.424" outRotation="-1.538" outDistance="10.455" id="0:6563"/>
+                                                <CubicDetachedVertex x="1116.305" y="353.593" inRotation="2.672" inDistance="10.199" id="0:6564"/>
+                                                <CubicDetachedVertex x="1164.822" y="352.534" inRotation="-3.043" inDistance="15.277" outRotation="0.098" outDistance="10.713" id="0:6565"/>
+                                            </PointsPath>
+                                            <Fill name="Fill" id="0:6566">
+                                                <SolidColor colorValue="FF89929F" name="Color" id="0:6567"/>
                                             </Fill>
                                         </Shape>
                                         <!-- A sideburn on the left of his face, after Kyle's sketch: wide and flat at the top under the hair, then its inner edge curves in and down to a point at the edge of his face. -->

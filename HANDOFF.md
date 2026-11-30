@@ -36,8 +36,9 @@ pulling" below).
 
 Kyle's art list for the editor:
 
-- Draw the right half of Roosevelt's hair. Only the left half (`roosevelt-hair-l`) and the
-  sideburn exist; the right of his head is bare on purpose until he draws it.
+- Done 2026-11-30: the right half of Roosevelt's hair (`roosevelt-hair-r`,
+  `roosevelt-hair-r-shade`). Kyle drew it in Illustrator on an SVG export of the Mountain
+  artboard (`tools/rml_to_svg.py` writes one) and it was added to `mountain.rml` by hand.
 - Slightly adjust the heads' sizes and positions, using the `<name>-group` nodes. He does
   not plan to make any head smaller.
 
