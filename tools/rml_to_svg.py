@@ -107,14 +107,14 @@ def vertices(path):
     out = []
     if path.tag == "Rectangle":
         w, h = num(path, "width"), num(path, "height")
-        l, t = ox - w * num(path, "originX"), oy - h * num(path, "originY")
+        l, t = ox - w * num(path, "originX", 0.5), oy - h * num(path, "originY", 0.5)
         r = num(path, "cornerRadiusTL")
         for p in ((l, t), (l + w, t), (l + w, t + h), (l, t + h)):
             out.append((p, p, p, r, False))
     elif path.tag == "Ellipse":
         w, h = num(path, "width"), num(path, "height")
-        cx = ox + w * (0.5 - num(path, "originX"))
-        cy = oy + h * (0.5 - num(path, "originY"))
+        cx = ox + w * (0.5 - num(path, "originX", 0.5))
+        cy = oy + h * (0.5 - num(path, "originY", 0.5))
         rx, ry = w / 2, h / 2
         kx, ky = rx * CIRCLE, ry * CIRCLE
         out = [
