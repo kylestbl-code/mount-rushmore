@@ -1,7 +1,7 @@
 # Mount Rushmore — handoff
 
-Last updated 2026-11-28, for a new Claude Code session in this folder that has none of the
-earlier conversation. Read this first, then `PLAN.md` and `ANIMATIONS.md`.
+Last updated 2026-11-30, for a new Claude Code session, possibly on another computer, that
+has none of the earlier conversation. Read this first, then `PLAN.md` and `ANIMATIONS.md`.
 
 ## What this is
 
@@ -27,6 +27,12 @@ gives 0 errors and `rive game --test` passes 77 tests.
 the Rive editor.** The file is `mount-rushmore` (id 2759694) in his Personal Files; the
 link is in `game/rive.yaml`. Kyle opened it and said it looks correct.
 
+**Checked on 2026-11-30: the editor file and the local files hold the same content.**
+No shapes had been added in the editor, no group had been moved, and the animations
+matched. So nothing needed pulling at that point. If Kyle has worked in the editor since,
+that is no longer true: ask him, or check again (see "Checking the editor file without
+pulling" below).
+
 Kyle's art list for the editor:
 
 - Draw the right half of Roosevelt's hair. Only the left half (`roosevelt-hair-l`) and the
@@ -39,9 +45,8 @@ Only one side should be edited at a time. Right now the editor side is Kyle's. S
 
 - Do not `rive push` while Kyle has unpulled changes in the editor: a push overwrites them.
 - When Kyle says his art changes are done: commit, then `rive pull --yes`, then verify,
-  test and commit again. A pull writes the whole scene into one markup file and this
-  project has six (`assets`, `bubble`, `data`, `game`, `mountain`, `slot`), so expect the
-  first pull to change the file layout. That has not been tried yet.
+  test and commit again. A pull has not been run on this project yet; "What a pull will
+  do" below says what to expect, from a trial download.
 - After the pull, update each moved head's eye position in `scripts/faces.luau`
   (`Faces.list`, and `Faces.CAST_*` if the `cast` node changed), or the eyes aim wrong.
 - `rive login` does not persist between terminal windows on this machine. Claude cannot
@@ -50,10 +55,51 @@ Only one side should be edited at a time. Right now the editor side is Kyle's. S
   match. Look things up by name.
 
 **The Rive editor's MCP server** was added to Claude Code for this project on 2026-11-28
-(`claude mcp add --transport http rive http://127.0.0.1:9791/mcp`), and this new session
-was started so its tools would load. It only works while the Rive desktop app is open.
+(`claude mcp add --transport http rive http://127.0.0.1:9791/mcp`). That setting is
+stored per computer, so it has to be added again on any other machine. A session only
+gets the tools if it starts after the server was added, and the server only answers
+while the Rive desktop app is open; with the app closed it shows as failed to connect.
 Nobody has used it yet, so find out what it can do before relying on it. It edits the
 editor's copy, so the two-copies rule above applies to it as well.
+
+### What a pull will do
+
+Not yet run for real. On 2026-11-30 the editor file was downloaded into a separate scratch
+folder to see what comes back. Expect this from the first pull:
+
+- **The six markup files stay six files.** A small `scene.rml` is added.
+- **Every comment in the `.rml` files is removed.** The comments in `mountain.rml` explain
+  the groups, shadows, draw rule and hidden rock; after a pull, this file, `PLAN.md` and
+  `ANIMATIONS.md` are the only record of that. Keep them up to date for that reason.
+- **Almost every line changes.** The editor reorders attributes, drops values that equal
+  the default (an animation of exactly 60 frames loses its `duration`), and rounds
+  numbers differently (`1.18` comes back as `1.1799999`). So the diff of a pull cannot be
+  read line by line. Compare what matters instead: which named elements exist, the
+  transforms of the `<name>-group` nodes, the animation list. Then verify, run the
+  tests, and compare renders.
+- **The tests may drop out of `assets.rml`.** The test scripts are deliberately not sent
+  to the Rive file (`excludeFromRev` in `rive.yaml`), so the file's asset list has no
+  entries for them. If `rive game --test` reports fewer than 77 tests after a pull, put
+  the five `tests/*_test.luau` lines back into `assets.rml` from the previous commit.
+- **Font files may come back under different names at the project root**
+  (`IBMPlexSansCondensed-Regular.ttf` and so on, against `fonts/IBMPlexSans_Condensed-Regular.ttf`
+  locally). Check `assets.rml` and the `fonts/` folder afterwards for duplicates.
+- A harmless difference: Jefferson's Whoa keys his mouth in two separate blocks locally,
+  and the editor merges them into one.
+
+### Checking the editor file without pulling
+
+To see whether the editor file has changed, download it somewhere else. Never do this
+inside the project folder:
+
+```bash
+cd <an empty scratch folder outside the project>
+rive create remote_copy --from-remote-file=2759694
+```
+
+That writes a separate project from the editor file. Compare its `.rml` files with
+`game/` by content, not by text (see above), then delete the scratch copy: it is linked
+to the same Rive file, so a push from it would overwrite the editor file.
 
 ### What comes next, after the art pass
 
@@ -91,31 +137,62 @@ All recorded at the top of `ANIMATIONS.md`:
 - Idle behaviour is calmer: blinks are rarer, and the presidents mostly look straight
   ahead until an answer is picked up.
 
-## Setting up the other computer
+## Setting up another computer
 
-1. Download the whole folder, **including the hidden `.git` folder**. `game/build/` is
-   not needed (it is ignored by git and only holds test captures).
-2. Install the Rive CLI. In PowerShell:
+The project folder carries the code, the history and the link to the Rive file. Everything
+else below is per computer and has to be done again on each one.
+
+1. **Get the whole folder, including the hidden `.git` folder.** There is no git remote:
+   the folder itself is the only copy of the history. `game/build/` is not needed (it is
+   ignored by git and only holds captures).
+2. **Work on one computer at a time.** With no remote, two copies of the folder cannot be
+   merged easily. Before switching computers, commit everything, then move the whole
+   folder again (or set up a private git remote and push and pull through that, which
+   Kyle has not asked for yet).
+3. **Install the Rive CLI.** On Windows, in PowerShell:
    ```powershell
    irm https://releases.rive.app/cli/install.ps1 | iex
    ```
-   Open a new terminal, then check it and sign in:
+   On a Mac the install command is different: take it from Rive's documentation rather
+   than guessing. Then open a new terminal and check it:
    ```powershell
    rive doctor
+   ```
+   This was built with CLI 1.11.0. An older CLI refuses to build the project and says
+   which version it needs: run `rive update`. If `rive` is not found from a shell, it lives
+   at `~/.rive/bin/rive` (`rive.exe` on Windows).
+4. **Sign in to Rive**, needed only for push, pull and listing files, not for building or
+   previewing. Only Kyle can do this, and on the first computer it had to be repeated in
+   each new terminal window:
+   ```powershell
    rive login
    ```
-   This was built with CLI 1.11.0; it needs at least 1.9.2 (`rive update`). If `rive` is not found from a shell, it lives at
-   `~/.rive/bin/rive` (`rive.exe` on Windows).
-3. Check the project builds and the tests pass, from the project root:
+   `rive workspace` shows whether the sign-in is active. The Rive file itself lives in
+   Kyle's account, so it is reachable from any computer once signed in.
+5. **Check the project builds and the tests pass**, from the project root:
    ```powershell
    rive game --verify
    rive game --test
    ```
    Expect 0 errors and 77 tests passed.
-4. Open the preview to play it:
+6. **Open the preview to play it:**
    ```powershell
    rive game
    ```
+7. **Optional: the Rive editor's MCP server.** Install the Rive desktop app, open it, then:
+   ```powershell
+   claude mcp add --transport http rive http://127.0.0.1:9791/mcp
+   ```
+   and start a new Claude Code session in the project folder.
+
+Other tools the work has used, none of them in the folder:
+
+- **Python 3**, for `tools/anim_lib.py` and for one-off edits. Standard library only.
+- **A POSIX shell** (Git Bash on Windows) for `tools/review.sh`.
+- **Git.**
+
+Not carried over, and not needed: `.claude/` (ignored by git; it only holds this
+computer's permission settings) and Claude's own conversation history.
 
 Git identity: commits here are authored as Kyle Stiebel with his Gmail address, set for
 this repository only (in `.git/config`, so it travels with the folder).
