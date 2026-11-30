@@ -18,8 +18,9 @@ built locally with the Rive CLI. The Rive project is the `game/` folder.
 | 4 Reactions | Done: all 20 animations signed off, and the picker that plays them is built, tuned with Kyle and committed |
 | 5 Topics and postcard, 6 Web page, 7 Polish | Not started |
 
-Everything is committed (nothing has been pushed to a git remote). `rive game --verify`
-gives 0 errors and `rive game --test` passes 77 tests.
+Everything is committed and pushed to a private GitHub repository,
+`https://github.com/kylestbl-code/mount-rushmore` (remote `origin`, branch `master`), since
+2026-11-30. `rive game --verify` gives 0 errors and `rive game --test` passes 77 tests.
 
 ### What is happening right now
 
@@ -142,13 +143,20 @@ All recorded at the top of `ANIMATIONS.md`:
 The project folder carries the code, the history and the link to the Rive file. Everything
 else below is per computer and has to be done again on each one.
 
-1. **Get the whole folder, including the hidden `.git` folder.** There is no git remote:
-   the folder itself is the only copy of the history. `game/build/` is not needed (it is
-   ignored by git and only holds captures).
-2. **Work on one computer at a time.** With no remote, two copies of the folder cannot be
-   merged easily. Before switching computers, commit everything, then move the whole
-   folder again (or set up a private git remote and push and pull through that, which
-   Kyle has not asked for yet).
+1. **Get the project from GitHub.** It is a private repository, so git will ask Kyle to
+   sign in to GitHub the first time (a browser window opens):
+   ```powershell
+   git clone https://github.com/kylestbl-code/mount-rushmore.git "Mount Rushmore"
+   ```
+   Then set the commit identity for this copy, as on the first computer (Kyle Stiebel and
+   his Gmail address): `git config user.name` and `git config user.email` inside the
+   folder. `game/build/` is not in the repository and is not needed; it only holds
+   captures.
+2. **Switching computers: push before leaving one, pull before starting on the other.**
+   `git push` when a piece of work is committed, and `git pull` first thing on the other
+   machine. Avoid working on both at once: the `.rml` files are large and a pull from Rive
+   rewrites almost every line, so git merges of them are not practical. Claude only
+   pushes to GitHub when Kyle asks.
 3. **Install the Rive CLI.** On Windows, in PowerShell:
    ```powershell
    irm https://releases.rive.app/cli/install.ps1 | iex
@@ -195,7 +203,8 @@ Not carried over, and not needed: `.claude/` (ignored by git; it only holds this
 computer's permission settings) and Claude's own conversation history.
 
 Git identity: commits here are authored as Kyle Stiebel with his Gmail address, set for
-this repository only (in `.git/config`, so it travels with the folder).
+each copy of the repository only (in `.git/config`). A fresh clone does not carry that
+setting, so set it again there.
 
 ## How Kyle and Claude have been working
 
