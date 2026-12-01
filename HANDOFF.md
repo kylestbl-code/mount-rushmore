@@ -24,31 +24,69 @@ Everything is committed and pushed to a private GitHub repository,
 
 ### What is happening right now
 
-**The project was pushed to Rive on 2026-11-28, and Kyle is about to make art changes in
-the Rive editor.** The file is `mount-rushmore` (id 2759694) in his Personal Files; the
-link is in `game/rive.yaml`. Kyle opened it and said it looks correct.
+**The project is in refinement mode** (see "Two modes" below): the game is built, and
+Kyle is refining art and timing. The Rive file is `mount-rushmore` (id 2759694) in his
+Personal Files; the link is in `game/rive.yaml`.
 
-**Checked on 2026-11-30: the editor file and the local files hold the same content.**
-No shapes had been added in the editor, no group had been moved, and the animations
-matched. So nothing needed pulling at that point. If Kyle has worked in the editor since,
-that is no longer true: ask him, or check again (see "Checking the editor file without
-pulling" below).
+**Last sync: a `rive push` on 2026-11-30** (revision "Roosevelt hair right half,
+Washington face shade"). A copy downloaded right after it matched the local files. Any
+work in the editor since then, by Kyle or through the MCP server, puts the editor ahead:
+ask Kyle, or check (see "Checking the editor file without pulling" below).
+
+### Two modes: creation by CLI, refinement by MCP
+
+Kyle set this on 2026-11-30.
+
+- **Creation: local files and the Rive CLI.** Big changes: game flow, scripts, layout,
+  new artboards or components, anything that needs the tests. Edit the `.rml` and
+  `.luau` files, verify, test, commit, then `rive push` when Kyle asks.
+- **Refinement: the Rive editor, through its MCP server.** Small changes to what already
+  exists: art tweaks such as bringing in a shape Kyle drew, renaming, regrouping,
+  restacking, or changing the easing of a reaction and applying it across several
+  timelines. These go straight into the editor file, where Kyle is working, and touch
+  only the objects named. Do not edit the local files and push for these.
+- **If it is unclear which mode a request is, ask Kyle** before starting.
+- **Checkpoints, not constant sync.** While refinement is going on, the editor is ahead
+  and the local files and GitHub are behind; that is fine. At a checkpoint (Kyle says
+  so): commit, `rive pull --yes`, verify, test, commit, and push to GitHub if he asks.
+- **Switching from refinement back to creation starts with a pull.** A `rive push`
+  replaces the whole editor file, so pushing before pulling would erase the refinement.
+
+What the MCP server can do, checked 2026-11-30 from its tool definitions: draw freeform
+shapes with exact curve handles and add points to a path (`path_editor`), rename,
+reparent and restack objects, set properties, and read or change keyframes and their
+easing (`animation_editor`). It can also render an artboard to a PNG (up to 1536 px on
+the long edge). It has no SVG export; `tools/rml_to_svg.py` writes one from the local
+files, so pull first if the editor is ahead. None of the editing tools has been used on
+this project yet.
 
 Kyle's art list for the editor:
 
 - Done 2026-11-30: the right half of Roosevelt's hair (`roosevelt-hair-r`,
   `roosevelt-hair-r-shade`). Kyle drew it in Illustrator on an SVG export of the Mountain
-  artboard (`tools/rml_to_svg.py` writes one) and it was added to `mountain.rml` by hand.
-- Slightly adjust the heads' sizes and positions, using the `<name>-group` nodes. He does
-  not plan to make any head smaller.
+  artboard (`tools/rml_to_svg.py` writes one). It was added to `mountain.rml` and pushed,
+  before the two modes were agreed; a change like it now goes through the MCP server.
+- Done 2026-12-01, in the local files and NOT YET PUSHED to Rive: Kyle's second art pass,
+  from `exports/Mountain-v2.svg` (drawn in Illustrator). All four heads moved and grew
+  (applied on the `<name>-group` nodes; `scripts/faces.luau` eye positions updated to
+  match), about 30 rock shapes were added, several rocks were reshaped, `rock-panel` was
+  removed, the rock between Jefferson and Roosevelt (`static-mid`) is shown again with
+  new art, and the sky is yellow with a pale beam (`sky-beam`). Names, groups and stacking
+  follow the Rive file, not the SVG. The cast shadows stay pinned and clipped as before.
+  Known differences from the SVG: strokes scale with the heads (Illustrator left them
+  unscaled), and the corner rocks sit under the frame (the SVG has them over it).
+- Hue, in progress: `tools/tint_svg.py` tints an SVG export the way a Color-blend solid
+  does, for choosing the look. First try: `#FA6E64` on everything but the sky and frame,
+  80%, darks crushed slightly (`exports/Mountain-tint-preview.svg`). Nothing is tinted in
+  the Rive file yet.
 
 **The editor file and the local `.rml` files are two copies, and nothing merges them.**
-Only one side should be edited at a time. Right now the editor side is Kyle's. So:
+Only one side should be edited at a time. In refinement mode that side is the editor. So:
 
-- Do not `rive push` while Kyle has unpulled changes in the editor: a push overwrites them.
-- When Kyle says his art changes are done: commit, then `rive pull --yes`, then verify,
-  test and commit again. A pull has not been run on this project yet; "What a pull will
-  do" below says what to expect, from a trial download.
+- Do not `rive push` while the editor has unpulled changes: a push overwrites them.
+- At a checkpoint: commit, then `rive pull --yes`, then verify, test and commit again. A
+  pull has not been run on this project yet; "What a pull will do" below says what to
+  expect, from a trial download.
 - After the pull, update each moved head's eye position in `scripts/faces.luau`
   (`Faces.list`, and `Faces.CAST_*` if the `cast` node changed), or the eyes aim wrong.
 - `rive login` does not persist between terminal windows on this machine. Claude cannot
@@ -61,8 +99,8 @@ Only one side should be edited at a time. Right now the editor side is Kyle's. S
 stored per computer, so it has to be added again on any other machine. A session only
 gets the tools if it starts after the server was added, and the server only answers
 while the Rive desktop app is open; with the app closed it shows as failed to connect.
-Nobody has used it yet, so find out what it can do before relying on it. It edits the
-editor's copy, so the two-copies rule above applies to it as well.
+It dropped out for a few minutes after the 2026-11-30 push and came back on its own. It
+edits the editor's copy, so the two-copies rule above applies to it as well.
 
 ### What a pull will do
 
@@ -188,7 +226,7 @@ else below is per computer and has to be done again on each one.
    ```powershell
    rive game
    ```
-7. **Optional: the Rive editor's MCP server.** Install the Rive desktop app, open it, then:
+7. **The Rive editor's MCP server, needed for refinement work.** Install the Rive desktop app, open it, then:
    ```powershell
    claude mcp add --transport http rive http://127.0.0.1:9791/mcp
    ```

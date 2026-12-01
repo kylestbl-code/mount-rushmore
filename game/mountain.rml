@@ -31,7 +31,7 @@
                 <Node x="-220" y="-10" scaleX="1.18" scaleY="1.18" name="cast" id="0:415">
                     <Node name="figures" id="0:1210">
                         <!-- WASHINGTON: his lapels, head, neck, the shadow under his chin, and his chest. To move or resize him in the editor, transform this group. Do not move the `washington` node inside it: his animations key its position. -->
-                        <Node x="573.42" y="480.28" name="washington-group" id="0:1211">
+                        <Node x="554.682" y="499.23" scaleX="1.1009" scaleY="1.1009" name="washington-group" id="0:1211">
                             <!-- Undoes the group's position, so everything inside keeps the coordinates it had. Leave this where it is. -->
                             <Node x="-573.42" y="-480.28" name="washington-group-offset" id="0:1212">
                                 <!-- A point that moves and resizes with this group but not with his animation. Washington's shadow on Jefferson and on the rock between them hold on to this. -->
@@ -58,7 +58,7 @@
                                         <CubicDetachedVertex x="124.133" y="-113.003" inRotation="2.08373" inDistance="7.98795" id="0:1231"/>
                                     </PointsPath>
                                     <Fill name="Fill" id="0:1232">
-                                        <SolidColor colorValue="FFFFFFFF" name="Color" id="0:1233"/>
+                                        <SolidColor colorValue="FFF0F0F0" name="Color" id="0:1233"/>
                                     </Fill>
                                 </Shape>
                                 <Node x="573.42" y="480.28" name="washington" id="0:420">
@@ -184,7 +184,7 @@
                                                         <CubicDetachedVertex x="-25.5371" y="43.2" inRotation="1.62073" inDistance="1.602" id="0:1311"/>
                                                     </PointsPath>
                                                     <Fill name="Fill" id="0:1312">
-                                                        <SolidColor colorValue="FFFFFFFF" name="Color" id="0:1313"/>
+                                                        <SolidColor colorValue="FFF0F0F0" name="Color" id="0:1313"/>
                                                     </Fill>
                                                 </Shape>
                                                 <Shape x="529.99" y="307.585" name="washington-nose-side" id="0:1314">
@@ -353,31 +353,33 @@
                                                 <StraightVertex x="-160.62" y="36.78" id="0:1416"/>
                                             </PointsPath>
                                             <Fill name="Fill" id="0:1417">
-                                                <SolidColor colorValue="FFF4F5F7" name="Color" id="0:1418"/>
+                                                <SolidColor colorValue="FFE5E6E8" name="Color" id="0:1418"/>
                                             </Fill>
                                         </Shape>
                                         <Shape x="551.766" y="232.593" name="washington-hair" id="0:952">
                                             <PointsPath isClosed="true" name="Path" id="0:1419">
-                                                <CubicMirroredVertex x="-230.286" y="72.9275" rotation="-1.78235" distance="18.2877" id="0:1420"/>
-                                                <CubicDetachedVertex x="-223.806" y="21.2075" inRotation="2.04791" inDistance="15.9401" outRotation="-1.10039" outDistance="15.8854" id="0:1421"/>
-                                                <CubicDetachedVertex x="-186.966" y="-12.0325" inRotation="2.25807" inDistance="16.4558" outRotation="-0.873255" outDistance="16.44" id="0:1422"/>
-                                                <CubicDetachedVertex x="-161.046" y="-54.3925" inRotation="2.26" inDistance="19.4363" outRotation="-0.890275" outDistance="19.4533" id="0:1423"/>
-                                                <CubicDetachedVertex x="-113.046" y="-102.393" inRotation="2.58566" inDistance="23.8755" outRotation="-0.560193" outDistance="23.939" id="0:1424"/>
-                                                <CubicMirroredVertex x="-39.2461" y="-130.113" rotation="-0.241428" distance="24.5933" id="0:1425"/>
-                                                <CubicMirroredVertex x="29.9939" y="-137.553" rotation="0.0451954" distance="23.9044" id="0:1426"/>
-                                                <CubicDetachedVertex x="103.794" y="-123.633" inRotation="-2.76019" inDistance="24.8237" outRotation="0.379613" outDistance="24.9352" id="0:1427"/>
-                                                <CubicDetachedVertex x="168.474" y="-82.1125" inRotation="-2.36643" inDistance="24.8632" outRotation="0.778548" outDistance="24.7776" id="0:1428"/>
-                                                <CubicMirroredVertex x="209.994" y="-19.3526" rotation="1.14968" distance="25.2457" id="0:1429"/>
-                                                <CubicAsymmetricVertex x="230.274" y="56.3674" rotation="1.44644" inDistance="22.3709" outDistance="22.2518" id="0:1430"/>
-                                                <CubicDetachedVertex x="226.674" y="113.607" inRotation="-1.14684" inDistance="14.8771" outRotation="2.00547" outDistance="14.8179" id="0:1431"/>
-                                                <CubicDetachedVertex x="193.434" y="137.607" inRotation="-0.122032" inDistance="12.8153" outRotation="3.02991" outDistance="12.9205" id="0:1432"/>
-                                                <CubicDetachedVertex x="149.994" y="122.847" inRotation="0.835004" inDistance="11.979" outRotation="-2.29991" outDistance="12.0682" id="0:1433"/>
-                                                <CubicDetachedVertex x="145.434" y="83.9674" inRotation="0.842154" inDistance="14.9582" outRotation="-2.31077" outDistance="14.9495" id="0:1434"/>
-                                                <CubicDetachedVertex x="89.994" y="56.3674" inRotation="0.113622" inDistance="40.2194" outRotation="-3.02501" outDistance="40.2331" id="0:1435"/>
-                                                <CubicDetachedVertex x="-94.566" y="56.3674" inRotation="-0.164115" inDistance="38.1932" outRotation="2.98058" outDistance="38.1738" id="0:1436"/>
-                                                <CubicDetachedVertex x="-136.206" y="93.2074" inRotation="-0.84914" inDistance="15.9848" outRotation="2.28679" outDistance="15.9058" id="0:1437"/>
-                                                <CubicDetachedVertex x="-157.326" y="128.367" inRotation="-0.503275" inDistance="12.1917" outRotation="2.65163" outDistance="12.24" id="0:1438"/>
-                                                <CubicMirroredVertex x="-200.766" y="128.367" rotation="-2.49022" distance="15.2405" id="0:1439"/>
+                                                <CubicDetachedVertex x="230.293" y="56.386" outRotation="-1.695" outDistance="22.365" id="0:60100"/>
+                                                <CubicDetachedVertex x="210.009" y="-19.338" inRotation="1.15" inDistance="25.254" outRotation="-1.992" outDistance="25.243" id="0:60101"/>
+                                                <CubicDetachedVertex x="168.487" y="-82.106" inRotation="0.778" inDistance="24.789" outRotation="-2.366" outDistance="24.855" id="0:60102"/>
+                                                <CubicDetachedVertex x="103.81" y="-123.628" inRotation="0.38" inDistance="24.93" outRotation="-2.76" outDistance="16.141" id="0:60103"/>
+                                                <CubicDetachedVertex x="26.431" y="-135.352" inRotation="0.089" inDistance="23.457" outRotation="-3.052" outDistance="7.544" id="0:60104"/>
+                                                <CubicDetachedVertex x="3.845" y="-135.306" inRotation="-0.094" inDistance="7.554" outRotation="3.048" outDistance="22.499" id="0:60105"/>
+                                                <CubicDetachedVertex x="-68.191" y="-123.62" inRotation="-0.369" inDistance="16.564" outRotation="2.775" outDistance="25.761" id="0:60106"/>
+                                                <CubicDetachedVertex x="-135.348" y="-82.098" inRotation="-0.757" inDistance="25.354" outRotation="2.382" outDistance="25.265" id="0:60107"/>
+                                                <CubicDetachedVertex x="-178.456" y="-19.33" inRotation="-1.136" inDistance="25.413" outRotation="2.006" outDistance="25.41" id="0:60108"/>
+                                                <CubicDetachedVertex x="-199.509" y="56.394" inRotation="-1.442" inDistance="22.378" outRotation="1.7" outDistance="22.263" id="0:60109"/>
+                                                <CubicDetachedVertex x="-195.768" y="113.635" inRotation="-2.009" inDistance="14.98" outRotation="1.122" outDistance="14.918" id="0:60110"/>
+                                                <CubicDetachedVertex x="-161.259" y="137.637" inRotation="-3.024" inDistance="13.302" outRotation="0.108" outDistance="13.41" id="0:60111"/>
+                                                <CubicDetachedVertex x="-116.149" y="122.873" inRotation="2.325" inDistance="12.193" outRotation="-0.823" outDistance="12.278" id="0:60112"/>
+                                                <CubicDetachedVertex x="-111.415" y="83.991" inRotation="2.318" inDistance="15.214" outRotation="-0.813" outDistance="15.214" id="0:60113"/>
+                                                <CubicDetachedVertex x="-53.85" y="56.386" inRotation="3.032" inDistance="41.742" outRotation="-0.112" outDistance="10.52" id="0:60114"/>
+                                                <CubicDetachedVertex x="12.644" y="53.523" inRotation="3.104" inDistance="19.081" outRotation="0.036" outDistance="19.512" id="0:60115"/>
+                                                <CubicDetachedVertex x="90.007" y="56.386" inRotation="-3.025" inDistance="10.137" outRotation="0.114" outDistance="40.219" id="0:60116"/>
+                                                <CubicDetachedVertex x="145.447" y="83.991" inRotation="-2.31" inDistance="14.952" outRotation="0.842" outDistance="14.96" id="0:60117"/>
+                                                <CubicDetachedVertex x="150.004" y="122.873" inRotation="-2.3" inDistance="12.065" outRotation="0.835" outDistance="11.984" id="0:60118"/>
+                                                <CubicDetachedVertex x="193.444" y="137.637" inRotation="3.03" inDistance="12.913" outRotation="-0.122" outDistance="12.82" id="0:60119"/>
+                                                <CubicDetachedVertex x="226.683" y="113.635" inRotation="2.005" inDistance="14.816" outRotation="-1.147" outDistance="14.88" id="0:60120"/>
+                                                <CubicDetachedVertex x="230.285" y="56.394" inRotation="1.446" inDistance="22.25" id="0:60121"/>
                                             </PointsPath>
                                             <Fill name="Fill" id="0:1440">
                                                 <SolidColor colorValue="FFE6E9EC" name="Color" id="0:1441"/>
@@ -423,14 +425,16 @@
                                 </Shape>
                                 <Shape x="609.516" y="503.455" name="washington-chin-shadow" id="0:1471">
                                     <PointsPath isClosed="true" name="Path" id="0:1472">
-                                        <CubicDetachedVertex x="-124.536" y="-73.495" outRotation="-1.7289" outDistance="7.93902" id="0:1473"/>
-                                        <CubicDetachedVertex x="-115.376" y="-85.255" inRotation="3.14159" inDistance="7.36002" id="0:1474"/>
-                                        <CubicDetachedVertex x="115.294" y="-74.795" outRotation="0" outDistance="7.35999" id="0:1475"/>
-                                        <CubicDetachedVertex x="124.564" y="-63.035" inRotation="-1.42141" inDistance="7.9283" id="0:1476"/>
-                                        <CubicDetachedVertex x="117.264" y="33.905" outRotation="1.7187" outDistance="8.0074" id="0:1477"/>
-                                        <CubicDetachedVertex x="104.464" y="45.785" inRotation="0" inDistance="7.35999" id="0:1478"/>
-                                        <CubicDetachedVertex x="-94.186" y="85.255" outRotation="3.14159" outDistance="7.35999" id="0:1479"/>
-                                        <CubicDetachedVertex x="-107.096" y="73.375" inRotation="1.41426" inDistance="8.01802" id="0:1480"/>
+                                        <CubicDetachedVertex x="-124.525" y="-74.736" outRotation="-1.747" outDistance="7.108" id="0:60122"/>
+                                        <CubicDetachedVertex x="-115.365" y="-85.236" inRotation="3.142" inDistance="7.367" id="0:60123"/>
+                                        <CubicDetachedVertex x="115.317" y="-75.899" outRotation="0" outDistance="7.359" id="0:60124"/>
+                                        <CubicDetachedVertex x="124.586" y="-65.399" inRotation="-1.404" inDistance="7.096" id="0:60125"/>
+                                        <CubicDetachedVertex x="117.288" y="21.164" outRotation="1.736" outDistance="7.172" id="0:60126"/>
+                                        <CubicDetachedVertex x="104.494" y="31.771" inRotation="0" inDistance="7.351" id="0:60127"/>
+                                        <CubicDetachedVertex x="-94.165" y="67.012" outRotation="3.142" outDistance="7.359" id="0:60128"/>
+                                        <CubicDetachedVertex x="-107.074" y="56.404" inRotation="1.396" inDistance="7.183" id="0:60129"/>
+                                        <StraightVertex x="-124.517" y="-74.744" id="0:60130"/>
+                                        <StraightVertex x="-124.525" y="-74.744" id="0:60131"/>
                                     </PointsPath>
                                     <Fill name="Fill" id="0:1481">
                                         <SolidColor colorValue="FFA3ABB6" name="Color" id="0:1482"/>
@@ -452,52 +456,195 @@
                             </Node>
                         </Node>
                         <Node name="static-front" id="0:1493">
+                            <!-- Added 2026-12-01 from Mountain-v2.svg: the rocks in the bottom right corner (corner-rock), and two facets on the base. -->
+                            <Shape name="corner-rock-top-upper" id="0:60459">
+                                <PointsPath isClosed="true" name="Path" id="0:60460">
+                                    <StraightVertex x="1791.085" y="610.059" id="0:60461"/>
+                                    <StraightVertex x="1929.695" y="557.754" id="0:60462"/>
+                                    <StraightVertex x="1908.771" y="525.72" id="0:60463"/>
+                                    <StraightVertex x="1720.475" y="566.254" id="0:60464"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60465">
+                                    <SolidColor colorValue="FFD9DCE3" name="Color" id="0:60466"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="corner-rock-face-upper" id="0:60467">
+                                <PointsPath isClosed="true" name="Path" id="0:60468">
+                                    <StraightVertex x="1773.924" y="711.568" id="0:60469"/>
+                                    <StraightVertex x="1791.085" y="610.059" id="0:60470"/>
+                                    <StraightVertex x="1720.475" y="566.254" id="0:60471"/>
+                                    <StraightVertex x="1679.119" y="659.915" id="0:60472"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60473">
+                                    <SolidColor colorValue="FFB0B7C1" name="Color" id="0:60474"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="corner-rock-top" id="0:60475">
+                                <PointsPath isClosed="true" name="Path" id="0:60476">
+                                    <StraightVertex x="1630.085" y="736.415" id="0:60477"/>
+                                    <StraightVertex x="1773.924" y="711.568" id="0:60478"/>
+                                    <StraightVertex x="1679.119" y="659.915" id="0:60479"/>
+                                    <StraightVertex x="1554.237" y="689.992" id="0:60480"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60481">
+                                    <SolidColor colorValue="FFDCDDE3" name="Color" id="0:60482"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="corner-rock-face" id="0:60483">
+                                <PointsPath isClosed="true" name="Path" id="0:60484">
+                                    <StraightVertex x="1554.237" y="689.992" id="0:60485"/>
+                                    <StraightVertex x="1630.085" y="736.415" id="0:60486"/>
+                                    <StraightVertex x="1601.475" y="843.644" id="0:60487"/>
+                                    <StraightVertex x="1493.602" y="815.203" id="0:60488"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60489">
+                                    <SolidColor colorValue="FFB2BAC4" name="Color" id="0:60490"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="corner-rock-foot" id="0:60491">
+                                <PointsPath isClosed="true" name="Path" id="0:60492">
+                                    <StraightVertex x="1415.136" y="859.331" id="0:60493"/>
+                                    <StraightVertex x="1493.602" y="815.203" id="0:60494"/>
+                                    <StraightVertex x="1601.475" y="843.644" id="0:60495"/>
+                                    <StraightVertex x="1593.636" y="859.331" id="0:60496"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60497">
+                                    <SolidColor colorValue="FFAAB2BA" name="Color" id="0:60498"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="corner-rock-side" id="0:60499">
+                                <PointsPath isClosed="true" name="Path" id="0:60500">
+                                    <StraightVertex x="1773.924" y="711.568" id="0:60501"/>
+                                    <StraightVertex x="1791.085" y="610.059" id="0:60502"/>
+                                    <StraightVertex x="1933.127" y="534.381" id="0:60503"/>
+                                    <StraightVertex x="1958.627" y="876.331" id="0:60504"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60505">
+                                    <SolidColor colorValue="FF6E7A88" name="Color" id="0:60506"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="corner-rock-shade" id="0:60507">
+                                <PointsPath isClosed="true" name="Path" id="0:60508">
+                                    <StraightVertex x="1554.237" y="859.331" id="0:60509"/>
+                                    <StraightVertex x="1989.686" y="859.331" id="0:60510"/>
+                                    <StraightVertex x="1973.017" y="517.059" id="0:60511"/>
+                                    <StraightVertex x="1896.517" y="525.72" id="0:60512"/>
+                                    <StraightVertex x="1581.703" y="731.839" id="0:60513"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60514">
+                                    <SolidColor colorValue="FF565F68" name="Color" id="0:60515"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="base-left" id="0:60516">
+                                <PointsPath isClosed="true" name="Path" id="0:60517">
+                                    <CubicDetachedVertex x="149.89" y="792.331" outRotation="-0.531" outDistance="93.856" id="0:60518"/>
+                                    <StraightVertex x="251.051" y="722.195" id="0:60519"/>
+                                    <StraightVertex x="525.314" y="839.042" id="0:60520"/>
+                                    <CubicDetachedVertex x="183.983" y="896.186" inRotation="0.138" inDistance="51.448" outRotation="-3.003" outDistance="51.448" id="0:60521"/>
+                                    <CubicDetachedVertex x="129.992" y="815.263" inRotation="1.405" inDistance="6.152" outRotation="-1.737" outDistance="6.152" id="0:60522"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60523">
+                                    <SolidColor colorValue="FFD9DBDD" name="Color" id="0:60524"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="base-shade" id="0:60525">
+                                <PointsPath isClosed="true" name="Path" id="0:60526">
+                                    <StraightVertex x="1092.466" y="873.068" id="0:60527"/>
+                                    <CubicDetachedVertex x="1087.839" y="849.136" outRotation="-1.759" outDistance="18.358" id="0:60528"/>
+                                    <CubicDetachedVertex x="1070.398" y="797.28" inRotation="1.111" inDistance="18.461" id="0:60529"/>
+                                    <CubicDetachedVertex x="1023.627" y="702.305" outRotation="-2.031" outDistance="18.453" id="0:60530"/>
+                                    <CubicDetachedVertex x="982.534" y="674.136" inRotation="0.116" inDistance="19.334" id="0:60531"/>
+                                    <CubicDetachedVertex x="881.602" y="662.178" outRotation="-3.025" outDistance="19.326" id="0:60532"/>
+                                    <CubicDetachedVertex x="824.271" y="653.703" inRotation="0.177" inDistance="19.328" id="0:60533"/>
+                                    <StraightVertex x="814.144" y="651.881" id="0:60534"/>
+                                    <StraightVertex x="720.932" y="901.169" id="0:60535"/>
+                                    <CubicDetachedVertex x="1097.983" y="901.169" outRotation="-1.77" outDistance="9.545" id="0:60536"/>
+                                    <CubicDetachedVertex x="1092.466" y="873.076" inRotation="1.383" inDistance="9.54" id="0:60537"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60538">
+                                    <SolidColor colorValue="FFB2BAC4" name="Color" id="0:60539"/>
+                                </Fill>
+                            </Shape>
                             <Shape x="1011" y="852.401" name="base" id="0:1494">
                                 <PointsPath isClosed="true" name="Path" id="0:1495">
-                                    <CubicDetachedVertex x="-1041.6" y="311.599" outRotation="3.14159" outDistance="17.6" id="0:1496"/>
-                                    <CubicDetachedVertex x="-1068" y="285.199" inRotation="1.5708" inDistance="17.6" id="0:1497"/>
-                                    <CubicDetachedVertex x="-1068" y="-10.0007" outRotation="-1.5708" outDistance="17.6" id="0:1498"/>
-                                    <CubicDetachedVertex x="-1048.44" y="-54.1607" inRotation="2.40439" inDistance="17.6132" id="0:1499"/>
-                                    <CubicDetachedVertex x="-1005.36" y="-93.4007" outRotation="-0.737205" outDistance="17.6133" id="0:1500"/>
-                                    <CubicDetachedVertex x="-978.48" y="-136.481" inRotation="1.85222" inDistance="17.5713" id="0:1501"/>
-                                    <CubicDetachedVertex x="-975.48" y="-146.801" outRotation="-1.28956" outDistance="14.9889" id="0:1502"/>
-                                    <CubicDetachedVertex x="-956.28" y="-186.881" inRotation="2.18239" inDistance="15.0477" id="0:1503"/>
-                                    <CubicDetachedVertex x="-956.28" y="-186.881" outRotation="-0.963566" outDistance="15.0019" id="0:1504"/>
-                                    <CubicDetachedVertex x="-926.28" y="-220.001" inRotation="2.43527" inDistance="15.0377" id="0:1505"/>
-                                    <CubicDetachedVertex x="-922.8" y="-223.121" outRotation="-0.711578" outDistance="17.6409" id="0:1506"/>
-                                    <CubicDetachedVertex x="-880.56" y="-254.801" inRotation="2.56617" inDistance="17.6408" id="0:1507"/>
-                                    <CubicDetachedVertex x="-862.2" y="-266.681" outRotation="-0.571611" outDistance="17.5975" id="0:1508"/>
-                                    <CubicDetachedVertex x="-813.6" y="-281.921" inRotation="3.10524" inDistance="17.6116" id="0:1509"/>
-                                    <CubicDetachedVertex x="-709.44" y="-285.641" outRotation="-0.0363484" outDistance="17.6116" id="0:1510"/>
-                                    <CubicDetachedVertex x="-657.24" y="-292.121" inRotation="2.93082" inDistance="17.5893" id="0:1511"/>
-                                    <CubicDetachedVertex x="-579.72" y="-308.681" outRotation="-0.209828" outDistance="17.6675" id="0:1512"/>
-                                    <CubicDetachedVertex x="-527.88" y="-309.281" inRotation="-2.95401" inDistance="17.5885" id="0:1513"/>
-                                    <CubicDetachedVertex x="-192.72" y="-245.321" outRotation="0.187585" outDistance="17.5886" id="0:1514"/>
-                                    <CubicDetachedVertex x="-140.64" y="-237.161" inRotation="-3.01837" inDistance="17.5733" id="0:1515"/>
-                                    <CubicDetachedVertex x="-48.96" y="-225.641" outRotation="0.123224" outDistance="17.5733" id="0:1516"/>
-                                    <CubicDetachedVertex x="-11.64" y="-198.521" inRotation="-2.00797" inDistance="17.5727" id="0:1517"/>
-                                    <CubicDetachedVertex x="30.8401" y="-107.081" outRotation="1.13362" outDistance="17.5727" id="0:1518"/>
-                                    <CubicDetachedVertex x="46.6801" y="-57.1606" inRotation="-1.74862" inDistance="17.6381" id="0:1519"/>
-                                    <CubicDetachedVertex x="50.88" y="-34.1207" outRotation="1.39357" outDistance="16.3359" id="0:1520"/>
-                                    <CubicDetachedVertex x="60" y="13.9993" inRotation="-1.76819" inDistance="16.3169" id="0:1521"/>
-                                    <CubicDetachedVertex x="60" y="13.9993" outRotation="1.3734" outDistance="16.3169" id="0:1522"/>
-                                    <CubicDetachedVertex x="66.12" y="62.4793" inRotation="-1.62467" inDistance="16.3437" id="0:1523"/>
-                                    <CubicDetachedVertex x="77.76" y="285.199" outRotation="1.51631" outDistance="17.6261" id="0:1524"/>
-                                    <CubicDetachedVertex x="52.8" y="311.599" inRotation="0" inDistance="17.6" id="0:1525"/>
+                                    <CubicDetachedVertex x="-1121.297" y="399.591" outRotation="3.142" outDistance="19.381" id="0:60132"/>
+                                    <CubicDetachedVertex x="-1150.356" y="370.531" inRotation="1.571" inDistance="19.373" id="0:60133"/>
+                                    <CubicDetachedVertex x="-1150.356" y="45.531" outRotation="-1.571" outDistance="19.381" id="0:60134"/>
+                                    <CubicDetachedVertex x="-1128.822" y="-3.087" inRotation="2.404" inDistance="19.39" id="0:60135"/>
+                                    <CubicDetachedVertex x="-1081.398" y="-46.282" outRotation="-0.737" outDistance="19.39" id="0:60136"/>
+                                    <CubicDetachedVertex x="-1051.805" y="-93.706" inRotation="1.852" inDistance="19.338" id="0:60137"/>
+                                    <CubicDetachedVertex x="-1048.5" y="-105.07" outRotation="-1.289" outDistance="16.505" id="0:60138"/>
+                                    <CubicDetachedVertex x="-1027.356" y="-149.189" inRotation="2.183" inDistance="16.559" id="0:60139"/>
+                                    <CubicDetachedVertex x="-1027.356" y="-149.189" outRotation="-0.964" outDistance="16.519" id="0:60140"/>
+                                    <CubicDetachedVertex x="-994.331" y="-185.655" inRotation="2.435" inDistance="16.56" id="0:60141"/>
+                                    <CubicDetachedVertex x="-990.5" y="-189.087" outRotation="-0.712" outDistance="19.414" id="0:60142"/>
+                                    <CubicDetachedVertex x="-944" y="-223.96" inRotation="2.566" inDistance="19.416" id="0:60143"/>
+                                    <CubicDetachedVertex x="-923.788" y="-237.045" outRotation="-0.571" outDistance="19.365" id="0:60144"/>
+                                    <CubicDetachedVertex x="-870.28" y="-253.825" inRotation="3.105" inDistance="19.394" id="0:60145"/>
+                                    <CubicDetachedVertex x="-755.602" y="-257.918" outRotation="-0.037" outDistance="19.394" id="0:60146"/>
+                                    <CubicDetachedVertex x="-698.127" y="-265.054" inRotation="2.93" inDistance="19.371" id="0:60147"/>
+                                    <CubicDetachedVertex x="-612.788" y="-283.282" outRotation="-0.21" outDistance="19.452" id="0:60148"/>
+                                    <CubicDetachedVertex x="-555.72" y="-283.943" inRotation="-2.954" inDistance="19.357" id="0:60149"/>
+                                    <CubicDetachedVertex x="-192.966" y="-200.011" outRotation="0.188" outDistance="19.365" id="0:60150"/>
+                                    <CubicDetachedVertex x="-135.636" y="-191.028" inRotation="-3.018" inDistance="19.334" id="0:60151"/>
+                                    <CubicDetachedVertex x="-34.703" y="-178.35" outRotation="0.123" outDistance="19.35" id="0:60152"/>
+                                    <CubicDetachedVertex x="6.39" y="-148.494" inRotation="-2.008" inDistance="19.347" id="0:60153"/>
+                                    <CubicDetachedVertex x="55.203" y="-59.215" outRotation="1.134" outDistance="19.354" id="0:60154"/>
+                                    <CubicDetachedVertex x="76.839" y="-6.376" inRotation="-1.748" inDistance="19.424" id="0:60155"/>
+                                    <CubicDetachedVertex x="81.466" y="18.989" outRotation="1.394" outDistance="17.977" id="0:60156"/>
+                                    <CubicDetachedVertex x="91.508" y="71.963" inRotation="-1.768" inDistance="17.958" id="0:60157"/>
+                                    <CubicDetachedVertex x="91.508" y="71.963" outRotation="1.373" outDistance="17.968" id="0:60158"/>
+                                    <CubicDetachedVertex x="98.246" y="125.345" inRotation="-1.625" inDistance="18.001" id="0:60159"/>
+                                    <CubicDetachedVertex x="111.068" y="370.548" outRotation="1.517" outDistance="19.41" id="0:60160"/>
+                                    <CubicDetachedVertex x="83.593" y="399.607" inRotation="0" inDistance="19.373" id="0:60161"/>
+                                    <StraightVertex x="-1121.297" y="399.607" id="0:60162"/>
                                 </PointsPath>
-                                <PointsPath isClosed="true" name="Path" id="0:1526">
-                                    <StraightVertex x="-1080" y="155.599" id="0:1527"/>
-                                    <StraightVertex x="1080" y="155.599" id="0:1528"/>
-                                    <StraightVertex x="1080" y="311.599" id="0:1529"/>
-                                    <StraightVertex x="-1080" y="311.599" id="0:1530"/>
+                                <PointsPath isClosed="true" name="Path" id="0:60163">
+                                    <StraightVertex x="-1163.576" y="227.845" id="0:60164"/>
+                                    <StraightVertex x="1214.475" y="227.845" id="0:60165"/>
+                                    <StraightVertex x="1214.475" y="399.591" id="0:60166"/>
+                                    <StraightVertex x="-1163.576" y="399.591" id="0:60167"/>
                                 </PointsPath>
                                 <Fill name="Fill" id="0:1531">
                                     <SolidColor colorValue="FFE6E9EC" name="Color" id="0:1532"/>
                                 </Fill>
                             </Shape>
+                            <!-- Added 2026-12-01 from Mountain-v2.svg: the rock under Lincoln's chin, behind the base. -->
+                            <Shape name="chin-rock-shade" id="0:60540">
+                                <PointsPath isClosed="true" name="Path" id="0:60541">
+                                    <StraightVertex x="1352.017" y="838.305" id="0:60542"/>
+                                    <StraightVertex x="1374.102" y="780.644" id="0:60543"/>
+                                    <StraightVertex x="1362.136" y="839.593" id="0:60544"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60545">
+                                    <SolidColor colorValue="FF6F7984" name="Color" id="0:60546"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="chin-rock-side" id="0:60547">
+                                <PointsPath isClosed="true" name="Path" id="0:60548">
+                                    <StraightVertex x="1336.483" y="724.831" id="0:60549"/>
+                                    <StraightVertex x="1373.856" y="780.822" id="0:60550"/>
+                                    <StraightVertex x="1355.873" y="847.941" id="0:60551"/>
+                                    <StraightVertex x="1274.305" y="844.407" id="0:60552"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60553">
+                                    <SolidColor colorValue="FFC9CFD7" name="Color" id="0:60554"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="chin-rock" id="0:60555">
+                                <PointsPath isClosed="true" name="Path" id="0:60556">
+                                    <StraightVertex x="1336.483" y="724.831" id="0:60557"/>
+                                    <StraightVertex x="1338.856" y="845.695" id="0:60558"/>
+                                    <StraightVertex x="1452.856" y="845.695" id="0:60559"/>
+                                    <StraightVertex x="1441.941" y="777.932" id="0:60560"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60561">
+                                    <SolidColor colorValue="FFD5D9DF" name="Color" id="0:60562"/>
+                                </Fill>
+                            </Shape>
                         </Node>
                         <!-- LINCOLN: his head and the rock he is attached to. To move or resize him in the editor, transform this group. Do not move the `lincoln` or `lincoln-block` nodes inside it. -->
-                        <Node x="1450.12" y="775.98" name="lincoln-group" id="0:1533">
+                        <Node x="1481.522" y="776.213" scaleX="1.0749" scaleY="1.0749" name="lincoln-group" id="0:1533">
                             <!-- Undoes the group's position, so everything inside keeps the coordinates it had. Leave this where it is. -->
                             <Node x="-1450.12" y="-775.98" name="lincoln-group-offset" id="0:1534">
                                 <Node x="1450.12" y="775.98" scaleX="1.12" scaleY="1.12" name="lincoln" id="0:510">
@@ -590,7 +737,7 @@
                                                         <StraightVertex x="7.71643" y="-55.32" id="0:1588"/>
                                                     </PointsPath>
                                                     <Fill name="Fill" id="0:1589">
-                                                        <SolidColor colorValue="FFFFFFFF" name="Color" id="0:1590"/>
+                                                        <SolidColor colorValue="FFF0F0F0" name="Color" id="0:1590"/>
                                                     </Fill>
                                                 </Shape>
                                                 <Shape x="1447.25" y="582" name="lincoln-nose-side" id="0:1591">
@@ -769,6 +916,18 @@
                                                 <SolidColor colorValue="FFC4CAD2" name="Color" id="0:1701"/>
                                             </Fill>
                                         </Shape>
+                                        <!-- Added 2026-12-01 from Mountain-v2.svg: a shade under his hair, on his forehead. -->
+                                        <Shape name="lincoln-hair-shade" id="0:60451">
+                                            <PointsPath isClosed="true" name="Path" id="0:60452">
+                                                <StraightVertex x="1405.001" y="430.02" id="0:60453"/>
+                                                <StraightVertex x="1570.39" y="430.02" id="0:60454"/>
+                                                <StraightVertex x="1570.39" y="396.414" id="0:60455"/>
+                                                <StraightVertex x="1443.415" y="396.414" id="0:60456"/>
+                                            </PointsPath>
+                                            <Fill name="Fill" id="0:60457">
+                                                <SolidColor colorValue="FFABB3BD" name="Color" id="0:60458"/>
+                                            </Fill>
+                                        </Shape>
                                         <Node name="Group" id="0:1702">
                                             <Shape x="1491" y="774.841" name="lincoln-beard-shade" id="0:1703">
                                                 <PointsPath isClosed="true" name="Path" id="0:1704">
@@ -842,7 +1001,7 @@
                                                 <StraightVertex x="-126.085" y="-146.694" id="0:1764"/>
                                             </PointsPath>
                                             <Fill name="Fill" id="0:1765">
-                                                <SolidColor colorValue="FFF4F5F7" name="Color" id="0:1766"/>
+                                                <SolidColor colorValue="FFE5E6E8" name="Color" id="0:1766"/>
                                             </Fill>
                                         </Shape>
                                         <Node name="lincoln-clip" id="0:407">
@@ -894,52 +1053,110 @@
                                     <DrawRules drawTargetId="0:983" name="Behind Roosevelt" id="0:982">
                                         <DrawTarget drawableId="0:984" placementValue="after" name="Behind rock-base" id="0:983"/>
                                     </DrawRules>
-                                    <Shape x="1766.89" y="438.045" name="rock-panel" id="0:1801">
-                                        <PointsPath isClosed="true" name="Path" id="0:1802">
-                                            <CubicDetachedVertex x="-85.3344" y="-79.6052" outRotation="-1.63217" outDistance="14.347" id="0:1803"/>
-                                            <CubicDetachedVertex x="-65.0543" y="-101.925" inRotation="3.10272" inDistance="14.4109" id="0:1804"/>
-                                            <CubicDetachedVertex x="-2.05432" y="-104.085" outRotation="-0.0333217" outDistance="14.408" id="0:1805"/>
-                                            <CubicDetachedVertex x="38.3856" y="-94.2452" inRotation="-2.63071" inDistance="14.3984" id="0:1806"/>
-                                            <CubicDetachedVertex x="40.3057" y="-93.1652" outRotation="0.510875" outDistance="14.3985" id="0:1807"/>
-                                            <CubicDetachedVertex x="64.4257" y="-61.7252" inRotation="-1.81848" inDistance="14.3582" id="0:1808"/>
-                                            <CubicDetachedVertex x="74.2656" y="-22.3652" outRotation="1.32311" outDistance="14.3582" id="0:1809"/>
-                                            <CubicDetachedVertex x="81.1056" y="20.1148" inRotation="-1.64289" inDistance="14.4375" id="0:1810"/>
-                                            <CubicDetachedVertex x="85.3055" y="78.5548" outRotation="1.4987" outDistance="14.4375" id="0:1811"/>
-                                            <CubicDetachedVertex x="65.2655" y="100.755" inRotation="-0.0277723" inDistance="14.4056" id="0:1812"/>
-                                            <CubicDetachedVertex x="-55.8145" y="104.115" outRotation="3.11382" outDistance="14.4056" id="0:1813"/>
-                                            <CubicDetachedVertex x="-78.1344" y="83.1148" inRotation="1.53748" inDistance="14.408" id="0:1814"/>
-                                            <CubicDetachedVertex x="-81.2544" y="-7.4852" outRotation="-1.60967" outDistance="14.4109" id="0:1815"/>
-                                            <CubicDetachedVertex x="-83.4144" y="-50.6852" inRotation="1.50976" inDistance="14.4269" id="0:1816"/>
-                                            <StraightVertex x="-85.3345" y="-79.6052" id="0:1817"/>
-                                        </PointsPath>
-                                        <Fill name="Fill" id="0:1818">
-                                            <SolidColor colorValue="FFBFC5CD" name="Color" id="0:1819"/>
-                                        </Fill>
-                                    </Shape>
+                                        <!-- Added 2026-12-01 from Mountain-v2.svg: facets on Lincoln's rock and the rocks to its right. They replace rock-panel. -->
+                                        <Shape name="lincoln-rock-right-face" id="0:60390">
+                                            <PointsPath isClosed="true" name="Path" id="0:60391">
+                                                <StraightVertex x="1703.621" y="600.959" id="0:60392"/>
+                                                <CubicDetachedVertex x="1717.489" y="552.592" inRotation="1.491" inDistance="16.066" outRotation="-1.677" outDistance="23.135" id="0:60393"/>
+                                                <StraightVertex x="1666.805" y="436.239" id="0:60394"/>
+                                                <StraightVertex x="1655.958" y="428.397" id="0:60395"/>
+                                                <StraightVertex x="1599.495" y="366.754" id="0:60396"/>
+                                                <CubicDetachedVertex x="1624.105" y="645.307" inRotation="-1.62" inDistance="6.625" outRotation="1.521" outDistance="3.362" id="0:60397"/>
+                                                <CubicDetachedVertex x="1640.309" y="661.99" inRotation="-2.478" inDistance="10.07" outRotation="0.663" outDistance="11.074" id="0:60398"/>
+                                                <CubicDetachedVertex x="1667.031" y="657.872" inRotation="2.216" inDistance="11.532" id="0:60399"/>
+                                                <StraightVertex x="1703.607" y="600.966" id="0:60400"/>
+                                            </PointsPath>
+                                            <Fill name="Fill" id="0:60401">
+                                                <SolidColor colorValue="FFAEB4BA" name="Color" id="0:60402"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="lincoln-rock-right-top" id="0:60403">
+                                            <PointsPath isClosed="true" name="Path" id="0:60404">
+                                                <CubicDetachedVertex x="1656.169" y="434.106" outRotation="0.17" outDistance="4.578" id="0:60405"/>
+                                                <StraightVertex x="1724.838" y="448.276" id="0:60406"/>
+                                                <StraightVertex x="1783.722" y="445.355" id="0:60407"/>
+                                                <CubicDetachedVertex x="1813.801" y="362.579" outRotation="-2.267" outDistance="44.401" id="0:60408"/>
+                                                <StraightVertex x="1741.542" y="328.072" id="0:60409"/>
+                                                <CubicDetachedVertex x="1625.611" y="334.302" inRotation="-0.05" inDistance="50.612" outRotation="3.092" outDistance="16.697" id="0:60410"/>
+                                                <CubicDetachedVertex x="1599.509" y="366.747" inRotation="-1.809" inDistance="22.733" outRotation="0.905" outDistance="7.4" id="0:60411"/>
+                                                <CubicDetachedVertex x="1656.176" y="434.099" inRotation="-2.973" inDistance="4.356" id="0:60412"/>
+                                            </PointsPath>
+                                            <Fill name="Fill" id="0:60413">
+                                                <SolidColor colorValue="FF9A9FA5" name="Color" id="0:60414"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="lincoln-rock-right-edge" id="0:60415">
+                                            <PointsPath isClosed="true" name="Path" id="0:60416">
+                                                <StraightVertex x="1813.794" y="362.579" id="0:60417"/>
+                                                <StraightVertex x="1783.715" y="445.355" id="0:60418"/>
+                                                <CubicDetachedVertex x="1855.136" y="480.882" outRotation="-1.798" outDistance="28.696" id="0:60419"/>
+                                                <CubicDetachedVertex x="1830.583" y="392.63" inRotation="1.236" inDistance="29.377" outRotation="-1.906" outDistance="12.888" id="0:60420"/>
+                                                <CubicDetachedVertex x="1813.787" y="362.579" inRotation="0.874" inDistance="10.444" id="0:60421"/>
+                                            </PointsPath>
+                                            <Fill name="Fill" id="0:60422">
+                                                <SolidColor colorValue="FFBFC5CD" name="Color" id="0:60423"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="lincoln-rock-right-side" id="0:60424">
+                                            <PointsPath isClosed="true" name="Path" id="0:60425">
+                                                <StraightVertex x="1665.003" y="432.008" id="0:60426"/>
+                                                <StraightVertex x="1691.316" y="493.708" id="0:60427"/>
+                                                <StraightVertex x="1751.348" y="513.946" id="0:60428"/>
+                                                <StraightVertex x="1855.34" y="482.924" id="0:60429"/>
+                                                <StraightVertex x="1784.081" y="440.695" id="0:60430"/>
+                                                <StraightVertex x="1724.838" y="448.276" id="0:60431"/>
+                                            </PointsPath>
+                                            <Fill name="Fill" id="0:60432">
+                                                <SolidColor colorValue="FF80878E" name="Color" id="0:60433"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="lincoln-rock-right-shade" id="0:60434">
+                                            <PointsPath isClosed="true" name="Path" id="0:60435">
+                                                <StraightVertex x="1717.545" y="553.754" id="0:60436"/>
+                                                <StraightVertex x="1828.795" y="660.097" id="0:60437"/>
+                                                <StraightVertex x="1652.558" y="667.277" id="0:60438"/>
+                                            </PointsPath>
+                                            <Fill name="Fill" id="0:60439">
+                                                <SolidColor colorValue="FF6E7A88" name="Color" id="0:60440"/>
+                                            </Fill>
+                                        </Shape>
+                                        <Shape name="lincoln-rock-face" id="0:60441">
+                                            <PointsPath isClosed="true" name="Path" id="0:60442">
+                                                <StraightVertex x="1643.371" y="335.069" id="0:60443"/>
+                                                <CubicDetachedVertex x="1564.981" y="331.712" outRotation="2.647" outDistance="20.246" id="0:60444"/>
+                                                <StraightVertex x="1524.463" y="354.625" id="0:60445"/>
+                                                <StraightVertex x="1603.67" y="730.35" id="0:60446"/>
+                                                <StraightVertex x="1670.395" y="691.267" id="0:60447"/>
+                                                <CubicDetachedVertex x="1643.364" y="335.069" inRotation="1.174" inDistance="66.55" id="0:60448"/>
+                                            </PointsPath>
+                                            <Fill name="Fill" id="0:60449">
+                                                <SolidColor colorValue="FFAEB4BA" name="Color" id="0:60450"/>
+                                            </Fill>
+                                        </Shape>
                                         <Shape x="1038.72" y="520.5" name="lincoln-rock" id="0:1820">
-                                        <PointsPath isClosed="true" name="Path" id="0:1821">
-                                            <CubicDetachedVertex x="332.28" y="-52.74" outRotation="-1.5708" outDistance="20.8" id="0:1822"/>
-                                            <CubicDetachedVertex x="356.76" y="-103.26" inRotation="2.47346" inDistance="20.7902" id="0:1823"/>
-                                            <CubicDetachedVertex x="441.72" y="-170.7" outRotation="-0.670522" outDistance="20.7276" id="0:1824"/>
-                                            <CubicDetachedVertex x="497.28" y="-190.02" inRotation="3.14159" inDistance="20.8" id="0:1825"/>
-                                            <CubicDetachedVertex x="723.96" y="-190.02" outRotation="0" outDistance="15.84" id="0:1826"/>
-                                            <CubicDetachedVertex x="768.48" y="-178.5" inRotation="-2.63498" inDistance="15.828" id="0:1827"/>
-                                            <CubicDetachedVertex x="768.48" y="-178.5" outRotation="0.506608" outDistance="15.828" id="0:1828"/>
-                                            <CubicDetachedVertex x="794.88" y="-143.94" inRotation="-1.81087" inDistance="15.8135" id="0:1829"/>
-                                            <CubicDetachedVertex x="802.08" y="-114.18" outRotation="1.32956" outDistance="20.7612" id="0:1830"/>
-                                            <CubicDetachedVertex x="813.48" y="-52.98" inRotation="-1.69801" inDistance="20.8082" id="0:1831"/>
-                                            <CubicDetachedVertex x="817.44" y="-22.5" outRotation="1.43977" outDistance="20.8184" id="0:1832"/>
-                                            <CubicDetachedVertex x="826.68" y="39.1801" inRotation="-1.73721" inDistance="20.7669" id="0:1833"/>
-                                            <CubicDetachedVertex x="830.28" y="60.78" outRotation="1.40818" outDistance="20.7538" id="0:1834"/>
-                                            <CubicDetachedVertex x="841.68" y="122.1" inRotation="-1.77572" inDistance="20.836" id="0:1835"/>
-                                            <CubicDetachedVertex x="864" y="230.34" outRotation="1.36831" outDistance="12.332" id="0:1836"/>
-                                            <CubicDetachedVertex x="867.72" y="266.94" inRotation="-1.5708" inDistance="12.3199" id="0:1837"/>
-                                            <CubicDetachedVertex x="867.72" y="266.94" outRotation="1.5708" outDistance="12.24" id="0:1838"/>
-                                            <CubicDetachedVertex x="849.24" y="285.3" inRotation="0" inDistance="12.3199" id="0:1839"/>
-                                            <CubicDetachedVertex x="363.48" y="285.3" outRotation="3.14159" outDistance="20.8" id="0:1840"/>
-                                            <CubicDetachedVertex x="332.28" y="254.1" inRotation="1.5708" inDistance="20.8" id="0:1841"/>
-                                            <StraightVertex x="332.28" y="-52.74" id="0:1842"/>
-                                        </PointsPath>
+                                            <PointsPath isClosed="true" name="Path" id="0:1821">
+                                                <StraightVertex x="793.989" y="-134.698" id="0:60563"/>
+                                                <CubicDetachedVertex x="801.19" y="-104.943" outRotation="1.329" outDistance="20.762" id="0:60564"/>
+                                                <CubicDetachedVertex x="813.558" y="-52.985" inRotation="-1.698" inDistance="20.814" id="0:60565"/>
+                                                <CubicDetachedVertex x="817.521" y="-22.512" outRotation="1.44" outDistance="20.818" id="0:60566"/>
+                                                <CubicDetachedVertex x="826.764" y="39.167" inRotation="-1.737" inDistance="20.765" id="0:60567"/>
+                                                <CubicDetachedVertex x="830.361" y="60.77" outRotation="1.408" outDistance="20.751" id="0:60568"/>
+                                                <CubicDetachedVertex x="841.757" y="122.09" inRotation="-1.775" inDistance="20.834" id="0:60569"/>
+                                                <CubicDetachedVertex x="864.079" y="230.327" outRotation="1.368" outDistance="12.331" id="0:60570"/>
+                                                <CubicDetachedVertex x="867.803" y="266.932" inRotation="-1.571" inDistance="12.326" id="0:60571"/>
+                                                <CubicDetachedVertex x="867.803" y="266.932" outRotation="1.571" outDistance="12.241" id="0:60572"/>
+                                                <CubicDetachedVertex x="849.325" y="285.29" inRotation="0" inDistance="12.319" id="0:60573"/>
+                                                <CubicDetachedVertex x="387.08" y="250.889" outRotation="3.142" outDistance="20.801" id="0:60574"/>
+                                                <CubicDetachedVertex x="355.874" y="219.683" inRotation="1.571" inDistance="20.801" id="0:60575"/>
+                                                <StraightVertex x="332.377" y="-52.746" id="0:60576"/>
+                                                <CubicDetachedVertex x="332.363" y="-52.746" outRotation="-1.571" outDistance="20.801" id="0:60577"/>
+                                                <CubicDetachedVertex x="356.839" y="-103.267" inRotation="2.473" inDistance="20.789" id="0:60578"/>
+                                                <CubicDetachedVertex x="441.796" y="-170.711" outRotation="-0.671" outDistance="20.729" id="0:60579"/>
+                                                <CubicDetachedVertex x="497.358" y="-190.027" inRotation="3.142" inDistance="20.801" id="0:60580"/>
+                                                <CubicDetachedVertex x="712.593" y="-180.82" outRotation="0" outDistance="15.839" id="0:60581"/>
+                                                <CubicDetachedVertex x="767.584" y="-169.261" inRotation="-2.635" inDistance="15.827" id="0:60582"/>
+                                                <CubicDetachedVertex x="793.981" y="-134.698" inRotation="-1.808" inDistance="6.28" id="0:60583"/>
+                                            </PointsPath>
                                         <Fill name="Fill" id="0:1843">
                                             <SolidColor colorValue="FFD5D9DF" name="Color" id="0:1844"/>
                                         </Fill>
@@ -948,7 +1165,7 @@
                             </Node>
                         </Node>
                         <!-- JEFFERSON. To move or resize him in the editor, transform this group. Do not move the `jefferson` node inside it: his animations key its position. -->
-                        <Node x="874.2" y="572.56" name="jefferson-group" id="0:1845">
+                        <Node x="868.469" y="590.331" scaleX="1.0485" scaleY="1.0485" name="jefferson-group" id="0:1845">
                             <!-- Undoes the group's position, so everything inside keeps the coordinates it had. Leave this where it is. -->
                             <Node x="-874.2" y="-572.56" name="jefferson-group-offset" id="0:1846">
                                 <!-- A point that moves and resizes with this group but not with his animation. Jefferson's shadow on Roosevelt and on the rock between them, and the shadow under Jefferson's jaw, hold on to this. -->
@@ -1196,10 +1413,11 @@
                                         <!-- Washington's shadow, falling on Jefferson's face. It sits here, above the face and below the lock of hair, so it darkens the face only. The constraint pins it to Washington's anchor, so it moves and resizes with Washington's group and does not move with Jefferson: the shaded strip down the left of his face widens when he moves left and narrows when he moves right. Its points are in the anchor's space. -->
                                         <Shape opacity="0.5" blendModeValue="multiply" name="washington-shadow-on-jefferson" id="0:971">
                                             <PointsPath isClosed="true" name="Path" id="0:1977">
-                                                <StraightVertex x="694.9" y="178" id="0:1978"/>
-                                                <StraightVertex x="789.8" y="178" id="0:1979"/>
-                                                <StraightVertex x="778" y="618.6" id="0:1980"/>
-                                                <StraightVertex x="694.9" y="618.6" id="0:1981"/>
+                                                <StraightVertex x="687.645" y="187.229" id="0:60596"/>
+                                                <StraightVertex x="778.026" y="187.229" id="0:60597"/>
+                                                <StraightVertex x="766.787" y="606.87" id="0:60598"/>
+                                                <StraightVertex x="687.637" y="606.87" id="0:60599"/>
+                                                <StraightVertex x="687.637" y="187.229" id="0:60600"/>
                                             </PointsPath>
                                             <Fill name="Fill" id="0:1982">
                                                 <SolidColor colorValue="FF9AA4B2" name="Color" id="0:1983"/>
@@ -1282,61 +1500,50 @@
                             </Fill>
                             <TransformConstraint targetId="0:974" name="Follow Washington" id="0:2037"/>
                         </Shape>
-                        <!-- HIDDEN (opacity 0 on the node below): Jefferson's shadow on Roosevelt is used in its place. Tried together on 2026-11-28; the rock covered the shadow and Roosevelt's sideburn. A two-tone rock standing between Jefferson and Roosevelt. It is part of the mountain and does not move. It draws in front of Roosevelt and behind Jefferson and the front rocks, and covers the edge of Roosevelt's hair that Jefferson's shorter hair exposed. It slopes down from a peak against Jefferson and turns out into a base that runs under the left of Roosevelt's jaw, like a capital L. A lighter facet sits in front of the darker main shape. -->
-                        <Node opacity="0" name="static-mid" id="0:2038">
+                        <!-- The rock between Jefferson and Roosevelt. Hidden on 2026-11-28, then redrawn by Kyle and shown again on 2026-12-01 (Mountain-v2.svg): a side, a lighter facet and a light top. It is part of the mountain and does not move. It draws in front of Roosevelt and behind Jefferson and the front rocks. Jefferson's shadows on Roosevelt and on the rock behind are still there as well. -->
+                        <Node name="static-mid" id="0:2038">
                             <!-- The ground in front of the rock: the same light colour as the base rock below, lapping over the bottom of the rock so it sits in the ground instead of ending on a hard line. -->
                             <Shape name="mid-rock-ground" id="0:970">
                                 <PointsPath isClosed="true" name="Path" id="0:2039">
-                                    <StraightVertex x="1000" y="772" id="0:2040"/>
-                                    <StraightVertex x="1040" y="764" radius="14" id="0:2041"/>
-                                    <StraightVertex x="1100" y="768" radius="16" id="0:2042"/>
-                                    <StraightVertex x="1150" y="762" radius="14" id="0:2043"/>
-                                    <StraightVertex x="1200" y="768" radius="10" id="0:2044"/>
-                                    <StraightVertex x="1216" y="774" id="0:2045"/>
-                                    <StraightVertex x="1218" y="786" id="0:2046"/>
-                                    <StraightVertex x="1000" y="786" id="0:2047"/>
+                                    <StraightVertex x="789.907" y="633.339" id="0:60245"/>
+                                    <StraightVertex x="978.263" y="655.602" id="0:60246"/>
+                                    <StraightVertex x="1011.195" y="640.415" id="0:60247"/>
+                                    <StraightVertex x="994.051" y="626.822" id="0:60248"/>
+                                    <StraightVertex x="793.39" y="606.22" id="0:60249"/>
                                 </PointsPath>
                                 <Fill name="Fill" id="0:2048">
-                                    <SolidColor colorValue="FFE6E9EC" name="Color" id="0:2049"/>
+                                    <SolidColor colorValue="FFEDEFF3" name="Color" id="0:2049"/>
                                 </Fill>
                             </Shape>
                             <Shape name="mid-rock-facet" id="0:969">
                                 <PointsPath isClosed="true" name="Path" id="0:2050">
-                                    <StraightVertex x="968" y="560" id="0:2051"/>
-                                    <StraightVertex x="980" y="552" radius="6" id="0:2052"/>
-                                    <StraightVertex x="994" y="606" radius="10" id="0:2053"/>
-                                    <StraightVertex x="1002" y="640" radius="8" id="0:2054"/>
-                                    <StraightVertex x="1028" y="716" radius="18" id="0:2055"/>
-                                    <StraightVertex x="1076" y="734" radius="14" id="0:2056"/>
-                                    <StraightVertex x="1130" y="758" radius="8" id="0:2057"/>
-                                    <StraightVertex x="1150" y="776" id="0:2058"/>
-                                    <StraightVertex x="968" y="776" id="0:2059"/>
+                                    <StraightVertex x="799.542" y="632.822" id="0:60250"/>
+                                    <StraightVertex x="976.983" y="655.644" id="0:60251"/>
+                                    <CubicDetachedVertex x="974.822" y="688.483" inRotation="-1.603" inDistance="7.063" outRotation="1.538" outDistance="7.063" id="0:60252"/>
+                                    <StraightVertex x="966.28" y="843.627" id="0:60253"/>
+                                    <StraightVertex x="823.644" y="844.331" id="0:60254"/>
                                 </PointsPath>
                                 <Fill name="Fill" id="0:2060">
-                                    <SolidColor colorValue="FFBAC1CB" name="Color" id="0:2061"/>
+                                    <SolidColor colorValue="FFB7C0C8" name="Color" id="0:2061"/>
                                 </Fill>
                             </Shape>
                             <Shape name="mid-rock" id="0:968">
                                 <PointsPath isClosed="true" name="Path" id="0:2062">
-                                    <StraightVertex x="968" y="400" id="0:2063"/>
-                                    <StraightVertex x="984" y="392" radius="8" id="0:2064"/>
-                                    <StraightVertex x="1004" y="430" radius="12" id="0:2065"/>
-                                    <StraightVertex x="1020" y="480" radius="14" id="0:2066"/>
-                                    <StraightVertex x="1022" y="560" radius="16" id="0:2067"/>
-                                    <StraightVertex x="1034" y="680" radius="24" id="0:2068"/>
-                                    <StraightVertex x="1060" y="714" radius="20" id="0:2069"/>
-                                    <StraightVertex x="1110" y="736" radius="20" id="0:2070"/>
-                                    <StraightVertex x="1160" y="758" radius="10" id="0:2071"/>
-                                    <StraightVertex x="1200" y="776" id="0:2072"/>
-                                    <StraightVertex x="968" y="776" id="0:2073"/>
+                                    <StraightVertex x="976.864" y="655.627" id="0:60255"/>
+                                    <StraightVertex x="968.966" y="786.992" id="0:60256"/>
+                                    <StraightVertex x="976.864" y="843.288" id="0:60257"/>
+                                    <StraightVertex x="1070.271" y="840.305" id="0:60258"/>
+                                    <StraightVertex x="1086.619" y="808.941" id="0:60259"/>
+                                    <StraightVertex x="1068.831" y="754.881" id="0:60260"/>
+                                    <StraightVertex x="1011.195" y="640.415" id="0:60261"/>
                                 </PointsPath>
                                 <Fill name="Fill" id="0:2074">
-                                    <SolidColor colorValue="FFA7B0BB" name="Color" id="0:2075"/>
+                                    <SolidColor colorValue="FFA0A9B2" name="Color" id="0:2075"/>
                                 </Fill>
                             </Shape>
                         </Node>
                         <!-- ROOSEVELT. To move or resize him in the editor, transform this group. Do not move the `roosevelt` node inside it: his animations key its position. -->
-                        <Node x="1125.08" y="742.48" name="roosevelt-group" id="0:2076">
+                        <Node x="1131.507" y="768.511" scaleX="1.0486" scaleY="1.0486" name="roosevelt-group" id="0:2076">
                             <!-- Undoes the group's position, so everything inside keeps the coordinates it had. Leave this where it is. -->
                             <Node x="-1125.08" y="-742.48" name="roosevelt-group-offset" id="0:2077">
                                 <!-- A point that moves and resizes with this group but not with his animation. The shadow under Roosevelt's jaw holds on to this. -->
@@ -1683,7 +1890,7 @@
                                                 <StraightVertex x="1008" y="548" id="0:2239"/>
                                             </PointsPath>
                                             <Fill name="Fill" id="0:2240">
-                                                <SolidColor colorValue="FF89929F" name="Color" id="0:2241"/>
+                                                <SolidColor colorValue="FF7A8491" name="Color" id="0:2241"/>
                                             </Fill>
                                         </Shape>
                                         <!-- Jefferson's shadow, falling on Roosevelt's face. Built like Washington's shadow on Jefferson: above the face and below the hair, multiplied, clipped to the face, and pinned to Jefferson's anchor: it moves and resizes with Jefferson's group, and does not move with Roosevelt. Its points are in the anchor's space. -->
@@ -1826,54 +2033,139 @@
                                  and move as the `lincoln` head node: 12% larger about (1640, 806), 15 left. -->
                             <Shape x="1125" y="588" name="rock-dark" id="0:2339">
                                 <PointsPath isClosed="true" name="Path" id="0:2340">
-                                    <CubicDetachedVertex x="-162" y="-152.4" outRotation="-1.5708" outDistance="6.39999" id="0:2341"/>
-                                    <CubicDetachedVertex x="-152.4" y="-162" inRotation="3.14159" inDistance="6.39996" id="0:2342"/>
-                                    <CubicDetachedVertex x="272.4" y="-162" outRotation="0" outDistance="6.40002" id="0:2343"/>
-                                    <CubicDetachedVertex x="282" y="-152.4" inRotation="-1.5708" inDistance="6.39999" id="0:2344"/>
-                                    <CubicDetachedVertex x="282" y="266.4" outRotation="1.5708" outDistance="6.40002" id="0:2345"/>
-                                    <CubicDetachedVertex x="272.4" y="276" inRotation="0" inDistance="6.40002" id="0:2346"/>
-                                    <CubicDetachedVertex x="-152.4" y="276" outRotation="3.14159" outDistance="6.40002" id="0:2347"/>
-                                    <CubicDetachedVertex x="-162" y="266.4" inRotation="1.5708" inDistance="6.39996" id="0:2348"/>
+                                    <CubicDetachedVertex x="-282" y="-252" outRotation="-1.571" outDistance="16" id="0:60168"/>
+                                    <CubicDetachedVertex x="-258" y="-276" inRotation="3.142" inDistance="16" id="0:60169"/>
+                                    <CubicDetachedVertex x="-138" y="-276" outRotation="0" outDistance="16" id="0:60170"/>
+                                    <CubicDetachedVertex x="-114" y="-252" inRotation="-1.571" inDistance="16" id="0:60171"/>
+                                    <CubicDetachedVertex x="-114" y="12" outRotation="1.571" outDistance="16" id="0:60172"/>
+                                    <CubicDetachedVertex x="-138" y="36" inRotation="0" inDistance="16" id="0:60173"/>
+                                    <CubicDetachedVertex x="-258" y="36" outRotation="3.142" outDistance="16" id="0:60174"/>
+                                    <CubicDetachedVertex x="-282" y="12" inRotation="1.571" inDistance="16" id="0:60175"/>
+                                    <StraightVertex x="-282" y="-252" id="0:60176"/>
                                 </PointsPath>
-                                <PointsPath isClosed="true" name="Path" id="0:2349">
-                                    <CubicDetachedVertex x="-282" y="-252" outRotation="-1.5708" outDistance="16" id="0:2350"/>
-                                    <CubicDetachedVertex x="-258" y="-276" inRotation="3.14159" inDistance="16" id="0:2351"/>
-                                    <CubicDetachedVertex x="-138" y="-276" outRotation="0" outDistance="16" id="0:2352"/>
-                                    <CubicDetachedVertex x="-114" y="-252" inRotation="-1.5708" inDistance="16" id="0:2353"/>
-                                    <CubicDetachedVertex x="-114" y="12" outRotation="1.5708" outDistance="16" id="0:2354"/>
-                                    <CubicDetachedVertex x="-138" y="36" inRotation="0" inDistance="16" id="0:2355"/>
-                                    <CubicDetachedVertex x="-258" y="36" outRotation="3.14159" outDistance="16" id="0:2356"/>
-                                    <CubicDetachedVertex x="-282" y="12" inRotation="1.5708" inDistance="16" id="0:2357"/>
-                                </PointsPath>
-                                <PointsPath isClosed="true" name="Path" id="0:2358">
-                                    <CubicDetachedVertex x="-70.92" y="109.8" outRotation="-1.70008" outDistance="8.06732" id="0:2359"/>
-                                    <CubicDetachedVertex x="-60.4801" y="97.8" inRotation="3.14159" inDistance="8" id="0:2360"/>
-                                    <CubicDetachedVertex x="74.2799" y="97.8" outRotation="0" outDistance="8" id="0:2361"/>
-                                    <CubicDetachedVertex x="87.1199" y="109.8" inRotation="-1.64067" inDistance="8.01957" id="0:2362"/>
-                                    <CubicDetachedVertex x="92.8799" y="191.16" outRotation="1.5002" outDistance="7.93976" id="0:2363"/>
-                                    <CubicDetachedVertex x="81.7198" y="203.04" inRotation="0" inDistance="8" id="0:2364"/>
-                                    <CubicDetachedVertex x="-46.5602" y="203.04" outRotation="3.14159" outDistance="8" id="0:2365"/>
-                                    <CubicDetachedVertex x="-60.2402" y="191.16" inRotation="1.43031" inDistance="7.99878" id="0:2366"/>
-                                    <StraightVertex x="-70.9203" y="109.8" id="0:2367"/>
+                                <PointsPath isClosed="true" name="Path" id="0:60177">
+                                    <CubicDetachedVertex x="-70.924" y="109.797" outRotation="-1.7" outDistance="8.068" id="0:60178"/>
+                                    <CubicDetachedVertex x="-60.483" y="97.797" inRotation="3.142" inDistance="8" id="0:60179"/>
+                                    <CubicDetachedVertex x="74.28" y="97.797" outRotation="0" outDistance="8" id="0:60180"/>
+                                    <CubicDetachedVertex x="87.119" y="109.797" inRotation="-1.641" inDistance="8.02" id="0:60181"/>
+                                    <CubicDetachedVertex x="92.881" y="191.153" outRotation="1.5" outDistance="7.943" id="0:60182"/>
+                                    <CubicDetachedVertex x="81.72" y="203.034" inRotation="0" inDistance="8" id="0:60183"/>
+                                    <CubicDetachedVertex x="-46.559" y="203.034" outRotation="3.142" outDistance="8" id="0:60184"/>
+                                    <CubicDetachedVertex x="-60.237" y="191.153" inRotation="1.431" inDistance="8.002" id="0:60185"/>
+                                    <StraightVertex x="-70.915" y="109.797" id="0:60186"/>
                                 </PointsPath>
                                 <Fill name="Fill" id="0:2368">
                                     <SolidColor colorValue="FFA3ABB6" name="Color" id="0:2369"/>
                                 </Fill>
                             </Shape>
+                            <!-- Added 2026-12-01 from Mountain-v2.svg: the rock between Roosevelt and Lincoln (roosevelt-rock) and a crag behind Washington's hair (left-crag). -->
+                            <Shape name="roosevelt-rock-top" id="0:60300">
+                                <PointsPath isClosed="true" name="Path" id="0:60301">
+                                    <StraightVertex x="1263.051" y="420.907" id="0:60302"/>
+                                    <StraightVertex x="1309.72" y="424.356" id="0:60303"/>
+                                    <StraightVertex x="1330.932" y="424.356" id="0:60304"/>
+                                    <StraightVertex x="1309.508" y="417.746" id="0:60305"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60306">
+                                    <SolidColor colorValue="FFACB3BD" name="Color" id="0:60307"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="roosevelt-rock-side-top" id="0:60308">
+                                <PointsPath isClosed="true" name="Path" id="0:60309">
+                                    <StraightVertex x="1311.068" y="529.754" id="0:60310"/>
+                                    <StraightVertex x="1320.678" y="526.508" id="0:60311"/>
+                                    <CubicDetachedVertex x="1332.186" y="499.263" inRotation="1.571" inDistance="2.695" outRotation="-1.571" outDistance="2.695" id="0:60312"/>
+                                    <StraightVertex x="1357.644" y="418.398" id="0:60313"/>
+                                    <StraightVertex x="1309.729" y="424.347" id="0:60314"/>
+                                    <StraightVertex x="1311.076" y="529.754" id="0:60315"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60316">
+                                    <SolidColor colorValue="FF6F7984" name="Color" id="0:60317"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="roosevelt-rock-crack" id="0:60318">
+                                <PointsPath isClosed="true" name="Path" id="0:60319">
+                                    <StraightVertex x="1227.729" y="540.636" id="0:60320"/>
+                                    <StraightVertex x="1227.729" y="544.907" id="0:60321"/>
+                                    <StraightVertex x="1267.339" y="544.907" id="0:60322"/>
+                                    <CubicDetachedVertex x="1288.534" y="546.39" inRotation="2.372" inDistance="3.872" outRotation="-0.77" outDistance="3.872" id="0:60323"/>
+                                    <StraightVertex x="1311.076" y="529.763" id="0:60324"/>
+                                    <CubicDetachedVertex x="1278.686" y="535.263" inRotation="-0.437" inDistance="2.123" outRotation="2.705" outDistance="2.123" id="0:60325"/>
+                                    <StraightVertex x="1227.729" y="540.644" id="0:60326"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60327">
+                                    <SolidColor colorValue="FF47525E" name="Color" id="0:60328"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="roosevelt-rock-side" id="0:60329">
+                                <PointsPath isClosed="true" name="Path" id="0:60330">
+                                    <StraightVertex x="1316.703" y="799.331" id="0:60331"/>
+                                    <CubicDetachedVertex x="1316.703" y="688.195" inRotation="1.737" inDistance="11.626" outRotation="-1.405" outDistance="11.626" id="0:60332"/>
+                                    <CubicDetachedVertex x="1320.22" y="560" inRotation="1.706" inDistance="4.764" outRotation="-1.435" outDistance="4.764" id="0:60333"/>
+                                    <StraightVertex x="1320.22" y="523.559" id="0:60334"/>
+                                    <StraightVertex x="1353.831" y="420.5" id="0:60335"/>
+                                    <StraightVertex x="1394.076" y="796.186" id="0:60336"/>
+                                    <StraightVertex x="1316.703" y="799.339" id="0:60337"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60338">
+                                    <SolidColor colorValue="FF6F7984" name="Color" id="0:60339"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="roosevelt-rock" id="0:60340">
+                                <PointsPath isClosed="true" name="Path" id="0:60341">
+                                    <StraightVertex x="1071.542" y="800.229" id="0:60342"/>
+                                    <StraightVertex x="1354.788" y="775.932" id="0:60343"/>
+                                    <StraightVertex x="1354.788" y="413.551" id="0:60344"/>
+                                    <CubicDetachedVertex x="1256.517" y="420.636" inRotation="0.068" inDistance="29.933" outRotation="-3.074" outDistance="29.933" id="0:60345"/>
+                                    <StraightVertex x="1043.602" y="413.551" id="0:60346"/>
+                                    <StraightVertex x="1071.542" y="800.22" id="0:60347"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60348">
+                                    <SolidColor colorValue="FFA3ABB6" name="Color" id="0:60349"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="left-crag-shade" id="0:60350">
+                                <PointsPath isClosed="true" name="Path" id="0:60351">
+                                    <StraightVertex x="435.331" y="340.432" id="0:60352"/>
+                                    <StraightVertex x="357.492" y="340.432" id="0:60353"/>
+                                    <StraightVertex x="333.669" y="402.737" id="0:60354"/>
+                                    <CubicDetachedVertex x="330.534" y="436.644" inRotation="-1.478" inDistance="15.09" id="0:60355"/>
+                                    <StraightVertex x="422.356" y="497.636" id="0:60356"/>
+                                    <StraightVertex x="435.331" y="340.441" id="0:60357"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60358">
+                                    <SolidColor colorValue="FF80878E" name="Color" id="0:60359"/>
+                                </Fill>
+                            </Shape>
+                            <Shape name="left-crag" id="0:60360">
+                                <PointsPath isClosed="true" name="Path" id="0:60361">
+                                    <CubicDetachedVertex x="319.534" y="572.72" outRotation="-1.571" outDistance="1.288" id="0:60362"/>
+                                    <CubicDetachedVertex x="331.525" y="496.932" inRotation="1.571" inDistance="7.28" outRotation="-1.571" outDistance="7.28" id="0:60363"/>
+                                    <CubicDetachedVertex x="328.958" y="453.254" inRotation="1.67" inDistance="8.61" outRotation="-1.471" outDistance="8.61" id="0:60364"/>
+                                    <StraightVertex x="333.669" y="402.729" id="0:60365"/>
+                                    <StraightVertex x="361.5" y="329.941" id="0:60366"/>
+                                    <StraightVertex x="437.72" y="311.525" id="0:60367"/>
+                                    <StraightVertex x="415.458" y="581.288" id="0:60368"/>
+                                    <StraightVertex x="319.542" y="572.72" id="0:60369"/>
+                                </PointsPath>
+                                <Fill name="Fill" id="0:60370">
+                                    <SolidColor colorValue="FFA1A9B3" name="Color" id="0:60371"/>
+                                </Fill>
+                            </Shape>
                             <Shape x="1038.72" y="520.5" name="rock-mid" id="0:2370">
                                 <PointsPath isClosed="true" name="Path" id="0:2371">
-                                    <CubicDetachedVertex x="-826.92" y="271.5" outRotation="3.14159" outDistance="27.2" id="0:2372"/>
-                                    <CubicDetachedVertex x="-867.72" y="230.7" inRotation="1.5708" inDistance="27.2" id="0:2373"/>
-                                    <CubicDetachedVertex x="-867.72" y="-107.7" outRotation="-1.5708" outDistance="27.2" id="0:2374"/>
-                                    <CubicDetachedVertex x="-851.28" y="-185.82" inRotation="1.98573" inDistance="27.1871" id="0:2375"/>
-                                    <CubicDetachedVertex x="-840.96" y="-209.58" outRotation="-1.15586" outDistance="27.1871" id="0:2376"/>
-                                    <CubicDetachedVertex x="-786.36" y="-261.42" inRotation="2.77801" inDistance="27.2194" id="0:2377"/>
-                                    <CubicDetachedVertex x="-761.88" y="-270.78" outRotation="-0.363587" outDistance="27.2194" id="0:2378"/>
-                                    <CubicDetachedVertex x="-682.92" y="-285.3" inRotation="3.14159" inDistance="27.2" id="0:2379"/>
-                                    <CubicDetachedVertex x="-212.52" y="-285.3" outRotation="0" outDistance="27.2" id="0:2380"/>
-                                    <CubicDetachedVertex x="-171.72" y="-244.5" inRotation="-1.5708" inDistance="27.2" id="0:2381"/>
-                                    <CubicDetachedVertex x="-171.72" y="230.7" outRotation="1.5708" outDistance="27.2" id="0:2382"/>
-                                    <CubicDetachedVertex x="-212.52" y="271.5" inRotation="0" inDistance="27.2" id="0:2383"/>
+                                    <CubicDetachedVertex x="-826.923" y="271.5" outRotation="3.142" outDistance="27.203" id="0:60584"/>
+                                    <CubicDetachedVertex x="-867.72" y="230.703" inRotation="1.571" inDistance="27.195" id="0:60585"/>
+                                    <CubicDetachedVertex x="-867.72" y="-107.695" outRotation="-1.571" outDistance="27.203" id="0:60586"/>
+                                    <CubicDetachedVertex x="-851.279" y="-185.814" inRotation="1.986" inDistance="27.187" id="0:60587"/>
+                                    <CubicDetachedVertex x="-840.957" y="-209.576" outRotation="-1.156" outDistance="27.187" id="0:60588"/>
+                                    <CubicDetachedVertex x="-786.356" y="-261.415" inRotation="2.778" inDistance="27.219" id="0:60589"/>
+                                    <CubicDetachedVertex x="-761.873" y="-270.771" outRotation="-0.364" outDistance="27.219" id="0:60590"/>
+                                    <CubicDetachedVertex x="-675.94" y="-269.992" inRotation="3.142" inDistance="27.195" id="0:60591"/>
+                                    <CubicDetachedVertex x="-212.517" y="-285.288" outRotation="0" outDistance="27.203" id="0:60592"/>
+                                    <CubicDetachedVertex x="-171.72" y="-244.492" inRotation="-1.571" inDistance="27.195" id="0:60593"/>
+                                    <CubicDetachedVertex x="-171.72" y="230.712" outRotation="1.571" outDistance="27.203" id="0:60594"/>
+                                    <CubicDetachedVertex x="-212.517" y="271.508" inRotation="0" inDistance="27.195" id="0:60595"/>
                                 </PointsPath>
                                 <Fill name="Fill" id="0:2384">
                                     <SolidColor colorValue="FFD5D9DF" name="Color" id="0:2385"/>
@@ -1889,29 +2181,29 @@
                     <Node x="-300" y="-75" scaleX="1.15" scaleY="1.15" name="cliff-right" id="0:418">
                         <Shape x="1015.01" y="357.124" name="cliffs-shade-right" id="0:2387">
                             <PointsPath isClosed="true" name="Path" id="0:2388">
-                                <CubicDetachedVertex x="768.092" y="36.1759" outRotation="-2.24598" outDistance="10.6714" id="0:2389"/>
-                                <CubicDetachedVertex x="773.892" y="21.1759" inRotation="2.98431" inDistance="10.6616" id="0:2390"/>
-                                <CubicDetachedVertex x="842.292" y="10.6759" outRotation="-0.150794" outDistance="10.6509" id="0:2391"/>
-                                <CubicDetachedVertex x="860.192" y="-7.62411" inRotation="1.70211" inDistance="10.692" id="0:2392"/>
-                                <CubicDetachedVertex x="867.492" y="-60.5241" outRotation="-1.43862" outDistance="10.6227" id="0:2393"/>
-                                <CubicDetachedVertex x="884.692" y="-70.9241" inRotation="-2.79825" inDistance="10.6941" id="0:2394"/>
-                                <CubicDetachedVertex x="896.892" y="-66.4241" outRotation="0.35174" outDistance="10.6522" id="0:2395"/>
-                                <CubicDetachedVertex x="922.292" y="-48.8241" inRotation="-2.28034" inDistance="10.6372" id="0:2396"/>
-                                <CubicDetachedVertex x="924.592" y="-46.2241" outRotation="0.864908" outDistance="10.6828" id="0:2397"/>
-                                <CubicDetachedVertex x="939.092" y="-18.6241" inRotation="-1.83061" inDistance="10.6267" id="0:2398"/>
-                                <CubicDetachedVertex x="946.292" y="8.1759" outRotation="1.31243" outDistance="10.6846" id="0:2399"/>
-                                <CubicDetachedVertex x="951.592" y="39.5759" inRotation="-1.64613" inDistance="10.6302" id="0:2400"/>
-                                <CubicDetachedVertex x="962.992" y="192.276" outRotation="1.49596" outDistance="10.6999" id="0:2401"/>
-                                <CubicDetachedVertex x="948.293" y="209.076" inRotation="-0.0499555" inDistance="10.6132" id="0:2402"/>
-                                <CubicDetachedVertex x="904.793" y="211.276" outRotation="3.09196" outDistance="10.6832" id="0:2403"/>
-                                <CubicDetachedVertex x="876.593" y="201.876" inRotation="0.696554" inDistance="10.5989" id="0:2404"/>
-                                <CubicDetachedVertex x="851.593" y="181.076" outRotation="-2.44802" outDistance="7.7117" id="0:2405"/>
-                                <CubicDetachedVertex x="831.193" y="173.676" inRotation="0" inDistance="7.67004" id="0:2406"/>
-                                <CubicDetachedVertex x="831.193" y="173.676" outRotation="3.14159" outDistance="7.72998" id="0:2407"/>
-                                <CubicDetachedVertex x="819.593" y="162.076" inRotation="1.5708" inDistance="7.72998" id="0:2408"/>
-                                <CubicDetachedVertex x="819.593" y="116.576" outRotation="-1.5708" outDistance="10.67" id="0:2409"/>
-                                <CubicDetachedVertex x="809.593" y="88.0759" inRotation="0.895612" inDistance="10.6714" id="0:2410"/>
-                                <StraightVertex x="768.093" y="36.1759" id="0:2411"/>
+                                <CubicDetachedVertex x="796.833" y="17.528" outRotation="-2.246" outDistance="11.705" id="0:60187"/>
+                                <CubicDetachedVertex x="803.199" y="1.076" inRotation="2.985" inDistance="11.7" id="0:60188"/>
+                                <CubicDetachedVertex x="878.242" y="-10.446" outRotation="-0.151" outDistance="11.689" id="0:60189"/>
+                                <CubicDetachedVertex x="897.886" y="-30.515" inRotation="1.703" inDistance="11.729" id="0:60190"/>
+                                <CubicDetachedVertex x="905.886" y="-88.55" outRotation="-1.438" outDistance="11.659" id="0:60191"/>
+                                <CubicDetachedVertex x="924.755" y="-99.959" inRotation="-2.798" inDistance="11.728" id="0:60192"/>
+                                <CubicDetachedVertex x="938.138" y="-95.028" outRotation="0.352" outDistance="11.689" id="0:60193"/>
+                                <CubicDetachedVertex x="966.007" y="-75.724" inRotation="-2.281" inDistance="11.673" id="0:60194"/>
+                                <CubicDetachedVertex x="968.529" y="-72.872" outRotation="0.865" outDistance="11.72" id="0:60195"/>
+                                <CubicDetachedVertex x="984.433" y="-42.594" inRotation="-1.83" inDistance="11.66" id="0:60196"/>
+                                <CubicDetachedVertex x="992.329" y="-13.194" outRotation="1.313" outDistance="11.719" id="0:60197"/>
+                                <CubicDetachedVertex x="998.138" y="21.259" inRotation="-1.646" inDistance="11.668" id="0:60198"/>
+                                <CubicDetachedVertex x="1010.642" y="188.78" outRotation="1.496" outDistance="11.737" id="0:60199"/>
+                                <CubicDetachedVertex x="994.52" y="207.215" inRotation="-0.05" inDistance="11.641" id="0:60200"/>
+                                <CubicDetachedVertex x="946.799" y="209.633" outRotation="3.092" outDistance="11.719" id="0:60201"/>
+                                <CubicDetachedVertex x="915.86" y="199.319" inRotation="0.696" inDistance="11.63" id="0:60202"/>
+                                <CubicDetachedVertex x="888.433" y="176.502" outRotation="-2.448" outDistance="8.459" id="0:60203"/>
+                                <CubicDetachedVertex x="866.051" y="168.38" inRotation="0" inDistance="8.417" id="0:60204"/>
+                                <CubicDetachedVertex x="866.051" y="168.38" outRotation="3.142" outDistance="8.478" id="0:60205"/>
+                                <CubicDetachedVertex x="853.329" y="155.65" inRotation="1.571" inDistance="8.487" id="0:60206"/>
+                                <CubicDetachedVertex x="853.329" y="105.728" outRotation="-1.571" outDistance="11.704" id="0:60207"/>
+                                <CubicDetachedVertex x="842.355" y="74.467" inRotation="0.895" inDistance="11.704" id="0:60208"/>
+                                <StraightVertex x="796.833" y="17.537" id="0:60209"/>
                             </PointsPath>
                             <Fill name="Fill" id="0:2412">
                                 <SolidColor colorValue="FF566070" name="Color" id="0:2413"/>
@@ -1919,40 +2211,41 @@
                         </Shape>
                         <Shape x="1005.75" y="589.654" name="cliffs-right" id="0:2414">
                             <PointsPath isClosed="true" name="Path" id="0:2415">
-                                <CubicDetachedVertex x="539.59" y="-254.714" outRotation="3.14159" outDistance="11" id="0:2416"/>
-                                <CubicDetachedVertex x="532.69" y="-268.214" inRotation="2.18894" inDistance="11.0436" id="0:2417"/>
-                                <CubicDetachedVertex x="532.69" y="-268.214" outRotation="-0.948958" outDistance="10.9866" id="0:2418"/>
-                                <CubicDetachedVertex x="572.55" y="-311.554" inRotation="2.46261" inDistance="11.0509" id="0:2419"/>
-                                <CubicDetachedVertex x="578.85" y="-316.554" outRotation="-0.676166" outDistance="16.4108" id="0:2420"/>
-                                <CubicDetachedVertex x="621.65" y="-339.054" inRotation="2.8495" inDistance="16.4259" id="0:2421"/>
-                                <CubicDetachedVertex x="650.15" y="-347.554" outRotation="-0.292562" outDistance="17.3366" id="0:2422"/>
-                                <CubicDetachedVertex x="701.05" y="-355.654" inRotation="3.11852" inDistance="17.3347" id="0:2423"/>
-                                <CubicDetachedVertex x="723.25" y="-356.154" outRotation="-0.0192836" outDistance="14.0026" id="0:2424"/>
-                                <CubicDetachedVertex x="763.45" y="-348.154" inRotation="-2.72918" inDistance="13.9713" id="0:2425"/>
-                                <CubicDetachedVertex x="765.15" y="-347.354" outRotation="0.412277" outDistance="12.8027" id="0:2426"/>
-                                <CubicDetachedVertex x="798.05" y="-328.154" inRotation="-2.49684" inDistance="12.7621" id="0:2427"/>
-                                <CubicDetachedVertex x="798.05" y="-328.154" outRotation="0.645212" outDistance="12.854" id="0:2428"/>
-                                <CubicDetachedVertex x="832.65" y="-315.554" inRotation="-3.0893" inDistance="12.8175" id="0:2429"/>
-                                <CubicDetachedVertex x="861.25" y="-313.954" outRotation="0.0557684" outDistance="14.3523" id="0:2430"/>
-                                <CubicDetachedVertex x="901.95" y="-303.154" inRotation="-2.67794" inDistance="14.3108" id="0:2431"/>
-                                <CubicDetachedVertex x="905.35" y="-301.454" outRotation="0.468572" outDistance="11.8021" id="0:2432"/>
-                                <CubicDetachedVertex x="932.75" y="-280.054" inRotation="-2.28429" inDistance="11.8109" id="0:2433"/>
-                                <CubicDetachedVertex x="932.75" y="-280.054" outRotation="0.865011" outDistance="11.825" id="0:2434"/>
-                                <CubicDetachedVertex x="948.85" y="-249.454" inRotation="-1.83385" inDistance="11.8061" id="0:2435"/>
-                                <CubicDetachedVertex x="952.95" y="-234.054" outRotation="1.31075" outDistance="17.3845" id="0:2436"/>
-                                <CubicDetachedVertex x="962.85" y="-183.054" inRotation="-1.69401" inDistance="17.3314" id="0:2437"/>
-                                <CubicDetachedVertex x="967.95" y="-142.354" outRotation="1.44759" outDistance="17.3314" id="0:2438"/>
-                                <CubicDetachedVertex x="972.25" y="-90.5542" inRotation="-1.6129" inDistance="17.3454" id="0:2439"/>
-                                <CubicDetachedVertex x="974.05" y="-48.5542" outRotation="1.52946" outDistance="16.2139" id="0:2440"/>
-                                <CubicDetachedVertex x="998.05" y="-16.5542" inRotation="-2.81867" inDistance="16.1655" id="0:2441"/>
-                                <CubicDetachedVertex x="998.05" y="-16.5542" outRotation="0.321556" outDistance="16.232" id="0:2442"/>
-                                <CubicDetachedVertex x="1021.15" y="15.4458" inRotation="-1.5708" inDistance="16.2" id="0:2443"/>
-                                <CubicDetachedVertex x="1021.15" y="457.446" outRotation="1.5708" outDistance="17.33" id="0:2444"/>
-                                <CubicDetachedVertex x="995.15" y="483.446" inRotation="0" inDistance="17.33" id="0:2445"/>
-                                <CubicDetachedVertex x="662.55" y="483.446" outRotation="3.14159" outDistance="17.33" id="0:2446"/>
-                                <CubicDetachedVertex x="636.55" y="457.446" inRotation="1.5708" inDistance="17.33" id="0:2447"/>
-                                <CubicDetachedVertex x="619.19" y="-228.714" outRotation="-1.5708" outDistance="17.33" id="0:2448"/>
-                                <CubicDetachedVertex x="593.19" y="-254.714" inRotation="0" inDistance="17.33" id="0:2449"/>
+                                <CubicDetachedVertex x="545.241" y="-279.028" outRotation="3.142" outDistance="12.07" id="0:60210"/>
+                                <CubicDetachedVertex x="537.667" y="-293.837" inRotation="2.189" inDistance="12.122" id="0:60211"/>
+                                <CubicDetachedVertex x="537.667" y="-293.837" outRotation="-0.949" outDistance="12.053" id="0:60212"/>
+                                <CubicDetachedVertex x="581.398" y="-341.384" inRotation="2.462" inDistance="12.126" id="0:60213"/>
+                                <CubicDetachedVertex x="588.302" y="-346.871" outRotation="-0.676" outDistance="18.006" id="0:60214"/>
+                                <CubicDetachedVertex x="635.259" y="-371.55" inRotation="2.85" inDistance="18.022" id="0:60215"/>
+                                <CubicDetachedVertex x="666.52" y="-380.871" outRotation="-0.293" outDistance="19.017" id="0:60216"/>
+                                <CubicDetachedVertex x="722.354" y="-389.758" inRotation="3.119" inDistance="19.005" id="0:60217"/>
+                                <CubicDetachedVertex x="746.711" y="-390.306" outRotation="-0.019" outDistance="15.359" id="0:60218"/>
+                                <CubicDetachedVertex x="790.815" y="-381.532" inRotation="-2.729" inDistance="15.327" id="0:60219"/>
+                                <CubicDetachedVertex x="792.685" y="-380.654" outRotation="0.412" outDistance="14.046" id="0:60220"/>
+                                <CubicDetachedVertex x="828.772" y="-359.593" inRotation="-2.497" inDistance="13.998" id="0:60221"/>
+                                <CubicDetachedVertex x="828.772" y="-359.593" outRotation="0.645" outDistance="14.103" id="0:60222"/>
+                                <CubicDetachedVertex x="866.728" y="-345.767" inRotation="-3.089" inDistance="14.063" id="0:60223"/>
+                                <CubicDetachedVertex x="898.102" y="-344.011" outRotation="0.056" outDistance="15.746" id="0:60224"/>
+                                <CubicDetachedVertex x="942.754" y="-332.158" inRotation="-2.677" inDistance="15.695" id="0:60225"/>
+                                <CubicDetachedVertex x="946.485" y="-330.297" outRotation="0.469" outDistance="12.954" id="0:60226"/>
+                                <CubicDetachedVertex x="976.546" y="-306.819" inRotation="-2.284" inDistance="12.958" id="0:60227"/>
+                                <CubicDetachedVertex x="976.546" y="-306.819" outRotation="0.865" outDistance="12.972" id="0:60228"/>
+                                <CubicDetachedVertex x="994.207" y="-273.245" inRotation="-1.834" inDistance="12.96" id="0:60229"/>
+                                <CubicDetachedVertex x="998.711" y="-256.35" outRotation="1.311" outDistance="19.076" id="0:60230"/>
+                                <CubicDetachedVertex x="1009.563" y="-200.402" inRotation="-1.693" inDistance="19.012" id="0:60231"/>
+                                <CubicDetachedVertex x="1015.163" y="-155.758" outRotation="1.447" outDistance="19.014" id="0:60232"/>
+                                <CubicDetachedVertex x="1019.876" y="-98.932" inRotation="-1.612" inDistance="19.025" id="0:60233"/>
+                                <CubicDetachedVertex x="1021.85" y="-52.854" outRotation="1.53" outDistance="17.789" id="0:60234"/>
+                                <CubicDetachedVertex x="1048.18" y="-17.75" inRotation="-2.819" inDistance="17.734" id="0:60235"/>
+                                <CubicDetachedVertex x="1048.18" y="-17.75" outRotation="0.321" outDistance="17.808" id="0:60236"/>
+                                <CubicDetachedVertex x="1073.528" y="17.355" inRotation="-1.571" inDistance="17.774" id="0:60237"/>
+                                <CubicDetachedVertex x="1073.528" y="502.259" outRotation="1.571" outDistance="19.009" id="0:60238"/>
+                                <CubicDetachedVertex x="1045.007" y="530.781" inRotation="0" inDistance="19.009" id="0:60239"/>
+                                <CubicDetachedVertex x="680.12" y="530.781" outRotation="3.142" outDistance="19.009" id="0:60240"/>
+                                <CubicDetachedVertex x="651.598" y="502.259" inRotation="1.571" inDistance="19.009" id="0:60241"/>
+                                <CubicDetachedVertex x="632.554" y="-250.506" outRotation="-1.571" outDistance="19.009" id="0:60242"/>
+                                <CubicDetachedVertex x="604.033" y="-279.028" inRotation="0" inDistance="19.009" id="0:60243"/>
+                                <StraightVertex x="545.233" y="-279.028" id="0:60244"/>
                             </PointsPath>
                             <Fill name="Fill" id="0:2450">
                                 <SolidColor colorValue="FF727D8B" name="Color" id="0:2451"/>
@@ -2041,10 +2334,61 @@
                             <SolidColor colorValue="FF727D8B" name="Color" id="0:2527"/>
                         </Fill>
                     </Shape>
+                    <!-- Added 2026-12-01 from Kyle's Mountain-v2.svg: a rock mass behind Roosevelt (back-rock) and a pale beam across the sky. -->
+                    <Shape name="back-rock-top" id="0:60262">
+                        <PointsPath isClosed="true" name="Path" id="0:60263">
+                            <StraightVertex x="944.89" y="372.76" id="0:60264"/>
+                            <StraightVertex x="938.49" y="395.07" id="0:60265"/>
+                            <StraightVertex x="1269.57" y="445.26" id="0:60266"/>
+                            <StraightVertex x="1363.93" y="417.37" id="0:60267"/>
+                            <CubicDetachedVertex x="1339.94" y="395.06" inRotation="0.364" inDistance="9.416" outRotation="-2.778" outDistance="9.416" id="0:60268"/>
+                            <StraightVertex x="1269.57" y="381.68" id="0:60269"/>
+                            <StraightVertex x="944.89" y="372.76" id="0:60270"/>
+                        </PointsPath>
+                        <Fill name="Fill" id="0:60271">
+                            <SolidColor colorValue="FFACB3BD" name="Color" id="0:60272"/>
+                        </Fill>
+                    </Shape>
+                    <Shape name="back-rock-side" id="0:60273">
+                        <PointsPath isClosed="true" name="Path" id="0:60274">
+                            <StraightVertex x="1363.93" y="417.37" id="0:60275"/>
+                            <StraightVertex x="1269.56" y="445.26" id="0:60276"/>
+                            <StraightVertex x="1279.16" y="922.66" id="0:60277"/>
+                            <StraightVertex x="1383.92" y="908.72" id="0:60278"/>
+                        </PointsPath>
+                        <Fill name="Fill" id="0:60279">
+                            <SolidColor colorValue="FF5C6576" name="Color" id="0:60280"/>
+                        </Fill>
+                    </Shape>
+                    <Shape name="back-rock" id="0:60281">
+                        <PointsPath isClosed="true" name="Path" id="0:60282">
+                            <StraightVertex x="938.49" y="395.07" id="0:60283"/>
+                            <CubicDetachedVertex x="1068.84" y="411.8" inRotation="-2.841" inDistance="7.537" outRotation="0.3" outDistance="7.537" id="0:60284"/>
+                            <CubicDetachedVertex x="1168.8" y="424.07" inRotation="3.142" inDistance="2.4" outRotation="0" outDistance="2.4" id="0:60285"/>
+                            <StraightVertex x="1269.56" y="445.26" id="0:60286"/>
+                            <StraightVertex x="1279.16" y="922.66" id="0:60287"/>
+                            <StraightVertex x="930.49" y="868" id="0:60288"/>
+                            <StraightVertex x="938.49" y="395.06" id="0:60289"/>
+                        </PointsPath>
+                        <Fill name="Fill" id="0:60290">
+                            <SolidColor colorValue="FF768290" name="Color" id="0:60291"/>
+                        </Fill>
+                    </Shape>
+                    <Shape name="sky-beam" id="0:60292">
+                        <PointsPath isClosed="true" name="Path" id="0:60293">
+                            <StraightVertex x="2127.83" y="71.87" id="0:60294"/>
+                            <StraightVertex x="-31.41" y="356.84" id="0:60295"/>
+                            <StraightVertex x="456.67" y="709.87" id="0:60296"/>
+                            <StraightVertex x="2127.83" y="600.13" id="0:60297"/>
+                        </PointsPath>
+                        <Fill name="Fill" id="0:60298">
+                            <SolidColor colorValue="FFFFF0B3" name="Color" id="0:60299"/>
+                        </Fill>
+                    </Shape>
                     <Shape x="1000" y="500" name="sky" id="0:2528">
                         <Rectangle originX="0.5" originY="0.5" width="2000" height="1000" name="Path" id="0:2529"/>
                         <Fill name="Fill" id="0:2530">
-                            <SolidColor colorValue="FFB1D5E3" name="Color" id="0:2531"/>
+                            <SolidColor colorValue="FFF9EA60" name="Color" id="0:2531"/>
                         </Fill>
                     </Shape>
                 </Node>
