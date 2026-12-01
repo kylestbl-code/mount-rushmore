@@ -62,7 +62,7 @@ Picker.WEIGHT_ALREADY_REACTED = 0.25
 -- The reactions, as PresidentVM.reaction numbers them:
 --   1 Brow Raise   2 Side Eye (shared)   3 Head Shake
 --   4 Eye Roll (Washington: Surprise)
---   5 Whoa (Washington: Grin; Roosevelt: "oh lawd")
+--   5 Whoa (Washington: Grin; Roosevelt: "oh lawd"; Lincoln: never plays)
 Picker.SIDE_EYE = 2
 Picker.KINDS = 5
 -- Kinds from this number up are the special ones.
@@ -75,7 +75,9 @@ Picker.REACTION_WEIGHTS = {
     { 3.5, 4.5, 3.5, 0.8, 0.8 }, -- Washington
     { 3.5, 4.5, 3.5, 0.8, 0.8 }, -- Jefferson
     { 3.5, 4.5, 3.5, 0.8, 0.8 }, -- Roosevelt
-    { 3.5, 4.5, 3.5, 0.8, 0.8 }, -- Lincoln
+    -- Lincoln never plays his Whoa (Kyle, 2026-12-01). The animation is still
+    -- in the Rive file: give it a weight again to bring it back.
+    { 3.5, 4.5, 3.5, 0.8, 0 }, -- Lincoln
 }
 
 -- How often a reaction that is not a Side Eye is followed by a second president

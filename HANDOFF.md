@@ -287,7 +287,7 @@ tools/review.sh lincoln 2 roosevelt 2    # a pair
 ```
 
 Reactions are numbered 1 Brow Raise, 2 Side Eye, 3 Head Shake, 4 Eye Roll (Washington:
-Surprise), 5 Whoa (Washington: Grin; Roosevelt: "oh lawd"). The window rebuilds on every
+Surprise), 5 Whoa (Washington: Grin; Roosevelt: "oh lawd"; Lincoln's never plays: Kyle turned it off on 2026-12-01 by setting its weight to 0 in `picker.luau`, and the animation stays in the Rive file). The window rebuilds on every
 save and keeps looping. The script's header says how to switch what is looping. It has
 been used throughout and works. It switches reactions and eye movement off between
 loops, so to play the real game, close it and run `rive game` instead. Closing the

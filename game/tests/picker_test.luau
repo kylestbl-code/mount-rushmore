@@ -55,6 +55,19 @@ return function(): Tests
                     end
                 end
             end)
+            test.case('Lincoln never plays his Whoa', function(expect)
+                local roll = stream(31)
+                for _ = 1, 500 do
+                    local state = Picker.new()
+                    for _ = 1, 12 do
+                        local slot = 2 + math.floor(roll() * 3)
+                        local rolls = { YES, roll(), roll(), roll(), roll(), roll(), roll() }
+                        for _, cue in Picker.next(state, slot, rolls) do
+                            expect(cue.president == 4 and cue.reaction == 5).is(false)
+                        end
+                    end
+                end
+            end)
             test.case('presidents favour the slots under them', function(expect)
                 local roll = stream(11)
                 local left, right = 0, 0
