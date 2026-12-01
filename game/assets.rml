@@ -1,28 +1,23 @@
 <Rive version="1" kind="fragment">
-    <!-- Fonts: Cooper Hewitt for headings and bubbles, IBM Plex Sans Condensed for body. -->
-    <FontAsset file="fonts/CooperHewitt-Bold.otf" name="CooperHewitt-Bold" id="0:900"/>
-    <FontAsset file="fonts/CooperHewitt-Semibold.otf" name="CooperHewitt-Semibold" id="0:901"/>
-    <FontAsset file="fonts/CooperHewitt-Medium.otf" name="CooperHewitt-Medium" id="0:902"/>
-    <FontAsset file="fonts/IBMPlexSans_Condensed-Regular.ttf" name="IBMPlexSansCondensed-Regular" id="0:903"/>
-    <FontAsset file="fonts/IBMPlexSans_Condensed-Medium.ttf" name="IBMPlexSansCondensed-Medium" id="0:904"/>
-
-    <!-- Modules first: a script can only require a module declared above it. -->
-    <ScriptAsset file="scripts/topics.luau" isModule="true" folderPath="scripts" name="topics" id="0:910" codeFileId="0:6508"/>
-    <ScriptAsset file="scripts/rules.luau" isModule="true" folderPath="scripts" name="rules" id="0:911" codeFileId="0:7923"/>
-    <ScriptAsset file="scripts/flow.luau" isModule="true" folderPath="scripts" name="flow" id="0:912" codeFileId="0:10838"/>
-    <ScriptAsset file="scripts/spring.luau" isModule="true" folderPath="scripts" name="spring" id="0:913" codeFileId="0:13614"/>
-    <ScriptAsset file="scripts/faces.luau" isModule="true" folderPath="scripts" name="faces" id="0:914" codeFileId="0:15024"/>
-    <ScriptAsset file="scripts/picker.luau" isModule="true" folderPath="scripts" name="picker" id="0:915" codeFileId="0:18299"/>
-
-    <ScriptAsset file="scripts/director.luau" folderPath="scripts" name="director" id="0:920" codeFileId="0:28846"/>
-
+    <ComponentAsset artboardId="0:200" name="Bubble" id="0:987"/>
+    <ComponentAsset artboardId="0:300" name="Slot" id="0:988"/>
+    <ComponentAsset artboardId="0:400" name="Mountain" id="0:989"/>
+    <FontAsset file="CooperHewitt-Bold.otf" assetId="4095403" name="CooperHewitt-Bold" id="0:900"/>
+    <FontAsset file="CooperHewitt-Semibold.otf" assetId="4095408" name="CooperHewitt-Semibold" id="0:901"/>
+    <FontAsset file="CooperHewitt-Medium.otf" assetId="4095407" name="CooperHewitt-Medium" id="0:902"/>
+    <FontAsset file="IBMPlexSansCondensed-Regular.ttf" assetId="7589719" name="IBMPlexSansCondensed-Regular" id="0:903"/>
+    <FontAsset file="IBMPlexSansCondensed-Medium.ttf" assetId="5285645" name="IBMPlexSansCondensed-Medium" id="0:904"/>
+    <ScriptAsset file="scripts/topics.luau" isModule="true" compilationOrder="4" codeFileId="0:6508" folderPath="scripts" name="topics" id="0:910"/>
+    <ScriptAsset file="scripts/rules.luau" isModule="true" compilationOrder="5" codeFileId="0:7923" folderPath="scripts" name="rules" id="0:911"/>
+    <ScriptAsset file="scripts/flow.luau" isModule="true" compilationOrder="2" codeFileId="0:10838" folderPath="scripts" name="flow" id="0:912"/>
+    <ScriptAsset file="scripts/spring.luau" isModule="true" compilationOrder="1" codeFileId="0:13614" folderPath="scripts" name="spring" id="0:913"/>
+    <ScriptAsset file="scripts/faces.luau" isModule="true" compilationOrder="3" codeFileId="0:15024" folderPath="scripts" name="faces" id="0:914"/>
+    <ScriptAsset file="scripts/picker.luau" isModule="true" codeFileId="0:18299" folderPath="scripts" name="picker" id="0:915"/>
+    <ScriptAsset file="scripts/director.luau" dependencyIds="0:912-0:910-0:914-0:913-0:915-0:911" compilationOrder="7" serializedImplementedMethods="2102137" scriptProtocolValue="layout" codeFileId="0:28846" folderPath="scripts" name="director" id="0:920"/>
     <ScriptAsset file="tests/rules_test.luau" folderPath="tests" name="rules_test" id="0:930"/>
     <ScriptAsset file="tests/flow_test.luau" folderPath="tests" name="flow_test" id="0:931"/>
     <ScriptAsset file="tests/spring_test.luau" folderPath="tests" name="spring_test" id="0:932"/>
     <ScriptAsset file="tests/faces_test.luau" folderPath="tests" name="faces_test" id="0:933"/>
     <ScriptAsset file="tests/picker_test.luau" folderPath="tests" name="picker_test" id="0:990"/>
-
-    <ComponentAsset artboardId="0:200" name="Bubble" id="0:987"/>
-    <ComponentAsset artboardId="0:300" name="Slot" id="0:988"/>
-    <ComponentAsset artboardId="0:400" name="Mountain" id="0:989"/>
+    <Space name="Space 1" id="8:120164"/>
 </Rive>

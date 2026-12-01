@@ -1,5 +1,4 @@
 <Rive version="1" kind="fragment">
-    <!-- What a bubble is doing. The Bubble state machine picks its look from this. -->
     <DataEnumCustom name="BubbleState" id="0:100">
         <DataEnumValue key="idle" value="Idle" id="0:101"/>
         <DataEnumValue key="hover" value="Hover" id="0:102"/>
@@ -7,18 +6,14 @@
         <DataEnumValue key="overSlot" value="Over Slot" id="0:104"/>
         <DataEnumValue key="placed" value="Placed" id="0:105"/>
     </DataEnumCustom>
-
     <DataEnumCustom name="SlotState" id="0:110">
         <DataEnumValue key="empty" value="Empty" id="0:111"/>
         <DataEnumValue key="target" value="Target" id="0:112"/>
         <DataEnumValue key="filled" value="Filled" id="0:113"/>
     </DataEnumCustom>
-
-    <!-- One answer bubble. -->
     <ViewModel defaultInstanceId="0:121" name="BubbleVM" id="0:120">
         <ViewModelPropertyString name="label" id="0:122"/>
         <ViewModelPropertyEnumCustom enumId="0:100" name="state" id="0:123"/>
-        <!-- The bubble's own colour. It keeps it wherever it goes. -->
         <ViewModelPropertyColor name="color" id="0:124"/>
         <ViewModelInstance exports="true" name="Default" id="0:121">
             <ViewModelInstanceString propertyValue="Answer" viewModelPropertyId="0:122" id="0:1144"/>
@@ -26,46 +21,40 @@
             <ViewModelInstanceColor propertyValue="FFF9EA60" viewModelPropertyId="0:124" id="0:1146"/>
         </ViewModelInstance>
     </ViewModel>
-
-    <!-- One of the four answer slots under the mountain. -->
     <ViewModel defaultInstanceId="0:131" name="SlotVM" id="0:130">
         <ViewModelPropertyEnumCustom enumId="0:110" name="state" id="0:132"/>
         <ViewModelInstance exports="true" name="Default" id="0:131">
             <ViewModelInstanceEnum propertyValue="0:111" viewModelPropertyId="0:132" id="0:1147"/>
         </ViewModelInstance>
     </ViewModel>
-
-    <!-- One president's controls. lookX and lookY move his pupils, in the
-         artwork's own units: about -12..12 across and -6..6 up and down. -->
-    <ViewModel defaultInstanceId="0:173" name="PresidentVM" id="0:170">
-        <ViewModelPropertyNumber name="lookX" id="0:171"/>
-        <ViewModelPropertyNumber name="lookY" id="0:172"/>
-        <!-- Set to 1..5 to play a reaction, then back to 0:
-             1 Brow Raise, 2 Side Eye, 3 Head Shake, 4 Eye Roll, 5 Whoa. -->
-        <ViewModelPropertyNumber name="reaction" id="0:177"/>
-        <ViewModelInstance exports="true" name="Washington" id="0:173">
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171" id="0:1148"/>
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172" id="0:1149"/>
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:177" id="0:1150"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="Jefferson" id="0:174">
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171" id="0:1151"/>
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172" id="0:1152"/>
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:177" id="0:1153"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="Roosevelt" id="0:175">
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171" id="0:1154"/>
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172" id="0:1155"/>
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:177" id="0:1156"/>
-        </ViewModelInstance>
-        <ViewModelInstance exports="true" name="Lincoln" id="0:176">
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:171" id="0:1157"/>
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:172" id="0:1158"/>
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:177" id="0:1159"/>
+    <ViewModel defaultInstanceId="0:141" name="GameVM" id="0:140">
+        <ViewModelPropertyNumber name="topicIndex" id="0:142"/>
+        <ViewModelPropertyTrigger name="reset" id="0:143"/>
+        <ViewModelPropertyString name="topicTitle" id="0:144"/>
+        <ViewModelPropertyNumber name="filledCount" id="0:145"/>
+        <ViewModelPropertyString name="countLabel" id="0:146"/>
+        <ViewModelPropertyBoolean name="isFull" id="0:147"/>
+        <ViewModelPropertyString name="answer1" id="0:148"/>
+        <ViewModelPropertyString name="answer2" id="0:149"/>
+        <ViewModelPropertyString name="answer3" id="0:150"/>
+        <ViewModelPropertyString name="answer4" id="0:151"/>
+        <ViewModelPropertyViewModel viewModelReferenceId="0:160" name="mountain" id="0:152"/>
+        <ViewModelPropertyBoolean name="idleActing" id="0:153"/>
+        <ViewModelInstance exports="true" name="Default" id="0:141">
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:142" id="0:1164"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:143" id="0:1165"/>
+            <ViewModelInstanceString propertyValue="US States" viewModelPropertyId="0:144" id="0:1166"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:145" id="0:1167"/>
+            <ViewModelInstanceString propertyValue="0 / 4" viewModelPropertyId="0:146" id="0:1168"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:147" id="0:1169"/>
+            <ViewModelInstanceString viewModelPropertyId="0:148" id="0:1170"/>
+            <ViewModelInstanceString viewModelPropertyId="0:149" id="0:1171"/>
+            <ViewModelInstanceString viewModelPropertyId="0:150" id="0:1172"/>
+            <ViewModelInstanceString viewModelPropertyId="0:151" id="0:1173"/>
+            <ViewModelInstanceViewModel propertyValue="0:165" viewModelPropertyId="0:152" id="0:1174"/>
+            <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:153" id="0:1175"/>
         </ViewModelInstance>
     </ViewModel>
-
-    <!-- The mountain: one PresidentVM each. -->
     <ViewModel defaultInstanceId="0:165" name="MountainVM" id="0:160">
         <ViewModelPropertyViewModel viewModelReferenceId="0:170" name="washington" id="0:161"/>
         <ViewModelPropertyViewModel viewModelReferenceId="0:170" name="jefferson" id="0:162"/>
@@ -78,40 +67,29 @@
             <ViewModelInstanceViewModel propertyValue="0:176" viewModelPropertyId="0:164" id="0:1163"/>
         </ViewModelInstance>
     </ViewModel>
-
-    <!-- The whole game. The web page reads and writes these by name. -->
-    <ViewModel defaultInstanceId="0:141" name="GameVM" id="0:140">
-        <!-- Set by the page: which topic to play, 1-based. Changing it starts a new game. -->
-        <ViewModelPropertyNumber name="topicIndex" id="0:142"/>
-        <!-- Fired by the page to clear the board without changing topic. -->
-        <ViewModelPropertyTrigger name="reset" id="0:143"/>
-        <!-- Written by the game. -->
-        <ViewModelPropertyString name="topicTitle" id="0:144"/>
-        <ViewModelPropertyNumber name="filledCount" id="0:145"/>
-        <ViewModelPropertyString name="countLabel" id="0:146"/>
-        <ViewModelPropertyBoolean name="isFull" id="0:147"/>
-        <ViewModelPropertyString name="answer1" id="0:148"/>
-        <ViewModelPropertyString name="answer2" id="0:149"/>
-        <ViewModelPropertyString name="answer3" id="0:150"/>
-        <ViewModelPropertyString name="answer4" id="0:151"/>
-        <!-- The presidents. The game moves their eyes through this. -->
-        <ViewModelPropertyViewModel viewModelReferenceId="0:160" name="mountain" id="0:152"/>
-        <!-- Set false to stop the presidents' eyes following the mouse, and to stop
-             them reacting to answers: for reviewing one animation at a time. -->
-        <ViewModelPropertyBoolean name="idleActing" id="0:153"/>
-        <ViewModelInstance exports="true" name="Default" id="0:141">
-            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:142" id="0:1164"/>
-            <ViewModelInstanceTrigger viewModelPropertyId="0:143" id="0:1165"/>
-            <ViewModelInstanceString propertyValue="US States" viewModelPropertyId="0:144" id="0:1166"/>
-            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:145" id="0:1167"/>
-            <ViewModelInstanceString propertyValue="0 / 4" viewModelPropertyId="0:146" id="0:1168"/>
-            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:147" id="0:1169"/>
-            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:148" id="0:1170"/>
-            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:149" id="0:1171"/>
-            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:150" id="0:1172"/>
-            <ViewModelInstanceString propertyValue="" viewModelPropertyId="0:151" id="0:1173"/>
-            <ViewModelInstanceViewModel propertyValue="0:165" viewModelPropertyId="0:152" id="0:1174"/>
-            <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:153" id="0:1175"/>
+    <ViewModel defaultInstanceId="0:173" name="PresidentVM" id="0:170">
+        <ViewModelPropertyNumber name="lookX" id="0:171"/>
+        <ViewModelPropertyNumber name="lookY" id="0:172"/>
+        <ViewModelPropertyNumber name="reaction" id="0:177"/>
+        <ViewModelInstance exports="true" name="Washington" id="0:173">
+            <ViewModelInstanceNumber viewModelPropertyId="0:171" id="0:1148"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:172" id="0:1149"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:177" id="0:1150"/>
+        </ViewModelInstance>
+        <ViewModelInstance exports="true" name="Jefferson" id="0:174">
+            <ViewModelInstanceNumber viewModelPropertyId="0:171" id="0:1151"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:172" id="0:1152"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:177" id="0:1153"/>
+        </ViewModelInstance>
+        <ViewModelInstance exports="true" name="Roosevelt" id="0:175">
+            <ViewModelInstanceNumber viewModelPropertyId="0:171" id="0:1154"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:172" id="0:1155"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:177" id="0:1156"/>
+        </ViewModelInstance>
+        <ViewModelInstance exports="true" name="Lincoln" id="0:176">
+            <ViewModelInstanceNumber viewModelPropertyId="0:171" id="0:1157"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:172" id="0:1158"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:177" id="0:1159"/>
         </ViewModelInstance>
     </ViewModel>
 </Rive>

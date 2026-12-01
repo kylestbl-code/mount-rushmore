@@ -28,9 +28,11 @@ Everything is committed and pushed to a private GitHub repository,
 Kyle is refining art and timing. The Rive file is `mount-rushmore` (id 2759694) in his
 Personal Files; the link is in `game/rive.yaml`.
 
-**Last sync: a `rive push` on 2026-12-01** (revision "Second art pass and tint"). Any
-work in the editor since then, by Kyle or through the MCP server, puts the editor ahead:
-ask Kyle, or check (see "Checking the editor file without pulling" below).
+**Last sync: a `rive pull` on 2026-12-01**, after Kyle's timing pass in the editor (curves
+and keys on the reaction timelines; "Lincoln Brow Raise" now looks left, toward the other
+heads). Local files, the editor file and GitHub matched at that point. Any work in the
+editor since then, by Kyle or through the MCP server, puts the editor ahead: ask Kyle, or
+check (see "Checking the editor file without pulling" below).
 
 ### Two modes: creation by CLI, refinement by MCP
 
@@ -92,9 +94,8 @@ Kyle's art list for the editor:
 Only one side should be edited at a time. In refinement mode that side is the editor. So:
 
 - Do not `rive push` while the editor has unpulled changes: a push overwrites them.
-- At a checkpoint: commit, then `rive pull --yes`, then verify, test and commit again. A
-  pull has not been run on this project yet; "What a pull will do" below says what to
-  expect, from a trial download.
+- At a checkpoint: commit, then `rive pull game --yes`, then verify, test and commit
+  again. "What a pull will do" below says what to expect and what to fix up afterwards.
 - After the pull, update each moved head's eye position in `scripts/faces.luau`
   (`Faces.list`, and `Faces.CAST_*` if the `cast` node changed), or the eyes aim wrong.
 - `rive login` does not persist between terminal windows on this machine. Claude cannot
@@ -112,10 +113,10 @@ edits the editor's copy, so the two-copies rule above applies to it as well.
 
 ### What a pull will do
 
-Not yet run for real. On 2026-11-30 the editor file was downloaded into a separate scratch
-folder to see what comes back. Expect this from the first pull:
+First run for real on 2026-12-01. Expect this from every pull:
 
-- **The six markup files stay six files.** A small `scene.rml` is added.
+- **The six markup files stay six files.** No `scene.rml` is added; the scene goes into
+  `assets.rml`.
 - **Every comment in the `.rml` files is removed.** The comments in `mountain.rml` explain
   the groups, shadows, draw rule and hidden rock; after a pull, this file, `PLAN.md` and
   `ANIMATIONS.md` are the only record of that. Keep them up to date for that reason.
@@ -125,13 +126,13 @@ folder to see what comes back. Expect this from the first pull:
   read line by line. Compare what matters instead: which named elements exist, the
   transforms of the `<name>-group` nodes, the animation list. Then verify, run the
   tests, and compare renders.
-- **The tests may drop out of `assets.rml`.** The test scripts are deliberately not sent
+- **The tests drop out of `assets.rml`.** The test scripts are deliberately not sent
   to the Rive file (`excludeFromRev` in `rive.yaml`), so the file's asset list has no
-  entries for them. If `rive game --test` reports fewer than 77 tests after a pull, put
-  the five `tests/*_test.luau` lines back into `assets.rml` from the previous commit.
-- **Font files may come back under different names at the project root**
-  (`IBMPlexSansCondensed-Regular.ttf` and so on, against `fonts/IBMPlexSans_Condensed-Regular.ttf`
-  locally). Check `assets.rml` and the `fonts/` folder afterwards for duplicates.
+  entries for them. After every pull, put the five `tests/*_test.luau` lines back into
+  `assets.rml` from the previous commit, then check `rive game --test` reports 77.
+- **Fonts live at the top of `game/`, under the names the Rive file gives them**
+  (`IBMPlexSansCondensed-Regular.ttf` and so on). The old `game/fonts/` folder was removed
+  on 2026-12-01 so that a pull no longer leaves duplicates.
 - A harmless difference: Jefferson's Whoa keys his mouth in two separate blocks locally,
   and the editor merges them into one.
 

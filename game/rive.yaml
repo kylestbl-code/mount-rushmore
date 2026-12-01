@@ -1,5 +1,5 @@
 name: mount-rushmore
-main: Game
+main: "Game"
 excludeFromRev:
   scripts:
     - "*_test"

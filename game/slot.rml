@@ -1,32 +1,25 @@
 <Rive version="1" kind="fragment">
-    <!-- Slot: one of the four answer spots. The director script makes four
-         instances and sets SlotVM.state; the state machine turns it into a look.
-         A placed bubble grows to cover the slot completely, so Filled looks the
-         same as Empty: it is what shows when that bubble is dragged away. -->
-    <Artboard isComponent="true" defaultStateMachineId="0:330" viewModelId="0:130" viewModelInstanceId="0:131"
-              x="1400" y="120" width="250" height="90" styleId="0:301" name="Slot" id="0:300">
+    <Artboard defaultStateMachineId="0:330" viewModelId="0:130" viewModelInstanceId="0:131" isComponent="true" spaceId="8:120164" width="250" height="90" styleId="0:301" x="1400" y="120" name="Slot" id="0:300">
         <LayoutComponentStyle name="Slot Artboard Style" id="0:301"/>
-
-        <LayoutComponent clip="false" styleId="0:311" name="Body" id="0:310">
-            <LayoutComponentStyle layoutWidthScaleType="fill" layoutHeightScaleType="fill"
-                                  flexDirectionValue="row" layoutAlignmentType="center"
-                                  cornerRadiusTL="20" cornerRadiusTR="20" cornerRadiusBL="20" cornerRadiusBR="20"
-                                  name="Body Style" id="0:311"/>
-            <Stroke thickness="1" name="Border" id="0:6469">
+        <LayoutComponent styleId="0:311" name="Body" id="0:310">
+            <LayoutComponentStyle layoutAlignmentType="center" cornerRadiusTL="20" cornerRadiusTR="20" cornerRadiusBL="20" cornerRadiusBR="20" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Body Style" id="0:311"/>
+            <Stroke name="Border" id="0:6469">
                 <SolidColor colorValue="FF1D1D1D" name="Color" id="0:6470"/>
             </Stroke>
             <Fill name="Fill" id="0:6471">
                 <SolidColor colorValue="FFF8F2ED" name="Color" id="0:312"/>
             </Fill>
         </LayoutComponent>
-
         <StateMachine name="Slot States" id="0:330">
             <StateMachineLayer name="Look" id="0:331">
-                <EntryState x="0" y="0" id="0:6472">
+                <AnimationState animationId="0:351" x="300" id="0:341"/>
+                <AnimationState animationId="0:352" x="300" y="80" id="0:342"/>
+                <AnimationState animationId="0:353" x="300" y="160" id="0:343"/>
+                <EntryState id="0:6472">
                     <StateTransition stateToId="0:341" id="0:6473"/>
                 </EntryState>
                 <ExitState x="600" y="-120" id="0:6474"/>
-                <AnyState x="0" y="160" id="0:6475">
+                <AnyState y="160" id="0:6475">
                     <StateTransition stateToId="0:341" duration="120" id="0:6476">
                         <TransitionViewModelCondition id="0:6477">
                             <TransitionPropertyViewModelComparator id="0:6478">
@@ -58,30 +51,26 @@
                         </TransitionViewModelCondition>
                     </StateTransition>
                 </AnyState>
-                <AnimationState x="300" y="0" animationId="0:351" id="0:341"/>
-                <AnimationState x="300" y="80" animationId="0:352" id="0:342"/>
-                <AnimationState x="300" y="160" animationId="0:353" id="0:343"/>
             </StateMachineLayer>
         </StateMachine>
-
         <LinearAnimation duration="1" name="Empty" id="0:351">
             <KeyedObject objectId="0:312" id="0:6494">
                 <KeyedProperty property="colorValue" id="0:6495">
-                    <KeyFrameColor value="FFF8F2ED" frame="0" interpolationType="hold" id="0:6496"/>
+                    <KeyFrameColor value="FFF8F2ED" id="0:6496"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="Target" id="0:352">
             <KeyedObject objectId="0:312" id="0:6497">
                 <KeyedProperty property="colorValue" id="0:6498">
-                    <KeyFrameColor value="FFDCCFC5" frame="0" interpolationType="hold" id="0:6499"/>
+                    <KeyFrameColor value="FFDCCFC5" id="0:6499"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
         <LinearAnimation duration="1" name="Filled" id="0:353">
             <KeyedObject objectId="0:312" id="0:6500">
                 <KeyedProperty property="colorValue" id="0:6501">
-                    <KeyFrameColor value="FFF8F2ED" frame="0" interpolationType="hold" id="0:6502"/>
+                    <KeyFrameColor value="FFF8F2ED" id="0:6502"/>
                 </KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
