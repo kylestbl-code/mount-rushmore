@@ -20,7 +20,7 @@ built locally with the Rive CLI. The Rive project is the `game/` folder.
 
 Everything is committed and pushed to a private GitHub repository,
 `https://github.com/kylestbl-code/mount-rushmore` (remote `origin`, branch `master`), since
-2026-11-30. `rive game --verify` gives 0 errors and `rive game --test` passes 77 tests.
+2026-11-30. `rive game --verify` gives 0 errors and `rive game --test` passes 78 tests.
 
 ### What is happening right now
 
@@ -129,7 +129,7 @@ First run for real on 2026-12-01. Expect this from every pull:
 - **The tests drop out of `assets.rml`.** The test scripts are deliberately not sent
   to the Rive file (`excludeFromRev` in `rive.yaml`), so the file's asset list has no
   entries for them. After every pull, put the five `tests/*_test.luau` lines back into
-  `assets.rml` from the previous commit, then check `rive game --test` reports 77.
+  `assets.rml` from the previous commit, then check `rive game --test` reports 78.
 - **Fonts live at the top of `game/`, under the names the Rive file gives them**
   (`IBMPlexSansCondensed-Regular.ttf` and so on). The old `game/fonts/` folder was removed
   on 2026-12-01 so that a pull no longer leaves duplicates.
@@ -230,7 +230,7 @@ else below is per computer and has to be done again on each one.
    rive game --verify
    rive game --test
    ```
-   Expect 0 errors and 77 tests passed.
+   Expect 0 errors and 78 tests passed.
 6. **Open the preview to play it:**
    ```powershell
    rive game
@@ -336,7 +336,7 @@ rules for agents: look types up with `rive schema`, read `rive docs <topic>`, ru
 | `game/scripts/director.luau` | Runs the game: bubbles, drag and drop, the throw, gaze, landing reactions |
 | `game/scripts/rules.luau`, `flow.luau`, `spring.luau`, `faces.luau`, `topics.luau` | Game rules, pool rows, spring motion, where eyes point, answer lists |
 | `game/scripts/picker.luau` | Which presidents react when an answer lands, and how. Its rules are tables and constants at the top of the file |
-| `game/tests/` | 77 unit tests |
+| `game/tests/` | 78 unit tests |
 
 Things that are easy to break:
 

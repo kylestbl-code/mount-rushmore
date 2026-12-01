@@ -38,7 +38,7 @@ The Rive project is the `game/` folder. Preview it with `rive game`.
 | spring | `scripts/spring.luau` | the damped spring behind every bubble move |
 | topics | `scripts/topics.luau` | answer lists per topic |
 | picker | `scripts/picker.luau` | which presidents react to an answer landing, and how |
-| tests | `tests/*_test.luau` | 77 cases, run with `rive game --test` |
+| tests | `tests/*_test.luau` | 78 cases, run with `rive game --test` |
 | fonts, scripts list | `assets.rml`, font files beside it | |
 | `Mountain` + `MountainVM`, `PresidentVM` | `mountain.rml`, `data.rml` | the rigged presidents; eyes driven through `GameVM.mountain` |
 | faces | `scripts/faces.luau` | where each president's eyes point to look at something |
