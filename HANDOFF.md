@@ -28,8 +28,7 @@ Everything is committed and pushed to a private GitHub repository,
 Kyle is refining art and timing. The Rive file is `mount-rushmore` (id 2759694) in his
 Personal Files; the link is in `game/rive.yaml`.
 
-**Last sync: a `rive push` on 2026-11-30** (revision "Roosevelt hair right half,
-Washington face shade"). A copy downloaded right after it matched the local files. Any
+**Last sync: a `rive push` on 2026-12-01** (revision "Second art pass and tint"). Any
 work in the editor since then, by Kyle or through the MCP server, puts the editor ahead:
 ask Kyle, or check (see "Checking the editor file without pulling" below).
 
@@ -66,7 +65,7 @@ Kyle's art list for the editor:
   `roosevelt-hair-r-shade`). Kyle drew it in Illustrator on an SVG export of the Mountain
   artboard (`tools/rml_to_svg.py` writes one). It was added to `mountain.rml` and pushed,
   before the two modes were agreed; a change like it now goes through the MCP server.
-- Done 2026-12-01, in the local files and NOT YET PUSHED to Rive: Kyle's second art pass,
+- Done 2026-12-01 and pushed to Rive: Kyle's second art pass,
   from `exports/Mountain-v2.svg` (drawn in Illustrator). All four heads moved and grew
   (applied on the `<name>-group` nodes; `scripts/faces.luau` eye positions updated to
   match), about 30 rock shapes were added, several rocks were reshaped, `rock-panel` was
@@ -75,10 +74,18 @@ Kyle's art list for the editor:
   follow the Rive file, not the SVG. The cast shadows stay pinned and clipped as before.
   Known differences from the SVG: strokes scale with the heads (Illustrator left them
   unscaled), and the corner rocks sit under the frame (the SVG has them over it).
-- Hue, in progress: `tools/tint_svg.py` tints an SVG export the way a Color-blend solid
-  does, for choosing the look. First try: `#FA6E64` on everything but the sky and frame,
-  80%, darks crushed slightly (`exports/Mountain-tint-preview.svg`). Nothing is tinted in
-  the Rive file yet.
+- Tint, baked 2026-12-01: the art is no longer grey. `tools/bake_tint.py` holds the recipe
+  Kyle chose (pink `#FA96C8` at 75% everywhere with the darks crushed slightly; Washington
+  and his rocks plus blue `#469BCA` 15% and 6% darker; Jefferson, the rock in front of him
+  and the strip beside Roosevelt plus red `#FA6E64` 20%; Lincoln and his rocks plus blue
+  10%; sky `#FFC98A` with beam `#FFE2B8`; frame untouched). It reads the grey colours from
+  `art/mountain-grey.rml` and writes tinted ones into `game/mountain.rml`, matched by id,
+  so it can be re-run. **Change a grey colour in `art/mountain-grey.rml` and re-run the
+  tool; do not edit colours in `game/mountain.rml` or the next run overwrites them.** A
+  shape added later needs a copy in the grey file, or the tool lists it as not tinted.
+  `tools/tint_svg.py` previews a recipe on an SVG export without touching the project.
+  A tint changed in the Rive editor is not known to either tool: after a pull, copy the
+  new grey art across before baking again.
 
 **The editor file and the local `.rml` files are two copies, and nothing merges them.**
 Only one side should be edited at a time. In refinement mode that side is the editor. So:
