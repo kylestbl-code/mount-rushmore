@@ -19,7 +19,7 @@
             <Rectangle originX="0.5" originY="0.5" width="2000" height="1000" cornerRadiusTL="70" name="Outer" id="0:1204"/>
             <Rectangle y="-22" originX="0.5" originY="0.5" width="1968" height="924" cornerRadiusTL="56" name="Window" id="0:1205"/>
             <Fill fillRule="evenOdd" name="Fill" id="0:1206">
-                <SolidColor colorValue="FFE6E9EC" name="Color" id="0:1207"/>
+                <SolidColor colorValue="FFFFC98A" name="Color" id="0:1207"/>
             </Fill>
         </Shape>
         <Node name="Group" id="0:1208">

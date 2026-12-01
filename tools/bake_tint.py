@@ -26,8 +26,9 @@ BASE = [(PINK, 0.75)]
 WASHINGTON = BASE + [(BLUE, 0.15), ("*", 0.94)]     # and 6% darker
 JEFFERSON = BASE + [(RED, 0.20)]
 LINCOLN = BASE + [(BLUE, 0.10)]
-FIXED = {"sky": "FFC98A", "sky-beam": "FFE2B8"}      # set outright
-UNTOUCHED = {"frame"}
+# Set outright. Kyle made the frame the sky colour in the Rive editor on 2026-12-01.
+FIXED = {"sky": "FFC98A", "sky-beam": "FFE2B8", "frame": "FFC98A"}
+UNTOUCHED = set()
 
 RULES = [                                            # first match wins
     ("washington-shadow", BASE), ("jefferson-shadow-on-rock", JEFFERSON),

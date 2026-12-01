@@ -78,7 +78,8 @@ Kyle's art list for the editor:
   Kyle chose (pink `#FA96C8` at 75% everywhere with the darks crushed slightly; Washington
   and his rocks plus blue `#469BCA` 15% and 6% darker; Jefferson, the rock in front of him
   and the strip beside Roosevelt plus red `#FA6E64` 20%; Lincoln and his rocks plus blue
-  10%; sky `#FFC98A` with beam `#FFE2B8`; frame untouched). It reads the grey colours from
+  10%; sky `#FFC98A` with beam `#FFE2B8`; frame `#FFC98A`, which Kyle set in the Rive
+  editor and was carried back here the same day). It reads the grey colours from
   `art/mountain-grey.rml` and writes tinted ones into `game/mountain.rml`, matched by id,
   so it can be re-run. **Change a grey colour in `art/mountain-grey.rml` and re-run the
   tool; do not edit colours in `game/mountain.rml` or the next run overwrites them.** A
