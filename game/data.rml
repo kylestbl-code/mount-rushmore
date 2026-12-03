@@ -43,6 +43,7 @@
         <ViewModelPropertyString name="filledLabel" id="0:62001"/>
         <ViewModelPropertyTrigger name="save" id="0:62002"/>
         <ViewModelPropertyNumber name="fullHeight" id="0:71001"/>
+        <ViewModelPropertyNumber name="minListHeight" id="0:71100"/>
         <ViewModelInstance exports="true" name="Default" id="0:141">
             <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:142" id="0:1164"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:143" id="0:1165"/>
@@ -59,6 +60,7 @@
             <ViewModelInstanceString propertyValue="0" viewModelPropertyId="0:62001" id="0:62003"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:62002" id="0:62004"/>
             <ViewModelInstanceNumber viewModelPropertyId="0:71001" id="0:71002"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:71100" id="0:71101"/>
         </ViewModelInstance>
     </ViewModel>
     <ViewModel defaultInstanceId="0:165" name="MountainVM" id="0:160">

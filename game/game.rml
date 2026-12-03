@@ -12,7 +12,7 @@
             </ScriptedLayout>
         </LayoutComponent>
         <LayoutComponent styleId="0:11" name="Root" id="0:10">
-            <LayoutComponentStyle gapHorizontal="24" paddingLeft="40" paddingRight="40" paddingTop="24" paddingBottom="24" layoutAlignmentType="topLeft" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Root Style" id="0:11"/>
+            <LayoutComponentStyle gapHorizontal="24" paddingLeft="1" paddingRight="1" paddingTop="1" paddingBottom="1" layoutAlignmentType="topLeft" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Root Style" id="0:11"/>
             <LayoutComponent styleId="0:60809" name="Main" id="0:60808">
                 <LayoutComponentStyle gapVertical="16" layoutAlignmentType="topCenter" flexDirectionValue="column" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Main Style" id="0:60809"/>
                 <LayoutComponent styleId="0:60703" name="ArtRow" id="0:60702">

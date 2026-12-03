@@ -216,6 +216,7 @@ the title block, Share and the topic list. The page talks to the game through `G
 | `topicIndex` (number, 1 to 5) | page → game | Set it to start a new round on that topic |
 | `reset` (trigger) | page → game | Start the current topic over |
 | `fullHeight` (number) | game → page | The height the game needs to show the whole list. Set the embed to this height and the page scrolls instead of the list |
+| `minListHeight` (number) | page → game | The least height the answer list is given in `fullHeight`, so a short topic (Big Ten) is not much shorter than the others. 0 means no minimum |
 | `save` (trigger) | game → page | Fires when Save is pressed |
 | `topicTitle`, `answer1` … `answer4` (strings) | game → page | What to save: read them when `save` fires |
 | `isFull`, `filledCount` | game → page | Whether all four slots are filled |
@@ -244,8 +245,27 @@ must come from `rive game --publish` (signed, needs `rive login`), which writes
 `game/build/mount-rushmore.riv`. Upload that to the Framer project and put its new URL in
 the component's File field.
 
-Still to build in Framer: the side panel (title, Share, topic buttons as bubbles), wiring
-the topic buttons to the component's Topic, and whatever Save does.
+**Later the same day.**
+
+- The game is flush: its own page margins are gone (Root padding is 1, so the panels'
+  border stroke is not clipped). The margins and the gap to the side panel are on the
+  `Game Row` stack in Framer, which Kyle capped at 1300 wide.
+- The side panel is built in Framer beside the game: logo image, title, Share (no action
+  yet) and the topic bubbles, a second code component `MountRushmoreTopics.tsx`. Clicking
+  a bubble sends a window event, `mount-rushmore-topic` with `detail.topic`, and the game
+  component listens for it.
+- The game only takes the mouse wheel when its list actually moves, so the page scrolls
+  with the cursor over the list.
+- The game component resizes the canvas in the same frame the game draws (no flash of
+  page colour on a topic change), and has controls for Min List (sets `minListHeight`,
+  300 now), Fill Screen (never shorter than the window below it) and Topic Scroll
+  (scroll to top on a topic change; off, Kyle did not like it).
+- The nav logo's Rive animation is switched off site-wide with the Animate control on
+  `RiveLogo.tsx`; it is not removed.
+
+Still to do in Framer: soften the topic click animation and make the neighbours respond,
+decide about "Woodstock '99 Performers" wrapping to two lines, a Share action, whatever
+Save does, and a narrow-screen layout.
 
 Also on 2026-12-03: the counter never reads 4 (it holds on "3 / 4", then Save replaces
 it), and the nav logo's Rive animation is switched off site-wide with the `RiveLogo`

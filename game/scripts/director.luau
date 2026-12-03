@@ -227,6 +227,9 @@ type Director = {
     contentHeight: number,
     -- The height last reported to the page through GameVM.fullHeight.
     fullHeight: number,
+    -- The least height the page wants the list to have (GameVM.minListHeight),
+    -- so a short topic does not make the game much shorter than the others.
+    minList: number,
     -- The row each answer belongs to, and the pool width those rows were made for.
     rowOf: { number },
     rowsWidth: number,
@@ -416,7 +419,7 @@ local function layout(self: Director)
     local below = self.size.y - (self.poolArea.y + self.poolArea.h)
     -- One spare point: a browser rounds the embed to whole pixels, and a list a
     -- hair too short would show its scrollbar.
-    local fullHeight = math.ceil(self.poolArea.y + POOL_PAD * 2 + flow.height + math.max(below, 0)) + 1
+    local fullHeight = math.ceil(self.poolArea.y + POOL_PAD * 2 + math.max(flow.height, self.minList) + math.max(below, 0)) + 1
     if fullHeight ~= self.fullHeight then
         self.fullHeight = fullHeight
         local property = if self.vm then self.vm:getNumber('fullHeight') else nil
@@ -566,6 +569,14 @@ function init(self: Director, context: Context): boolean
                 newGame(self, topicIndex.value)
                 context:markNeedsUpdate()
             end
+        end)
+    end
+    local minList = vm:getNumber('minListHeight')
+    if minList then
+        self.minList = math.max(minList.value, 0)
+        minList:addListener(function()
+            self.minList = math.max(minList.value, 0)
+            context:markNeedsUpdate()
         end)
     end
     -- The presidents' eyes are moved through GameVM.mountain.<name>.lookX / lookY.
@@ -1264,7 +1275,11 @@ function pointerScroll(self: Director, event: ScrollEvent)
                 end
             end
         end
-        event:hit()
+        -- Claim the wheel only when the list actually moved. When the whole list
+        -- is showing there is nothing to scroll, and the page should scroll.
+        if moved ~= 0 then
+            event:hit()
+        end
     end
 end
 
@@ -1299,6 +1314,7 @@ return function(context: Context): Layout<Director>
         scroll = 0,
         contentHeight = 0,
         fullHeight = 0,
+        minList = 0,
         rowOf = {},
         rowsWidth = -1,
         snap = true,
