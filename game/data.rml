@@ -58,7 +58,7 @@
             <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:153" id="0:1175"/>
             <ViewModelInstanceString propertyValue="0" viewModelPropertyId="0:62001" id="0:62003"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:62002" id="0:62004"/>
-            <ViewModelInstanceNumber propertyValue="860" viewModelPropertyId="0:71001" id="0:71002"/>
+            <ViewModelInstanceNumber viewModelPropertyId="0:71001" id="0:71002"/>
         </ViewModelInstance>
     </ViewModel>
     <ViewModel defaultInstanceId="0:165" name="MountainVM" id="0:160">

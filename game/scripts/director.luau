@@ -414,7 +414,9 @@ local function layout(self: Director)
     -- Tell the page how tall the game would be with the whole list showing, so
     -- it can size the embed and let the page do the scrolling.
     local below = self.size.y - (self.poolArea.y + self.poolArea.h)
-    local fullHeight = math.ceil(self.poolArea.y + POOL_PAD * 2 + flow.height + math.max(below, 0))
+    -- One spare point: a browser rounds the embed to whole pixels, and a list a
+    -- hair too short would show its scrollbar.
+    local fullHeight = math.ceil(self.poolArea.y + POOL_PAD * 2 + flow.height + math.max(below, 0)) + 1
     if fullHeight ~= self.fullHeight then
         self.fullHeight = fullHeight
         local property = if self.vm then self.vm:getNumber('fullHeight') else nil
@@ -457,7 +459,9 @@ local function publish(self: Director)
         full.value = Rules.isFull(game)
     end
     setString(vm, 'countLabel', string.format('%d / %d', filled, SLOT_COUNT))
-    setString(vm, 'filledLabel', tostring(filled))
+    -- The counter never reads 4: at four it holds on 3 for a moment and then
+    -- Save takes its place (Kyle, 2026-12-03).
+    setString(vm, 'filledLabel', tostring(math.min(filled, SLOT_COUNT - 1)))
     for i = 1, SLOT_COUNT do
         local answer = game.slots[i]
         setString(vm, 'answer' .. i, if answer ~= 0 then game.answers[answer] else '')

@@ -224,7 +224,32 @@ the title block, Share and the topic list. The page talks to the game through `G
 listening to it. `images/lincoln-logo.png` is no longer in the Rive file; it stays in the
 repo for the page to use.
 
-Next: build the page in Framer.
+### The Framer page (started 2026-12-03)
+
+The page is `/mount-rushmore` in the Framer project "Portfolio Site 3". It does not use
+Main Layout: it has the Top Nav bar component placed directly on it and no bottom bar.
+Under the nav is the code component `MountRushmoreGame.tsx`, which:
+
+- loads the Rive WebGL2 runtime (`@rive-app/webgl2@2.57.1`) from unpkg and plays the
+  `Game` artboard with `Fit.Layout`, filling the page width;
+- sets its own height from `fullHeight`, one frame after the game reports it (resizing
+  inside the callback re-enters the runtime and overflows its stack);
+- stays hidden until the game has drawn at its real height, then fades in over 0.25s.
+  Kyle tried placeholder panels with a hard cut and preferred the fade;
+- has a Topic control and an `onSave` event (topic and four answers); nothing is wired
+  to either yet.
+
+**Updating the game on the page.** A web runtime rejects unsigned scripts, so the file
+must come from `rive game --publish` (signed, needs `rive login`), which writes
+`game/build/mount-rushmore.riv`. Upload that to the Framer project and put its new URL in
+the component's File field.
+
+Still to build in Framer: the side panel (title, Share, topic buttons as bubbles), wiring
+the topic buttons to the component's Topic, and whatever Save does.
+
+Also on 2026-12-03: the counter never reads 4 (it holds on "3 / 4", then Save replaces
+it), and the nav logo's Rive animation is switched off site-wide with the `RiveLogo`
+component's Animate control (the poster shows instead; turn Animate back on to restore).
 
 ### Art and behaviour added since the animation review
 
