@@ -40,6 +40,8 @@
         <ViewModelPropertyString name="answer4" id="0:151"/>
         <ViewModelPropertyViewModel viewModelReferenceId="0:160" name="mountain" id="0:152"/>
         <ViewModelPropertyBoolean name="idleActing" id="0:153"/>
+        <ViewModelPropertyString name="filledLabel" id="0:62001"/>
+        <ViewModelPropertyTrigger name="save" id="0:62002"/>
         <ViewModelInstance exports="true" name="Default" id="0:141">
             <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:142" id="0:1164"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:143" id="0:1165"/>
@@ -53,6 +55,8 @@
             <ViewModelInstanceString viewModelPropertyId="0:151" id="0:1173"/>
             <ViewModelInstanceViewModel propertyValue="0:165" viewModelPropertyId="0:152" id="0:1174"/>
             <ViewModelInstanceBoolean propertyValue="true" viewModelPropertyId="0:153" id="0:1175"/>
+            <ViewModelInstanceString propertyValue="0" viewModelPropertyId="0:62001" id="0:62003"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:62002" id="0:62004"/>
         </ViewModelInstance>
     </ViewModel>
     <ViewModel defaultInstanceId="0:165" name="MountainVM" id="0:160">

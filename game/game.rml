@@ -12,65 +12,364 @@
             </ScriptedLayout>
         </LayoutComponent>
         <LayoutComponent styleId="0:11" name="Root" id="0:10">
-            <LayoutComponentStyle gapVertical="16" paddingLeft="40" paddingRight="40" paddingTop="24" paddingBottom="24" layoutAlignmentType="topCenter" flexDirectionValue="column" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Root Style" id="0:11"/>
-            <LayoutComponent styleId="0:21" name="Header" id="0:20">
-                <LayoutComponentStyle layoutAlignmentType="spaceBetweenCenter" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Header Style" id="0:21"/>
-                <LayoutComponent styleId="0:23" name="Title" id="0:22">
-                    <LayoutComponentStyle gapHorizontal="10" layoutAlignmentType="bottomLeft" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Title Style" id="0:23"/>
-                    <Text name="Title Lead" id="0:24">
-                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Title Lead Layout" id="0:1178"/>
-                        <TextStylePaint fontSize="30" fontAssetId="0:900" familyName="Cooper Hewitt" styleName="Bold" isCustomFont="true" name="Title Lead Style" id="0:25">
-                            <Fill name="Fill" id="0:1179">
-                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1180"/>
-                            </Fill>
-                        </TextStylePaint>
-                        <TextValueRun styleId="0:25" text="MOUNT RUSHMORE:" name="Run" id="0:1181"/>
-                    </Text>
-                    <Text name="Topic" id="0:26">
-                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Topic Layout" id="0:1182"/>
-                        <TextStylePaint fontSize="30" fontAssetId="0:902" familyName="Cooper Hewitt" styleName="Medium" isCustomFont="true" name="Topic Style" id="0:27">
-                            <Fill name="Fill" id="0:1183">
-                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1184"/>
-                            </Fill>
-                        </TextStylePaint>
-                        <TextValueRun styleId="0:27" text="Topic" name="Run" id="0:1185">
-                            <DataBindContext sourcePathIds="0:140-0:144" propertyKey="268" id="0:1186"/>
-                        </TextValueRun>
-                    </Text>
-                </LayoutComponent>
-                <Text name="Count" id="0:28">
-                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Count Layout" id="0:1187"/>
-                    <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Count Style" id="0:29">
-                        <Fill name="Fill" id="0:1188">
-                            <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1189"/>
+            <LayoutComponentStyle gapHorizontal="24" paddingLeft="40" paddingRight="40" paddingTop="24" paddingBottom="24" layoutAlignmentType="topLeft" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Root Style" id="0:11"/>
+            <LayoutComponent width="280" styleId="0:60807" name="Side" id="0:60806">
+                <LayoutComponentStyle gapVertical="14" paddingLeft="20" paddingRight="20" paddingTop="20" paddingBottom="20" layoutAlignmentType="topLeft" flexDirectionValue="column" cornerRadiusTL="26" cornerRadiusTR="26" cornerRadiusBL="26" cornerRadiusBR="26" layoutHeightScaleType="fill" name="Side Style" id="0:60807"/>
+                <Text name="Side Kicker" id="0:60778">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Side Kicker Layout" id="0:60779"/>
+                    <TextStylePaint fontSize="14" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Side Kicker Style" id="0:60780">
+                        <Fill name="Fill" id="0:60781">
+                            <SolidColor colorValue="991D1D1D" name="Color" id="0:60782"/>
                         </Fill>
                     </TextStylePaint>
-                    <TextValueRun styleId="0:29" text="0 / 4" name="Run" id="0:1190">
-                        <DataBindContext sourcePathIds="0:140-0:146" propertyKey="268" id="0:1191"/>
-                    </TextValueRun>
+                    <TextValueRun styleId="0:60780" text="WHAT IS THIS?" name="Run" id="0:60783"/>
                 </Text>
-            </LayoutComponent>
-            <LayoutComponent width="700" height="350" styleId="0:31" name="Mountain" id="0:30">
-                <LayoutComponentStyle name="Mountain Style" id="0:31"/>
-                <NestedArtboardLeaf fit="contain" artboardId="0:400" dataBindPathIds="0:140-0:152" name="Mountain Art" id="0:32">
-                    <NestedStateMachine animationId="0:600" name="Mountain States" id="0:1192"/>
-                </NestedArtboardLeaf>
-            </LayoutComponent>
-            <LayoutComponent height="90" styleId="0:41" name="SlotArea" id="0:40">
-                <LayoutComponentStyle layoutWidthScaleType="fill" name="SlotArea Style" id="0:41"/>
-            </LayoutComponent>
-            <LayoutComponent styleId="0:51" name="PoolArea" id="0:50">
-                <LayoutComponentStyle paddingLeft="20" paddingRight="20" paddingTop="20" paddingBottom="20" cornerRadiusTL="26" cornerRadiusTR="26" cornerRadiusBL="26" cornerRadiusBR="26" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="PoolArea Style" id="0:51"/>
-                <Fill name="Fill" id="0:1193">
-                    <SolidColor colorValue="FFFFF0B3" name="Color" id="0:1194"/>
+                <LayoutComponent clip="true" styleId="0:60715" name="Logo" id="0:60714">
+                    <LayoutComponentStyle aspectRatio="1" aspectRatioAxisValue="width" cornerRadiusTL="24" cornerRadiusTR="24" cornerRadiusBL="24" cornerRadiusBR="24" layoutWidthScaleType="fill" name="Logo Style" id="0:60715"/>
+                    <Image assetId="0:60940" fit="cover" name="Logo Art" id="0:60711">
+                        <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Logo Art Layout" id="0:60941"/>
+                    </Image>
+                    <Stroke name="Border" id="0:60712">
+                        <SolidColor colorValue="FF1D1D1D" name="Color" id="0:60713"/>
+                    </Stroke>
+                </LayoutComponent>
+                <LayoutComponent styleId="0:69301" name="Side Heading" id="0:69300">
+                    <LayoutComponentStyle gapVertical="4" layoutAlignmentType="topLeft" flexDirectionValue="column" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Side Heading Style" id="0:69301"/>
+                    <Text name="Side Title" id="0:60784">
+                        <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Side Title Layout" id="0:60785"/>
+                        <TextStylePaint fontSize="24" fontAssetId="0:900" familyName="Cooper Hewitt" styleName="Bold" isCustomFont="true" name="Side Title Style" id="0:60786">
+                            <Fill name="Fill" id="0:60787">
+                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:60788"/>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:60786" text="MOUNT RUSHMORE" name="Run" id="0:60789"/>
+                    </Text>
+                    <Text sizingValue="autoHeight" name="Side Description" id="0:60790">
+                        <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Side Description Layout" id="0:60791"/>
+                        <TextStylePaint fontSize="16" fontAssetId="0:902" familyName="Cooper Hewitt" styleName="Medium" isCustomFont="true" name="Side Description Style" id="0:60792">
+                            <Fill name="Fill" id="0:60793">
+                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:60794"/>
+                            </Fill>
+                        </TextStylePaint>
+                        <TextValueRun styleId="0:60792" text="Rank the top 4 of any topic." name="Run" id="0:60795"/>
+                    </Text>
+                </LayoutComponent>
+                <LayoutComponent styleId="0:60943" name="Share Row" id="0:60942">
+                    <LayoutComponentStyle layoutAlignmentType="center" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Share Row Style" id="0:60943"/>
+                    <LayoutComponent styleId="0:60727" name="Share" id="0:60726">
+                        <LayoutComponentStyle paddingLeft="14" paddingRight="14" paddingTop="12" paddingBottom="12" layoutAlignmentType="center" cornerRadiusTL="20" cornerRadiusTR="20" cornerRadiusBL="20" cornerRadiusBR="20" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Share Style" id="0:60727"/>
+                        <Text name="Share Label" id="0:60716">
+                            <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Share Label Layout" id="0:60717"/>
+                            <TextStylePaint fontSize="21" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Share Label Style" id="0:60718">
+                                <Fill name="Fill" id="0:60719">
+                                    <SolidColor colorValue="FFF8F2ED" name="Color" id="0:60720"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:60718" text="Share" name="Run" id="0:60721"/>
+                        </Text>
+                        <Fill name="Fill" id="0:60722">
+                            <SolidColor colorValue="FF1D1D1D" name="Color" id="0:60723"/>
+                        </Fill>
+                    </LayoutComponent>
+                </LayoutComponent>
+                <LayoutComponent height="1" styleId="0:60731" name="Divider" id="0:60730">
+                    <LayoutComponentStyle layoutWidthScaleType="fill" name="Divider Style" id="0:60731"/>
+                    <Fill name="Fill" id="0:60728">
+                        <SolidColor colorValue="331D1D1D" name="Color" id="0:60729"/>
+                    </Fill>
+                </LayoutComponent>
+                <Text name="Topics Kicker" id="0:60796">
+                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Topics Kicker Layout" id="0:60797"/>
+                    <TextStylePaint fontSize="14" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Topics Kicker Style" id="0:60798">
+                        <Fill name="Fill" id="0:60799">
+                            <SolidColor colorValue="991D1D1D" name="Color" id="0:60800"/>
+                        </Fill>
+                    </TextStylePaint>
+                    <TextValueRun styleId="0:60798" text="TOPICS" name="Run" id="0:60801"/>
+                </Text>
+                <LayoutComponent styleId="0:60777" name="Topics" id="0:60776">
+                    <LayoutComponentStyle gapVertical="4" flexDirectionValue="column" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topics Style" id="0:60777"/>
+                    <LayoutComponent styleId="0:60743" name="Topic 1" id="0:60742">
+                        <LayoutComponentStyle paddingLeft="14" paddingRight="14" paddingTop="12" paddingBottom="12" layoutAlignmentType="centerLeft" cornerRadiusTL="14" cornerRadiusTR="14" cornerRadiusBL="14" cornerRadiusBR="14" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 1 Style" id="0:60743"/>
+                        <Text sizingValue="autoHeight" name="Topic 1 Label" id="0:60732">
+                            <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 1 Label Layout" id="0:60733"/>
+                            <TextStylePaint fontSize="21" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Topic 1 Label Style" id="0:60734">
+                                <Fill name="Fill" id="0:60735">
+                                    <SolidColor colorValue="FFF8F2ED" name="Color" id="0:60736"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:60734" text="US States" name="Run" id="0:60737"/>
+                        </Text>
+                        <Fill name="Fill" id="0:60738">
+                            <SolidColor colorValue="FF1D1D1D" name="Color" id="0:60739"/>
+                        </Fill>
+                    </LayoutComponent>
+                    <LayoutComponent styleId="0:60751" name="Topic 2" id="0:60750">
+                        <LayoutComponentStyle paddingLeft="14" paddingRight="14" paddingTop="10" paddingBottom="10" layoutAlignmentType="centerLeft" cornerRadiusTL="14" cornerRadiusTR="14" cornerRadiusBL="14" cornerRadiusBR="14" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 2 Style" id="0:60751"/>
+                        <Text sizingValue="autoHeight" name="Topic 2 Label" id="0:60744">
+                            <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 2 Label Layout" id="0:60745"/>
+                            <TextStylePaint fontSize="18" fontAssetId="0:902" familyName="Cooper Hewitt" styleName="Medium" isCustomFont="true" name="Topic 2 Label Style" id="0:60746">
+                                <Fill name="Fill" id="0:60747">
+                                    <SolidColor colorValue="FF1D1D1D" name="Color" id="0:60748"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:60746" text="Woodstock &apos;99 Performers" name="Run" id="0:60749"/>
+                        </Text>
+                    </LayoutComponent>
+                    <LayoutComponent styleId="0:60759" name="Topic 3" id="0:60758">
+                        <LayoutComponentStyle paddingLeft="14" paddingRight="14" paddingTop="10" paddingBottom="10" layoutAlignmentType="centerLeft" cornerRadiusTL="14" cornerRadiusTR="14" cornerRadiusBL="14" cornerRadiusBR="14" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 3 Style" id="0:60759"/>
+                        <Text sizingValue="autoHeight" name="Topic 3 Label" id="0:60752">
+                            <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 3 Label Layout" id="0:60753"/>
+                            <TextStylePaint fontSize="18" fontAssetId="0:902" familyName="Cooper Hewitt" styleName="Medium" isCustomFont="true" name="Topic 3 Label Style" id="0:60754">
+                                <Fill name="Fill" id="0:60755">
+                                    <SolidColor colorValue="991D1D1D" name="Color" id="0:60756"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:60754" text="Topic three" name="Run" id="0:60757"/>
+                        </Text>
+                    </LayoutComponent>
+                    <LayoutComponent styleId="0:60767" name="Topic 4" id="0:60766">
+                        <LayoutComponentStyle paddingLeft="14" paddingRight="14" paddingTop="10" paddingBottom="10" layoutAlignmentType="centerLeft" cornerRadiusTL="14" cornerRadiusTR="14" cornerRadiusBL="14" cornerRadiusBR="14" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 4 Style" id="0:60767"/>
+                        <Text sizingValue="autoHeight" name="Topic 4 Label" id="0:60760">
+                            <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 4 Label Layout" id="0:60761"/>
+                            <TextStylePaint fontSize="18" fontAssetId="0:902" familyName="Cooper Hewitt" styleName="Medium" isCustomFont="true" name="Topic 4 Label Style" id="0:60762">
+                                <Fill name="Fill" id="0:60763">
+                                    <SolidColor colorValue="991D1D1D" name="Color" id="0:60764"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:60762" text="Topic four" name="Run" id="0:60765"/>
+                        </Text>
+                    </LayoutComponent>
+                    <LayoutComponent styleId="0:60775" name="Topic 5" id="0:60774">
+                        <LayoutComponentStyle paddingLeft="14" paddingRight="14" paddingTop="10" paddingBottom="10" layoutAlignmentType="centerLeft" cornerRadiusTL="14" cornerRadiusTR="14" cornerRadiusBL="14" cornerRadiusBR="14" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 5 Style" id="0:60775"/>
+                        <Text sizingValue="autoHeight" name="Topic 5 Label" id="0:60768">
+                            <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Topic 5 Label Layout" id="0:60769"/>
+                            <TextStylePaint fontSize="18" fontAssetId="0:902" familyName="Cooper Hewitt" styleName="Medium" isCustomFont="true" name="Topic 5 Label Style" id="0:60770">
+                                <Fill name="Fill" id="0:60771">
+                                    <SolidColor colorValue="991D1D1D" name="Color" id="0:60772"/>
+                                </Fill>
+                            </TextStylePaint>
+                            <TextValueRun styleId="0:60770" text="Topic five" name="Run" id="0:60773"/>
+                        </Text>
+                    </LayoutComponent>
+                </LayoutComponent>
+                <Fill name="Fill" id="0:60802">
+                    <SolidColor colorValue="FFF9EA60" name="Color" id="0:60803"/>
                 </Fill>
-                <Fill fillRule="clockwise" name="Inner Shadow" id="0:1195">
-                    <SolidColor colorValue="33A02800" name="Color" id="0:1196"/>
-                    <Feather strength="0" offsetY="-8" inner="true" name="Feather" id="0:1197"/>
+                <Fill fillRule="clockwise" name="Inner Shadow" id="0:60930">
+                    <SolidColor colorValue="33A02800" name="Color" id="0:60931"/>
+                    <Feather strength="0" offsetY="-8" inner="true" name="Feather" id="0:60932"/>
                 </Fill>
-                <Stroke name="Border" id="0:1198">
-                    <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1199"/>
+                <Stroke name="Border" id="0:60804">
+                    <SolidColor colorValue="FF1D1D1D" name="Color" id="0:60805"/>
                 </Stroke>
+            </LayoutComponent>
+            <LayoutComponent styleId="0:60809" name="Main" id="0:60808">
+                <LayoutComponentStyle gapVertical="16" layoutAlignmentType="topCenter" flexDirectionValue="column" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Main Style" id="0:60809"/>
+                <LayoutComponent styleId="0:60703" name="ArtRow" id="0:60702">
+                    <LayoutComponentStyle paddingLeft="20" paddingRight="20" paddingTop="28" paddingBottom="36" layoutAlignmentType="topCenter" cornerRadiusTL="26" cornerRadiusTR="26" cornerRadiusBL="26" cornerRadiusBR="26" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="ArtRow Style" id="0:60703"/>
+                    <LayoutComponent styleId="0:60701" name="Column" id="0:60700">
+                        <LayoutComponentStyle gapVertical="16" maxWidth="800" maxWidthUnitsValue="points" layoutAlignmentType="topCenter" flexDirectionValue="column" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Column Style" id="0:60701"/>
+                        <LayoutComponent styleId="0:21" name="Header" id="0:20">
+                            <LayoutComponentStyle layoutAlignmentType="spaceBetweenCenter" layoutWidthScaleType="fill" layoutHeightScaleType="hug" name="Header Style" id="0:21"/>
+                            <LayoutComponent styleId="0:23" name="Title" id="0:22">
+                                <LayoutComponentStyle gapHorizontal="10" layoutAlignmentType="bottomLeft" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Title Style" id="0:23"/>
+                                <Text name="Title Lead" id="0:24">
+                                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Title Lead Layout" id="0:1178"/>
+                                    <TextStylePaint fontSize="30" fontAssetId="0:900" familyName="Cooper Hewitt" styleName="Bold" isCustomFont="true" name="Title Lead Style" id="0:25">
+                                        <Fill name="Fill" id="0:1179">
+                                            <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1180"/>
+                                        </Fill>
+                                    </TextStylePaint>
+                                    <TextValueRun styleId="0:25" text="MOUNT RUSHMORE:" name="Run" id="0:1181"/>
+                                    <TextModifierGroup modifyTranslation="true" y="-3" name="Colon Lift" id="0:69310">
+                                        <TextModifierRange modifyFrom="0.94" modifyTo="1" name="Colon" id="0:69311"/>
+                                    </TextModifierGroup>
+                                </Text>
+                                <Text name="Topic" id="0:26">
+                                    <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Topic Layout" id="0:1182"/>
+                                    <TextStylePaint fontSize="30" fontAssetId="0:902" familyName="Cooper Hewitt" styleName="Medium" isCustomFont="true" name="Topic Style" id="0:27">
+                                        <Fill name="Fill" id="0:1183">
+                                            <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1184"/>
+                                        </Fill>
+                                    </TextStylePaint>
+                                    <TextValueRun styleId="0:27" text="Topic" name="Run" id="0:1185">
+                                        <DataBindContext sourcePathIds="0:140-0:144" propertyKey="268" id="0:1186"/>
+                                    </TextValueRun>
+                                </Text>
+                            </LayoutComponent>
+                            <LayoutComponent width="96" height="30" styleId="0:62005" name="Counter" id="0:62006">
+                                <LayoutComponentStyle name="Counter Style" id="0:62005"/>
+                                <Node name="Digits" id="0:62010">
+                                    <Text x="30" y="15" originX="0.5" originY="0.5" name="Count Left" id="0:62101">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Count Left Style" id="0:62011">
+                                            <Fill name="Fill" id="0:62014">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:62015"/>
+                                                <Feather strength="0" name="Blur" id="0:69001"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:62011" text="0" name="Run" id="0:62012">
+                                        <DataBindContext sourcePathIds="0:140-0:62001" propertyKey="268" id="0:62013"/>
+                                    </TextValueRun>
+                                    </Text>
+                                    <Text x="30" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Left Echo 1" id="0:65000">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:65001">
+                                            <Fill name="Fill" id="0:65002">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:65003"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:65001" text="4" name="Run" id="0:65004"/>
+                                    </Text>
+                                    <Text x="30" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Left Echo 2" id="0:65056">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:65057">
+                                            <Fill name="Fill" id="0:65058">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:65059"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:65057" text="4" name="Run" id="0:65060"/>
+                                    </Text>
+                                    <Text x="30" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Left Echo 3" id="0:65117">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:65118">
+                                            <Fill name="Fill" id="0:65119">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:65120"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:65118" text="4" name="Run" id="0:65121"/>
+                                    </Text>
+                                    <Text x="30" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Left Echo 4" id="0:67000">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:67001">
+                                            <Fill name="Fill" id="0:67002">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:67003"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:67001" text="4" name="Run" id="0:67004"/>
+                                    </Text>
+                                    <Text x="30" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Left Echo 5" id="0:67027">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:67028">
+                                            <Fill name="Fill" id="0:67029">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:67030"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:67028" text="4" name="Run" id="0:67031"/>
+                                    </Text>
+                                    <Shape x="48" y="15" rotation="0.3" name="Count Slash" id="0:62103">
+                                        <Rectangle cornerRadiusTL="1.1" width="2.2" height="21" name="Bar" id="0:62016"/>
+                                        <Fill fillRule="clockwise" name="Fill" id="0:62017">
+                                            <SolidColor colorValue="FF1D1D1D" name="Color" id="0:62018"/>
+                                            <Feather strength="0" name="Blur" id="0:69003"/>
+                                        </Fill>
+                                    </Shape>
+                                    <Text x="66" y="15" originX="0.5" originY="0.5" name="Count Right" id="0:62102">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Count Right Style" id="0:62019">
+                                            <Fill name="Fill" id="0:62021">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:62022"/>
+                                                <Feather strength="0" name="Blur" id="0:69002"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:62019" text="4" name="Run" id="0:62020"/>
+                                    </Text>
+                                    <Text x="66" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Right Echo 1" id="0:65183">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:65184">
+                                            <Fill name="Fill" id="0:65185">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:65186"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:65184" text="4" name="Run" id="0:65187"/>
+                                    </Text>
+                                    <Text x="66" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Right Echo 2" id="0:65239">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:65240">
+                                            <Fill name="Fill" id="0:65241">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:65242"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:65240" text="4" name="Run" id="0:65243"/>
+                                    </Text>
+                                    <Text x="66" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Right Echo 3" id="0:65300">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:65301">
+                                            <Fill name="Fill" id="0:65302">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:65303"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:65301" text="4" name="Run" id="0:65304"/>
+                                    </Text>
+                                    <Text x="66" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Right Echo 4" id="0:67189">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:67190">
+                                            <Fill name="Fill" id="0:67191">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:67192"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:67190" text="4" name="Run" id="0:67193"/>
+                                    </Text>
+                                    <Text x="66" y="15" originX="0.5" originY="0.5" opacity="0" name="Count Right Echo 5" id="0:67216">
+                                        <TextStylePaint fontSize="22" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Echo Style" id="0:67217">
+                                            <Fill name="Fill" id="0:67218">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:67219"/>
+                                            </Fill>
+                                        </TextStylePaint>
+                                        <TextValueRun styleId="0:67217" text="4" name="Run" id="0:67220"/>
+                                    </Text>
+                                </Node>
+                                <Node x="48" y="15" name="Save Press" id="0:62104">
+                                    <Node scaleX="0" scaleY="0" opacity="0" name="Save Pop" id="0:62105">
+                                        <Text originX="0.5" originY="0.5" y="1" opacity="0" name="Save Label" id="0:62107">
+                                            <TextStylePaint fontSize="20" fontAssetId="0:900" familyName="Cooper Hewitt" styleName="Bold" isCustomFont="true" name="Save Label Style" id="0:62023">
+                                                <Fill name="Fill" id="0:62024">
+                                                    <SolidColor colorValue="FF1D1D1D" name="Color" id="0:62025"/>
+                                                </Fill>
+                                            </TextStylePaint>
+                                            <TextValueRun styleId="0:62023" text="SAVE" name="Run" id="0:62026"/>
+                                        </Text>
+                                        <Shape name="Save Body" id="0:62027">
+                                            <Rectangle cornerRadiusTL="20" width="12" height="40" name="Box" id="0:62106"/>
+                                            <Fill name="Fill" id="0:62028">
+                                                <SolidColor colorValue="FFFA96C8" name="Color" id="0:62029"/>
+                                            </Fill>
+                                            <Fill fillRule="clockwise" name="Inner Shadow" id="0:62030">
+                                                <SolidColor colorValue="33A02800" name="Color" id="0:62031"/>
+                                                <Feather strength="0" offsetY="-5" inner="true" name="Feather" id="0:62032"/>
+                                            </Fill>
+                                            <Stroke name="Border" id="0:62033">
+                                                <SolidColor colorValue="FF1D1D1D" name="Color" id="0:62034"/>
+                                            </Stroke>
+                                        </Shape>
+                                    </Node>
+                                </Node>
+                            </LayoutComponent>
+                        </LayoutComponent>
+                        <LayoutComponent styleId="0:31" name="Mountain" id="0:30">
+                            <LayoutComponentStyle aspectRatio="2" aspectRatioAxisValue="width" layoutWidthScaleType="fill" name="Mountain Style" id="0:31"/>
+                            <NestedArtboardLeaf fit="contain" artboardId="0:400" dataBindPathIds="0:140-0:152" name="Mountain Art" id="0:32">
+                                <NestedStateMachine animationId="0:600" name="Mountain States" id="0:1192"/>
+                            </NestedArtboardLeaf>
+                        </LayoutComponent>
+                        <LayoutComponent height="90" styleId="0:41" name="SlotArea" id="0:40">
+                            <LayoutComponentStyle layoutWidthScaleType="fill" name="SlotArea Style" id="0:41"/>
+                        </LayoutComponent>
+                    </LayoutComponent>
+                    <Fill name="Fill" id="0:60902">
+                        <SolidColor colorValue="FFFFF0B3" name="Color" id="0:60903"/>
+                    </Fill>
+                    <Fill fillRule="clockwise" name="Inner Shadow" id="0:60904">
+                        <SolidColor colorValue="33A02800" name="Color" id="0:60905"/>
+                        <Feather strength="0" offsetY="-8" inner="true" name="Feather" id="0:60906"/>
+                    </Fill>
+                    <Stroke name="Border" id="0:60907">
+                        <SolidColor colorValue="FF1D1D1D" name="Color" id="0:60908"/>
+                    </Stroke>
+                </LayoutComponent>
+                <LayoutComponent styleId="0:51" name="PoolArea" id="0:50">
+                    <LayoutComponentStyle paddingLeft="20" paddingRight="20" paddingTop="20" paddingBottom="20" cornerRadiusTL="26" cornerRadiusTR="26" cornerRadiusBL="26" cornerRadiusBR="26" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="PoolArea Style" id="0:51"/>
+                    <Fill name="Fill" id="0:1193">
+                        <SolidColor colorValue="FFFFF0B3" name="Color" id="0:1194"/>
+                    </Fill>
+                    <Fill fillRule="clockwise" name="Inner Shadow" id="0:1195">
+                        <SolidColor colorValue="33A02800" name="Color" id="0:1196"/>
+                        <Feather strength="0" offsetY="-8" inner="true" name="Feather" id="0:1197"/>
+                    </Fill>
+                    <Stroke name="Border" id="0:1198">
+                        <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1199"/>
+                    </Stroke>
+                </LayoutComponent>
             </LayoutComponent>
         </LayoutComponent>
         <StateMachine name="Game States" id="0:7">
@@ -82,7 +381,1887 @@
                     <StateTransition stateToId="0:12" id="0:1203"/>
                 </EntryState>
             </StateMachineLayer>
+            <StateMachineLayer name="Save" id="0:62242">
+                <AnimationState animationId="0:62201" x="200" id="0:62301">
+                    <StateTransition stateToId="0:62302" id="0:62243">
+                        <TransitionViewModelCondition id="0:62244">
+                            <TransitionPropertyViewModelComparator id="0:62245">
+                                <BindablePropertyBoolean id="0:62246">
+                                    <DataBindContext sourcePathIds="0:140-0:147" propertyKey="634" id="0:62247"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true" id="0:62248"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="0:62207" x="200" y="100" id="0:62302">
+                    <StateTransition stateToId="0:62303" duration="60" enableEarlyExit="true" id="0:62249">
+                        <TransitionViewModelCondition id="0:62250">
+                            <TransitionPropertyViewModelComparator id="0:62251">
+                                <BindablePropertyBoolean id="0:62252">
+                                    <DataBindContext sourcePathIds="0:140-0:147" propertyKey="634" id="0:62253"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="false" id="0:62254"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="0:62203" x="200" y="200" id="0:62303">
+                    <StateTransition stateToId="0:62302" duration="60" enableEarlyExit="true" id="0:62255">
+                        <TransitionViewModelCondition id="0:62256">
+                            <TransitionPropertyViewModelComparator id="0:62257">
+                                <BindablePropertyBoolean id="0:62258">
+                                    <DataBindContext sourcePathIds="0:140-0:147" propertyKey="634" id="0:62259"/>
+                                </BindablePropertyBoolean>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueBooleanComparator value="true" id="0:62260"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                    <StateTransition stateToId="0:62301" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" id="0:62261"/>
+                </AnimationState>
+                <AnyState x="200" y="-120" id="0:62262"/>
+                <ExitState x="400" y="-120" id="0:62263"/>
+                <EntryState id="0:62264">
+                    <StateTransition stateToId="0:62301" id="0:62265"/>
+                </EntryState>
+            </StateMachineLayer>
+            <StateMachineLayer name="Save Press" id="0:62266">
+                <AnimationState animationId="0:62204" x="200" id="0:62304">
+                    <StateTransition stateToId="0:62305" id="0:62267">
+                        <TransitionViewModelCondition id="0:62237">
+                            <TransitionPropertyViewModelComparator id="0:62238">
+                                <BindablePropertyTrigger id="0:62239">
+                                    <DataBindContext sourcePathIds="0:140-0:62002" propertyKey="686" id="0:62240"/>
+                                </BindablePropertyTrigger>
+                            </TransitionPropertyViewModelComparator>
+                            <TransitionValueTriggerComparator id="0:62241"/>
+                        </TransitionViewModelCondition>
+                    </StateTransition>
+                </AnimationState>
+                <AnimationState animationId="0:62205" x="200" y="100" id="0:62305">
+                    <StateTransition stateToId="0:62304" enableExitTime="true" exitTimeIsPercetange="true" exitTime="100" id="0:62268"/>
+                </AnimationState>
+                <AnyState x="200" y="-120" id="0:62269"/>
+                <ExitState x="400" y="-120" id="0:62270"/>
+                <EntryState id="0:62271">
+                    <StateTransition stateToId="0:62304" id="0:62272"/>
+                </EntryState>
+            </StateMachineLayer>
         </StateMachine>
         <LinearAnimation name="Idle" id="0:6"/>
+        <LinearAnimation duration="1" name="Save Hidden" id="0:62201">
+            <KeyedObject objectId="0:62016" id="0:69201">
+                <KeyedProperty property="width" id="0:69202">
+                    <KeyFrameDouble value="2.2" frame="0" id="0:69203"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69001" id="0:69101">
+                <KeyedProperty property="strength" id="0:69102">
+                    <KeyFrameDouble value="0" frame="0" id="0:69103"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69002" id="0:69104">
+                <KeyedProperty property="strength" id="0:69105">
+                    <KeyFrameDouble value="0" frame="0" id="0:69106"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69003" id="0:69107">
+                <KeyedProperty property="strength" id="0:69108">
+                    <KeyFrameDouble value="0" frame="0" id="0:69109"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62101" id="0:64000">
+                <KeyedProperty property="x" id="0:64001">
+                    <KeyFrameDouble value="30" frame="0" id="0:64002"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:64003">
+                    <KeyFrameDouble value="0" frame="0" id="0:64004"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64005">
+                    <KeyFrameDouble value="1" frame="0" id="0:64006"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:64007">
+                    <KeyFrameDouble value="1" frame="0" id="0:64008"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:64009">
+                    <KeyFrameDouble value="1" frame="0" id="0:64010"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62102" id="0:64011">
+                <KeyedProperty property="x" id="0:64012">
+                    <KeyFrameDouble value="66" frame="0" id="0:64013"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:64014">
+                    <KeyFrameDouble value="0" frame="0" id="0:64015"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64016">
+                    <KeyFrameDouble value="1" frame="0" id="0:64017"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:64018">
+                    <KeyFrameDouble value="1" frame="0" id="0:64019"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:64020">
+                    <KeyFrameDouble value="1" frame="0" id="0:64021"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62103" id="0:64022">
+                <KeyedProperty property="rotation" id="0:64023">
+                    <KeyFrameDouble value="0.3" frame="0" id="0:64024"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64025">
+                    <KeyFrameDouble value="1" frame="0" id="0:64026"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62105" id="0:64027">
+                <KeyedProperty property="scaleX" id="0:64028">
+                    <KeyFrameDouble value="0" frame="0" id="0:64029"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:64030">
+                    <KeyFrameDouble value="0" frame="0" id="0:64031"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64032">
+                    <KeyFrameDouble value="0" frame="0" id="0:64033"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62106" id="0:64034">
+                <KeyedProperty property="width" id="0:64035">
+                    <KeyFrameDouble value="12" frame="0" id="0:64036"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62107" id="0:64037">
+                <KeyedProperty property="opacity" id="0:64038">
+                    <KeyFrameDouble value="0" frame="0" id="0:64039"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65000" id="0:65366">
+                <KeyedProperty property="x" id="0:65367">
+                    <KeyFrameDouble value="30" frame="0" id="0:65368"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65369">
+                    <KeyFrameDouble value="0" frame="0" id="0:65370"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65371">
+                    <KeyFrameDouble value="1" frame="0" id="0:65372"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65373">
+                    <KeyFrameDouble value="1" frame="0" id="0:65374"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65375">
+                    <KeyFrameDouble value="0" frame="0" id="0:65376"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65056" id="0:65377">
+                <KeyedProperty property="x" id="0:65378">
+                    <KeyFrameDouble value="30" frame="0" id="0:65379"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65380">
+                    <KeyFrameDouble value="0" frame="0" id="0:65381"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65382">
+                    <KeyFrameDouble value="1" frame="0" id="0:65383"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65384">
+                    <KeyFrameDouble value="1" frame="0" id="0:65385"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65386">
+                    <KeyFrameDouble value="0" frame="0" id="0:65387"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65117" id="0:65388">
+                <KeyedProperty property="x" id="0:65389">
+                    <KeyFrameDouble value="30" frame="0" id="0:65390"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65391">
+                    <KeyFrameDouble value="0" frame="0" id="0:65392"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65393">
+                    <KeyFrameDouble value="1" frame="0" id="0:65394"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65395">
+                    <KeyFrameDouble value="1" frame="0" id="0:65396"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65397">
+                    <KeyFrameDouble value="0" frame="0" id="0:65398"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65183" id="0:65399">
+                <KeyedProperty property="x" id="0:65400">
+                    <KeyFrameDouble value="66" frame="0" id="0:65401"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65402">
+                    <KeyFrameDouble value="0" frame="0" id="0:65403"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65404">
+                    <KeyFrameDouble value="1" frame="0" id="0:65405"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65406">
+                    <KeyFrameDouble value="1" frame="0" id="0:65407"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65408">
+                    <KeyFrameDouble value="0" frame="0" id="0:65409"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65239" id="0:65410">
+                <KeyedProperty property="x" id="0:65411">
+                    <KeyFrameDouble value="66" frame="0" id="0:65412"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65413">
+                    <KeyFrameDouble value="0" frame="0" id="0:65414"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65415">
+                    <KeyFrameDouble value="1" frame="0" id="0:65416"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65417">
+                    <KeyFrameDouble value="1" frame="0" id="0:65418"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65419">
+                    <KeyFrameDouble value="0" frame="0" id="0:65420"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65300" id="0:65421">
+                <KeyedProperty property="x" id="0:65422">
+                    <KeyFrameDouble value="66" frame="0" id="0:65423"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65424">
+                    <KeyFrameDouble value="0" frame="0" id="0:65425"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65426">
+                    <KeyFrameDouble value="1" frame="0" id="0:65427"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65428">
+                    <KeyFrameDouble value="1" frame="0" id="0:65429"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65430">
+                    <KeyFrameDouble value="0" frame="0" id="0:65431"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67000" id="0:67015">
+                <KeyedProperty property="x" id="0:67005">
+                    <KeyFrameDouble value="30" frame="0" id="0:67006"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67007">
+                    <KeyFrameDouble value="0" frame="0" id="0:67008"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67009">
+                    <KeyFrameDouble value="1" frame="0" id="0:67010"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67011">
+                    <KeyFrameDouble value="1" frame="0" id="0:67012"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67013">
+                    <KeyFrameDouble value="0" frame="0" id="0:67014"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67027" id="0:67042">
+                <KeyedProperty property="x" id="0:67032">
+                    <KeyFrameDouble value="30" frame="0" id="0:67033"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67034">
+                    <KeyFrameDouble value="0" frame="0" id="0:67035"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67036">
+                    <KeyFrameDouble value="1" frame="0" id="0:67037"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67038">
+                    <KeyFrameDouble value="1" frame="0" id="0:67039"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67040">
+                    <KeyFrameDouble value="0" frame="0" id="0:67041"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67189" id="0:67204">
+                <KeyedProperty property="x" id="0:67194">
+                    <KeyFrameDouble value="66" frame="0" id="0:67195"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67196">
+                    <KeyFrameDouble value="0" frame="0" id="0:67197"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67198">
+                    <KeyFrameDouble value="1" frame="0" id="0:67199"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67200">
+                    <KeyFrameDouble value="1" frame="0" id="0:67201"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67202">
+                    <KeyFrameDouble value="0" frame="0" id="0:67203"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67216" id="0:67231">
+                <KeyedProperty property="x" id="0:67221">
+                    <KeyFrameDouble value="66" frame="0" id="0:67222"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67223">
+                    <KeyFrameDouble value="0" frame="0" id="0:67224"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67225">
+                    <KeyFrameDouble value="1" frame="0" id="0:67226"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67227">
+                    <KeyFrameDouble value="1" frame="0" id="0:67228"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67229">
+                    <KeyFrameDouble value="0" frame="0" id="0:67230"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="52" name="Save In A" id="0:62202">
+            <KeyedObject objectId="0:62016" id="0:69204">
+                <KeyedProperty property="width" id="0:69205">
+                    <KeyFrameDouble value="2.2" frame="0" id="0:69206"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69001" id="0:69110">
+                <KeyedProperty property="strength" id="0:69111">
+                    <KeyFrameDouble value="0" frame="0" id="0:69112"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69002" id="0:69113">
+                <KeyedProperty property="strength" id="0:69114">
+                    <KeyFrameDouble value="0" frame="0" id="0:69115"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69003" id="0:69116">
+                <KeyedProperty property="strength" id="0:69117">
+                    <KeyFrameDouble value="0" frame="0" id="0:69118"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62101" id="0:64040">
+                <KeyedProperty property="x" id="0:64041">
+                    <KeyFrameDouble value="30" frame="0" interpolationType="cubic" id="0:64042">
+                        <CubicEaseInterpolator x1="0.3" y1="0" x2="0.4" y2="1" id="0:64043"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="24" frame="7" interpolationType="cubic" id="0:64044">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:64045"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="46" frame="15" id="0:64046"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:64047">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic" id="0:64048">
+                        <CubicEaseInterpolator x1="0.3" y1="0" x2="0.5" y2="1" id="0:64049"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.22" frame="7" interpolationType="cubic" id="0:64050">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:64051"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.1" frame="15" id="0:64052"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64053">
+                    <KeyFrameDouble value="1" frame="0" id="0:64054"/>
+                    <KeyFrameDouble value="0" frame="15" id="0:64055"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:64056">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear" id="0:64057"/>
+                    <KeyFrameDouble value="1" frame="7" interpolationType="cubic" id="0:64058">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:64059"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="15" id="0:64060"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:64061">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear" id="0:64062"/>
+                    <KeyFrameDouble value="1" frame="7" interpolationType="cubic" id="0:64063">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:64064"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="15" id="0:64065"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62102" id="0:64066">
+                <KeyedProperty property="x" id="0:64067">
+                    <KeyFrameDouble value="66" frame="0" interpolationType="cubic" id="0:64068">
+                        <CubicEaseInterpolator x1="0.3" y1="0" x2="0.4" y2="1" id="0:64069"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="72" frame="7" interpolationType="cubic" id="0:64070">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:64071"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="50" frame="15" id="0:64072"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:64073">
+                    <KeyFrameDouble value="0" frame="0" interpolationType="cubic" id="0:64074">
+                        <CubicEaseInterpolator x1="0.3" y1="0" x2="0.5" y2="1" id="0:64075"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.22" frame="7" interpolationType="cubic" id="0:64076">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:64077"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-1.1" frame="15" id="0:64078"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64079">
+                    <KeyFrameDouble value="1" frame="0" id="0:64080"/>
+                    <KeyFrameDouble value="0" frame="15" id="0:64081"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:64082">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear" id="0:64083"/>
+                    <KeyFrameDouble value="1" frame="7" interpolationType="cubic" id="0:64084">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:64085"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="15" id="0:64086"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:64087">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear" id="0:64088"/>
+                    <KeyFrameDouble value="1" frame="7" interpolationType="cubic" id="0:64089">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:64090"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="15" id="0:64091"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62103" id="0:64092">
+                <KeyedProperty property="rotation" id="0:64093">
+                    <KeyFrameDouble value="0.3" frame="0" id="0:64094"/>
+                    <KeyFrameDouble value="0.3" frame="3" interpolationType="cubic" id="0:64095">
+                        <CubicEaseInterpolator x1="0.6" y1="0" x2="0.6" y2="1" id="0:64096"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="13" id="0:64097"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64098">
+                    <KeyFrameDouble value="1" frame="0" id="0:64099"/>
+                    <KeyFrameDouble value="0" frame="16" id="0:64100"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62105" id="0:64101">
+                <KeyedProperty property="scaleX" id="0:64102">
+                    <KeyFrameDouble value="0" frame="0" id="0:64103"/>
+                    <KeyFrameDouble value="0.3" frame="15" interpolationType="cubic" id="0:64104">
+                        <CubicEaseInterpolator x1="0.3" y1="0" x2="0.5" y2="1" id="0:64105"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.04" frame="29" interpolationType="cubic" id="0:64106">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="0.5" y2="1" id="0:64107"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.985" frame="38" interpolationType="cubic" id="0:64108">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="0.2" y2="1" id="0:64109"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="50" id="0:64110"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:64111">
+                    <KeyFrameDouble value="0" frame="0" id="0:64112"/>
+                    <KeyFrameDouble value="0.3" frame="15" interpolationType="cubic" id="0:64113">
+                        <CubicEaseInterpolator x1="0.1" y1="0.6" x2="0.45" y2="1" id="0:64114"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.12" frame="22" interpolationType="cubic" id="0:64115">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:64116"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.95" frame="29" interpolationType="cubic" id="0:64117">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:64118"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.03" frame="38" interpolationType="cubic" id="0:64119">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1" id="0:64120"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="50" id="0:64121"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64122">
+                    <KeyFrameDouble value="0" frame="0" id="0:64123"/>
+                    <KeyFrameDouble value="1" frame="15" id="0:64124"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62106" id="0:64125">
+                <KeyedProperty property="width" id="0:64126">
+                    <KeyFrameDouble value="12" frame="0" id="0:64127"/>
+                    <KeyFrameDouble value="12" frame="15" interpolationType="cubic" id="0:64128">
+                        <CubicEaseInterpolator x1="0.25" y1="0.7" x2="0.35" y2="1" id="0:64129"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="96" frame="31" id="0:64130"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62107" id="0:64131">
+                <KeyedProperty property="opacity" id="0:64132">
+                    <KeyFrameDouble value="0" frame="0" id="0:64133"/>
+                    <KeyFrameDouble value="0" frame="20" interpolationType="cubic" id="0:64134">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1" id="0:64135"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="28" id="0:64136"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65000" id="0:67054">
+                <KeyedProperty property="x" id="0:67055">
+                    <KeyFrameDouble value="24" frame="0" id="0:67056"/>
+                    <KeyFrameDouble value="24" frame="8" interpolationType="cubic" id="0:67057">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67058"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="46" frame="16" id="0:67059"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67060">
+                    <KeyFrameDouble value="-0.22" frame="0" id="0:67061"/>
+                    <KeyFrameDouble value="-0.22" frame="8" interpolationType="cubic" id="0:67062">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67063"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.1" frame="16" id="0:67064"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67065">
+                    <KeyFrameDouble value="1" frame="0" id="0:67066"/>
+                    <KeyFrameDouble value="1" frame="8" interpolationType="cubic" id="0:67067">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67068"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="16" id="0:67069"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67070">
+                    <KeyFrameDouble value="1" frame="0" id="0:67071"/>
+                    <KeyFrameDouble value="1" frame="8" interpolationType="cubic" id="0:67072">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67073"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="16" id="0:67074"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67075">
+                    <KeyFrameDouble value="0" frame="0" id="0:67076"/>
+                    <KeyFrameDouble value="0" frame="9" interpolationType="cubic" id="0:67077">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67078"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.75" frame="15" id="0:67079"/>
+                    <KeyFrameDouble value="0" frame="16" id="0:67080"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65056" id="0:67081">
+                <KeyedProperty property="x" id="0:67082">
+                    <KeyFrameDouble value="24" frame="0" id="0:67083"/>
+                    <KeyFrameDouble value="24" frame="9" interpolationType="cubic" id="0:67084">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67085"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="46" frame="17" id="0:67086"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67087">
+                    <KeyFrameDouble value="-0.22" frame="0" id="0:67088"/>
+                    <KeyFrameDouble value="-0.22" frame="9" interpolationType="cubic" id="0:67089">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67090"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.1" frame="17" id="0:67091"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67092">
+                    <KeyFrameDouble value="1" frame="0" id="0:67093"/>
+                    <KeyFrameDouble value="1" frame="9" interpolationType="cubic" id="0:67094">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67095"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="17" id="0:67096"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67097">
+                    <KeyFrameDouble value="1" frame="0" id="0:67098"/>
+                    <KeyFrameDouble value="1" frame="9" interpolationType="cubic" id="0:67099">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67100"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="17" id="0:67101"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67102">
+                    <KeyFrameDouble value="0" frame="0" id="0:67103"/>
+                    <KeyFrameDouble value="0" frame="10" interpolationType="cubic" id="0:67104">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67105"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.6" frame="16" id="0:67106"/>
+                    <KeyFrameDouble value="0" frame="17" id="0:67107"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65117" id="0:67108">
+                <KeyedProperty property="x" id="0:67109">
+                    <KeyFrameDouble value="24" frame="0" id="0:67110"/>
+                    <KeyFrameDouble value="24" frame="10" interpolationType="cubic" id="0:67111">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67112"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="46" frame="18" id="0:67113"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67114">
+                    <KeyFrameDouble value="-0.22" frame="0" id="0:67115"/>
+                    <KeyFrameDouble value="-0.22" frame="10" interpolationType="cubic" id="0:67116">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67117"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.1" frame="18" id="0:67118"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67119">
+                    <KeyFrameDouble value="1" frame="0" id="0:67120"/>
+                    <KeyFrameDouble value="1" frame="10" interpolationType="cubic" id="0:67121">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67122"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="18" id="0:67123"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67124">
+                    <KeyFrameDouble value="1" frame="0" id="0:67125"/>
+                    <KeyFrameDouble value="1" frame="10" interpolationType="cubic" id="0:67126">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67127"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="18" id="0:67128"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67129">
+                    <KeyFrameDouble value="0" frame="0" id="0:67130"/>
+                    <KeyFrameDouble value="0" frame="11" interpolationType="cubic" id="0:67131">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67132"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="17" id="0:67133"/>
+                    <KeyFrameDouble value="0" frame="18" id="0:67134"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65183" id="0:67243">
+                <KeyedProperty property="x" id="0:67244">
+                    <KeyFrameDouble value="72" frame="0" id="0:67245"/>
+                    <KeyFrameDouble value="72" frame="8" interpolationType="cubic" id="0:67246">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67247"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="50" frame="16" id="0:67248"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67249">
+                    <KeyFrameDouble value="0.22" frame="0" id="0:67250"/>
+                    <KeyFrameDouble value="0.22" frame="8" interpolationType="cubic" id="0:67251">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67252"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-1.1" frame="16" id="0:67253"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67254">
+                    <KeyFrameDouble value="1" frame="0" id="0:67255"/>
+                    <KeyFrameDouble value="1" frame="8" interpolationType="cubic" id="0:67256">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67257"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="16" id="0:67258"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67259">
+                    <KeyFrameDouble value="1" frame="0" id="0:67260"/>
+                    <KeyFrameDouble value="1" frame="8" interpolationType="cubic" id="0:67261">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67262"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="16" id="0:67263"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67264">
+                    <KeyFrameDouble value="0" frame="0" id="0:67265"/>
+                    <KeyFrameDouble value="0" frame="9" interpolationType="cubic" id="0:67266">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67267"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.75" frame="15" id="0:67268"/>
+                    <KeyFrameDouble value="0" frame="16" id="0:67269"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65239" id="0:67270">
+                <KeyedProperty property="x" id="0:67271">
+                    <KeyFrameDouble value="72" frame="0" id="0:67272"/>
+                    <KeyFrameDouble value="72" frame="9" interpolationType="cubic" id="0:67273">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67274"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="50" frame="17" id="0:67275"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67276">
+                    <KeyFrameDouble value="0.22" frame="0" id="0:67277"/>
+                    <KeyFrameDouble value="0.22" frame="9" interpolationType="cubic" id="0:67278">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67279"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-1.1" frame="17" id="0:67280"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67281">
+                    <KeyFrameDouble value="1" frame="0" id="0:67282"/>
+                    <KeyFrameDouble value="1" frame="9" interpolationType="cubic" id="0:67283">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67284"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="17" id="0:67285"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67286">
+                    <KeyFrameDouble value="1" frame="0" id="0:67287"/>
+                    <KeyFrameDouble value="1" frame="9" interpolationType="cubic" id="0:67288">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67289"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="17" id="0:67290"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67291">
+                    <KeyFrameDouble value="0" frame="0" id="0:67292"/>
+                    <KeyFrameDouble value="0" frame="10" interpolationType="cubic" id="0:67293">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67294"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.6" frame="16" id="0:67295"/>
+                    <KeyFrameDouble value="0" frame="17" id="0:67296"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65300" id="0:67297">
+                <KeyedProperty property="x" id="0:67298">
+                    <KeyFrameDouble value="72" frame="0" id="0:67299"/>
+                    <KeyFrameDouble value="72" frame="10" interpolationType="cubic" id="0:67300">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67301"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="50" frame="18" id="0:67302"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67303">
+                    <KeyFrameDouble value="0.22" frame="0" id="0:67304"/>
+                    <KeyFrameDouble value="0.22" frame="10" interpolationType="cubic" id="0:67305">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67306"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-1.1" frame="18" id="0:67307"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67308">
+                    <KeyFrameDouble value="1" frame="0" id="0:67309"/>
+                    <KeyFrameDouble value="1" frame="10" interpolationType="cubic" id="0:67310">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67311"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="18" id="0:67312"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67313">
+                    <KeyFrameDouble value="1" frame="0" id="0:67314"/>
+                    <KeyFrameDouble value="1" frame="10" interpolationType="cubic" id="0:67315">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67316"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="18" id="0:67317"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67318">
+                    <KeyFrameDouble value="0" frame="0" id="0:67319"/>
+                    <KeyFrameDouble value="0" frame="11" interpolationType="cubic" id="0:67320">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67321"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="17" id="0:67322"/>
+                    <KeyFrameDouble value="0" frame="18" id="0:67323"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67000" id="0:67135">
+                <KeyedProperty property="x" id="0:67136">
+                    <KeyFrameDouble value="24" frame="0" id="0:67137"/>
+                    <KeyFrameDouble value="24" frame="11" interpolationType="cubic" id="0:67138">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67139"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="46" frame="19" id="0:67140"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67141">
+                    <KeyFrameDouble value="-0.22" frame="0" id="0:67142"/>
+                    <KeyFrameDouble value="-0.22" frame="11" interpolationType="cubic" id="0:67143">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67144"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.1" frame="19" id="0:67145"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67146">
+                    <KeyFrameDouble value="1" frame="0" id="0:67147"/>
+                    <KeyFrameDouble value="1" frame="11" interpolationType="cubic" id="0:67148">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67149"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="19" id="0:67150"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67151">
+                    <KeyFrameDouble value="1" frame="0" id="0:67152"/>
+                    <KeyFrameDouble value="1" frame="11" interpolationType="cubic" id="0:67153">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67154"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="19" id="0:67155"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67156">
+                    <KeyFrameDouble value="0" frame="0" id="0:67157"/>
+                    <KeyFrameDouble value="0" frame="12" interpolationType="cubic" id="0:67158">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67159"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.3" frame="17" id="0:67160"/>
+                    <KeyFrameDouble value="0" frame="18" id="0:67161"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67027" id="0:67162">
+                <KeyedProperty property="x" id="0:67163">
+                    <KeyFrameDouble value="24" frame="0" id="0:67164"/>
+                    <KeyFrameDouble value="24" frame="12" interpolationType="cubic" id="0:67165">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67166"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="46" frame="20" id="0:67167"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67168">
+                    <KeyFrameDouble value="-0.22" frame="0" id="0:67169"/>
+                    <KeyFrameDouble value="-0.22" frame="12" interpolationType="cubic" id="0:67170">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67171"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.1" frame="20" id="0:67172"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67173">
+                    <KeyFrameDouble value="1" frame="0" id="0:67174"/>
+                    <KeyFrameDouble value="1" frame="12" interpolationType="cubic" id="0:67175">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67176"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="20" id="0:67177"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67178">
+                    <KeyFrameDouble value="1" frame="0" id="0:67179"/>
+                    <KeyFrameDouble value="1" frame="12" interpolationType="cubic" id="0:67180">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67181"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="20" id="0:67182"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67183">
+                    <KeyFrameDouble value="0" frame="0" id="0:67184"/>
+                    <KeyFrameDouble value="0" frame="13" interpolationType="cubic" id="0:67185">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67186"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.17" frame="17" id="0:67187"/>
+                    <KeyFrameDouble value="0" frame="18" id="0:67188"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67189" id="0:67324">
+                <KeyedProperty property="x" id="0:67325">
+                    <KeyFrameDouble value="72" frame="0" id="0:67326"/>
+                    <KeyFrameDouble value="72" frame="11" interpolationType="cubic" id="0:67327">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67328"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="50" frame="19" id="0:67329"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67330">
+                    <KeyFrameDouble value="0.22" frame="0" id="0:67331"/>
+                    <KeyFrameDouble value="0.22" frame="11" interpolationType="cubic" id="0:67332">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67333"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-1.1" frame="19" id="0:67334"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67335">
+                    <KeyFrameDouble value="1" frame="0" id="0:67336"/>
+                    <KeyFrameDouble value="1" frame="11" interpolationType="cubic" id="0:67337">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67338"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="19" id="0:67339"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67340">
+                    <KeyFrameDouble value="1" frame="0" id="0:67341"/>
+                    <KeyFrameDouble value="1" frame="11" interpolationType="cubic" id="0:67342">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67343"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="19" id="0:67344"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67345">
+                    <KeyFrameDouble value="0" frame="0" id="0:67346"/>
+                    <KeyFrameDouble value="0" frame="12" interpolationType="cubic" id="0:67347">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67348"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.3" frame="17" id="0:67349"/>
+                    <KeyFrameDouble value="0" frame="18" id="0:67350"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67216" id="0:67351">
+                <KeyedProperty property="x" id="0:67352">
+                    <KeyFrameDouble value="72" frame="0" id="0:67353"/>
+                    <KeyFrameDouble value="72" frame="12" interpolationType="cubic" id="0:67354">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67355"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="50" frame="20" id="0:67356"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67357">
+                    <KeyFrameDouble value="0.22" frame="0" id="0:67358"/>
+                    <KeyFrameDouble value="0.22" frame="12" interpolationType="cubic" id="0:67359">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.7" id="0:67360"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-1.1" frame="20" id="0:67361"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67362">
+                    <KeyFrameDouble value="1" frame="0" id="0:67363"/>
+                    <KeyFrameDouble value="1" frame="12" interpolationType="cubic" id="0:67364">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67365"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="20" id="0:67366"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67367">
+                    <KeyFrameDouble value="1" frame="0" id="0:67368"/>
+                    <KeyFrameDouble value="1" frame="12" interpolationType="cubic" id="0:67369">
+                        <CubicEaseInterpolator x1="0.7" y1="0" x2="1" y2="0.6" id="0:67370"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.45" frame="20" id="0:67371"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67372">
+                    <KeyFrameDouble value="0" frame="0" id="0:67373"/>
+                    <KeyFrameDouble value="0" frame="13" interpolationType="cubic" id="0:67374">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:67375"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.17" frame="17" id="0:67376"/>
+                    <KeyFrameDouble value="0" frame="18" id="0:67377"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="22" name="Save Out" id="0:62203">
+            <KeyedObject objectId="0:62016" id="0:69207">
+                <KeyedProperty property="width" id="0:69208">
+                    <KeyFrameDouble value="2.2" frame="0" id="0:69209"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69001" id="0:69119">
+                <KeyedProperty property="strength" id="0:69120">
+                    <KeyFrameDouble value="0" frame="0" id="0:69121"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69002" id="0:69122">
+                <KeyedProperty property="strength" id="0:69123">
+                    <KeyFrameDouble value="0" frame="0" id="0:69124"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69003" id="0:69125">
+                <KeyedProperty property="strength" id="0:69126">
+                    <KeyFrameDouble value="0" frame="0" id="0:69127"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62101" id="0:64137">
+                <KeyedProperty property="x" id="0:64138">
+                    <KeyFrameDouble value="46" frame="0" id="0:64139"/>
+                    <KeyFrameDouble value="46" frame="9" interpolationType="cubic" id="0:64140">
+                        <CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1" id="0:64141"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="27" frame="15" interpolationType="cubic" id="0:64142">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1" id="0:64143"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="30" frame="22" id="0:64144"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:64145">
+                    <KeyFrameDouble value="1.1" frame="0" id="0:64146"/>
+                    <KeyFrameDouble value="0.6" frame="9" interpolationType="cubic" id="0:64147">
+                        <CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1" id="0:64148"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="-0.12" frame="15" interpolationType="cubic" id="0:64149">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1" id="0:64150"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="22" id="0:64151"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64152">
+                    <KeyFrameDouble value="0" frame="0" id="0:64153"/>
+                    <KeyFrameDouble value="1" frame="9" id="0:64154"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:64155">
+                    <KeyFrameDouble value="0.45" frame="0" id="0:64156"/>
+                    <KeyFrameDouble value="0.5" frame="9" interpolationType="cubic" id="0:64157">
+                        <CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1" id="0:64158"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.05" frame="15" interpolationType="cubic" id="0:64159">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1" id="0:64160"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="22" id="0:64161"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:64162">
+                    <KeyFrameDouble value="0.45" frame="0" id="0:64163"/>
+                    <KeyFrameDouble value="0.5" frame="9" interpolationType="cubic" id="0:64164">
+                        <CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1" id="0:64165"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.05" frame="15" interpolationType="cubic" id="0:64166">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1" id="0:64167"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="22" id="0:64168"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62102" id="0:64169">
+                <KeyedProperty property="x" id="0:64170">
+                    <KeyFrameDouble value="50" frame="0" id="0:64171"/>
+                    <KeyFrameDouble value="50" frame="9" interpolationType="cubic" id="0:64172">
+                        <CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1" id="0:64173"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="69" frame="15" interpolationType="cubic" id="0:64174">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1" id="0:64175"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="66" frame="22" id="0:64176"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:64177">
+                    <KeyFrameDouble value="-1.1" frame="0" id="0:64178"/>
+                    <KeyFrameDouble value="-0.6" frame="9" interpolationType="cubic" id="0:64179">
+                        <CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1" id="0:64180"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.12" frame="15" interpolationType="cubic" id="0:64181">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1" id="0:64182"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="22" id="0:64183"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64184">
+                    <KeyFrameDouble value="0" frame="0" id="0:64185"/>
+                    <KeyFrameDouble value="1" frame="9" id="0:64186"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:64187">
+                    <KeyFrameDouble value="0.45" frame="0" id="0:64188"/>
+                    <KeyFrameDouble value="0.5" frame="9" interpolationType="cubic" id="0:64189">
+                        <CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1" id="0:64190"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.05" frame="15" interpolationType="cubic" id="0:64191">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1" id="0:64192"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="22" id="0:64193"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:64194">
+                    <KeyFrameDouble value="0.45" frame="0" id="0:64195"/>
+                    <KeyFrameDouble value="0.5" frame="9" interpolationType="cubic" id="0:64196">
+                        <CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1" id="0:64197"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.05" frame="15" interpolationType="cubic" id="0:64198">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1" id="0:64199"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="22" id="0:64200"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62103" id="0:64201">
+                <KeyedProperty property="rotation" id="0:64202">
+                    <KeyFrameDouble value="0" frame="0" id="0:64203"/>
+                    <KeyFrameDouble value="0" frame="9" interpolationType="cubic" id="0:64204">
+                        <CubicEaseInterpolator x1="0.1" y1="0.7" x2="0.4" y2="1" id="0:64205"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.42" frame="15" interpolationType="cubic" id="0:64206">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.4" y2="1" id="0:64207"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.3" frame="22" id="0:64208"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64209">
+                    <KeyFrameDouble value="0" frame="0" id="0:64210"/>
+                    <KeyFrameDouble value="1" frame="9" id="0:64211"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62105" id="0:64212">
+                <KeyedProperty property="scaleX" id="0:64213">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic" id="0:64214">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:64215"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.3" frame="9" id="0:64216"/>
+                    <KeyFrameDouble value="0" frame="10" id="0:64217"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:64218">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic" id="0:64219">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:64220"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.06" frame="3" interpolationType="cubic" id="0:64221">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="1" y2="1" id="0:64222"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.3" frame="9" id="0:64223"/>
+                    <KeyFrameDouble value="0" frame="10" id="0:64224"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:64225">
+                    <KeyFrameDouble value="1" frame="0" id="0:64226"/>
+                    <KeyFrameDouble value="0" frame="9" id="0:64227"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62106" id="0:64228">
+                <KeyedProperty property="width" id="0:64229">
+                    <KeyFrameDouble value="96" frame="0" interpolationType="cubic" id="0:64230">
+                        <CubicEaseInterpolator x1="0.5" y1="0" x2="0.8" y2="0.5" id="0:64231"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="12" frame="9" id="0:64232"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62107" id="0:64233">
+                <KeyedProperty property="opacity" id="0:64234">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="linear" id="0:64235"/>
+                    <KeyFrameDouble value="0" frame="4" id="0:64236"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65000" id="0:65432">
+                <KeyedProperty property="x" id="0:65433">
+                    <KeyFrameDouble value="30" frame="0" id="0:65434"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65435">
+                    <KeyFrameDouble value="0" frame="0" id="0:65436"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65437">
+                    <KeyFrameDouble value="1" frame="0" id="0:65438"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65439">
+                    <KeyFrameDouble value="1" frame="0" id="0:65440"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65441">
+                    <KeyFrameDouble value="0" frame="0" id="0:65442"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65056" id="0:65443">
+                <KeyedProperty property="x" id="0:65444">
+                    <KeyFrameDouble value="30" frame="0" id="0:65445"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65446">
+                    <KeyFrameDouble value="0" frame="0" id="0:65447"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65448">
+                    <KeyFrameDouble value="1" frame="0" id="0:65449"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65450">
+                    <KeyFrameDouble value="1" frame="0" id="0:65451"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65452">
+                    <KeyFrameDouble value="0" frame="0" id="0:65453"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65117" id="0:65454">
+                <KeyedProperty property="x" id="0:65455">
+                    <KeyFrameDouble value="30" frame="0" id="0:65456"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65457">
+                    <KeyFrameDouble value="0" frame="0" id="0:65458"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65459">
+                    <KeyFrameDouble value="1" frame="0" id="0:65460"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65461">
+                    <KeyFrameDouble value="1" frame="0" id="0:65462"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65463">
+                    <KeyFrameDouble value="0" frame="0" id="0:65464"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65183" id="0:65465">
+                <KeyedProperty property="x" id="0:65466">
+                    <KeyFrameDouble value="66" frame="0" id="0:65467"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65468">
+                    <KeyFrameDouble value="0" frame="0" id="0:65469"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65470">
+                    <KeyFrameDouble value="1" frame="0" id="0:65471"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65472">
+                    <KeyFrameDouble value="1" frame="0" id="0:65473"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65474">
+                    <KeyFrameDouble value="0" frame="0" id="0:65475"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65239" id="0:65476">
+                <KeyedProperty property="x" id="0:65477">
+                    <KeyFrameDouble value="66" frame="0" id="0:65478"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65479">
+                    <KeyFrameDouble value="0" frame="0" id="0:65480"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65481">
+                    <KeyFrameDouble value="1" frame="0" id="0:65482"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65483">
+                    <KeyFrameDouble value="1" frame="0" id="0:65484"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65485">
+                    <KeyFrameDouble value="0" frame="0" id="0:65486"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65300" id="0:65487">
+                <KeyedProperty property="x" id="0:65488">
+                    <KeyFrameDouble value="66" frame="0" id="0:65489"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:65490">
+                    <KeyFrameDouble value="0" frame="0" id="0:65491"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:65492">
+                    <KeyFrameDouble value="1" frame="0" id="0:65493"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:65494">
+                    <KeyFrameDouble value="1" frame="0" id="0:65495"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:65496">
+                    <KeyFrameDouble value="0" frame="0" id="0:65497"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67000" id="0:67026">
+                <KeyedProperty property="x" id="0:67016">
+                    <KeyFrameDouble value="30" frame="0" id="0:67017"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67018">
+                    <KeyFrameDouble value="0" frame="0" id="0:67019"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67020">
+                    <KeyFrameDouble value="1" frame="0" id="0:67021"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67022">
+                    <KeyFrameDouble value="1" frame="0" id="0:67023"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67024">
+                    <KeyFrameDouble value="0" frame="0" id="0:67025"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67027" id="0:67053">
+                <KeyedProperty property="x" id="0:67043">
+                    <KeyFrameDouble value="30" frame="0" id="0:67044"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67045">
+                    <KeyFrameDouble value="0" frame="0" id="0:67046"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67047">
+                    <KeyFrameDouble value="1" frame="0" id="0:67048"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67049">
+                    <KeyFrameDouble value="1" frame="0" id="0:67050"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67051">
+                    <KeyFrameDouble value="0" frame="0" id="0:67052"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67189" id="0:67215">
+                <KeyedProperty property="x" id="0:67205">
+                    <KeyFrameDouble value="66" frame="0" id="0:67206"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67207">
+                    <KeyFrameDouble value="0" frame="0" id="0:67208"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67209">
+                    <KeyFrameDouble value="1" frame="0" id="0:67210"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67211">
+                    <KeyFrameDouble value="1" frame="0" id="0:67212"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67213">
+                    <KeyFrameDouble value="0" frame="0" id="0:67214"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67216" id="0:67242">
+                <KeyedProperty property="x" id="0:67232">
+                    <KeyFrameDouble value="66" frame="0" id="0:67233"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:67234">
+                    <KeyFrameDouble value="0" frame="0" id="0:67235"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:67236">
+                    <KeyFrameDouble value="1" frame="0" id="0:67237"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:67238">
+                    <KeyFrameDouble value="1" frame="0" id="0:67239"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:67240">
+                    <KeyFrameDouble value="0" frame="0" id="0:67241"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="57" name="Save In B" id="0:62206">
+            <KeyedObject objectId="0:62016" id="0:69210">
+                <KeyedProperty property="width" id="0:69211">
+                    <KeyFrameDouble value="2.2" frame="0" id="0:69212"/>
+                    <KeyFrameDouble value="2.2" frame="3" interpolationType="linear" id="0:69213"/>
+                    <KeyFrameDouble value="5" frame="6" id="0:69214"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69001" id="0:69128">
+                <KeyedProperty property="strength" id="0:69129">
+                    <KeyFrameDouble value="0" frame="3" interpolationType="linear" id="0:69130"/>
+                    <KeyFrameDouble value="2.5" frame="7" id="0:69131"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69002" id="0:69132">
+                <KeyedProperty property="strength" id="0:69133">
+                    <KeyFrameDouble value="0" frame="3" interpolationType="linear" id="0:69134"/>
+                    <KeyFrameDouble value="2.5" frame="7" id="0:69135"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69003" id="0:69136">
+                <KeyedProperty property="strength" id="0:69137">
+                    <KeyFrameDouble value="0" frame="0" id="0:69220"/>
+                    <KeyFrameDouble value="0" frame="3" interpolationType="linear" id="0:69138"/>
+                    <KeyFrameDouble value="2" frame="6" id="0:69139"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62101" id="0:68000">
+                <KeyedProperty property="x" id="0:68001">
+                    <KeyFrameDouble value="30" frame="3" interpolationType="cubic" id="0:68002">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:68003"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="32" frame="7" id="0:68004"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68005">
+                    <KeyFrameDouble value="0" frame="3" id="0:68006"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68007">
+                    <KeyFrameDouble value="1" frame="3" id="0:68008"/>
+                    <KeyFrameDouble value="0" frame="7" id="0:68009"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68010">
+                    <KeyFrameDouble value="1" frame="3" interpolationType="cubic" id="0:68011">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:68012"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.8" frame="7" id="0:68013"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68014">
+                    <KeyFrameDouble value="1" frame="3" interpolationType="cubic" id="0:68015">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:68016"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.8" frame="7" id="0:68017"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62102" id="0:68018">
+                <KeyedProperty property="x" id="0:68019">
+                    <KeyFrameDouble value="66" frame="3" interpolationType="cubic" id="0:68020">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:68021"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="64" frame="7" id="0:68022"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68023">
+                    <KeyFrameDouble value="0" frame="3" id="0:68024"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68025">
+                    <KeyFrameDouble value="1" frame="3" id="0:68026"/>
+                    <KeyFrameDouble value="0" frame="7" id="0:68027"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68028">
+                    <KeyFrameDouble value="1" frame="3" interpolationType="cubic" id="0:68029">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:68030"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.8" frame="7" id="0:68031"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68032">
+                    <KeyFrameDouble value="1" frame="3" interpolationType="cubic" id="0:68033">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:68034"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.8" frame="7" id="0:68035"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62103" id="0:68036">
+                <KeyedProperty property="rotation" id="0:68037">
+                    <KeyFrameDouble value="0.3" frame="3" interpolationType="cubic" id="0:68038">
+                        <CubicEaseInterpolator x1="0.3" y1="0" x2="0.6" y2="1" id="0:68039"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0" frame="6" id="0:68040"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68041">
+                    <KeyFrameDouble value="1" frame="3" id="0:68042"/>
+                    <KeyFrameDouble value="0" frame="8" id="0:68043"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62105" id="0:68044">
+                <KeyedProperty property="scaleX" id="0:68045">
+                    <KeyFrameDouble value="0" frame="3" id="0:68046"/>
+                    <KeyFrameDouble value="0.3" frame="7" interpolationType="cubic" id="0:68047">
+                        <CubicEaseInterpolator x1="0.3" y1="0" x2="0.5" y2="1" id="0:68048"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.1" frame="21" interpolationType="cubic" id="0:68049">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:68050"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.95" frame="31" interpolationType="cubic" id="0:68051">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:68052"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.02" frame="42" interpolationType="cubic" id="0:68053">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1" id="0:68054"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="55" id="0:68055"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68056">
+                    <KeyFrameDouble value="0" frame="3" id="0:68057"/>
+                    <KeyFrameDouble value="0.3" frame="7" interpolationType="cubic" id="0:68058">
+                        <CubicEaseInterpolator x1="0.1" y1="0.6" x2="0.45" y2="1" id="0:68059"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="14" interpolationType="cubic" id="0:68060">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:68061"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.9" frame="22" interpolationType="cubic" id="0:68062">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:68063"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.06" frame="32" interpolationType="cubic" id="0:68064">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:68065"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.98" frame="43" interpolationType="cubic" id="0:68066">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1" id="0:68067"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="55" id="0:68068"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68069">
+                    <KeyFrameDouble value="0" frame="3" id="0:68070"/>
+                    <KeyFrameDouble value="1" frame="7" id="0:68071"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62106" id="0:68072">
+                <KeyedProperty property="width" id="0:68073">
+                    <KeyFrameDouble value="12" frame="3" id="0:68074"/>
+                    <KeyFrameDouble value="12" frame="7" interpolationType="cubic" id="0:68075">
+                        <CubicEaseInterpolator x1="0.25" y1="0.7" x2="0.35" y2="1" id="0:68076"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="96" frame="23" id="0:68077"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62107" id="0:68078">
+                <KeyedProperty property="opacity" id="0:68079">
+                    <KeyFrameDouble value="0" frame="3" id="0:68080"/>
+                    <KeyFrameDouble value="0" frame="12" interpolationType="cubic" id="0:68081">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1" id="0:68082"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="20" id="0:68083"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65000" id="0:68084">
+                <KeyedProperty property="x" id="0:68085">
+                    <KeyFrameDouble value="30" frame="3" id="0:68086"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68087">
+                    <KeyFrameDouble value="0" frame="3" id="0:68088"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68089">
+                    <KeyFrameDouble value="1" frame="3" id="0:68090"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68091">
+                    <KeyFrameDouble value="1" frame="3" id="0:68092"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68093">
+                    <KeyFrameDouble value="0" frame="3" id="0:68094"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65056" id="0:68095">
+                <KeyedProperty property="x" id="0:68096">
+                    <KeyFrameDouble value="30" frame="3" id="0:68097"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68098">
+                    <KeyFrameDouble value="0" frame="3" id="0:68099"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68100">
+                    <KeyFrameDouble value="1" frame="3" id="0:68101"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68102">
+                    <KeyFrameDouble value="1" frame="3" id="0:68103"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68104">
+                    <KeyFrameDouble value="0" frame="3" id="0:68105"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65117" id="0:68106">
+                <KeyedProperty property="x" id="0:68107">
+                    <KeyFrameDouble value="30" frame="3" id="0:68108"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68109">
+                    <KeyFrameDouble value="0" frame="3" id="0:68110"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68111">
+                    <KeyFrameDouble value="1" frame="3" id="0:68112"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68113">
+                    <KeyFrameDouble value="1" frame="3" id="0:68114"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68115">
+                    <KeyFrameDouble value="0" frame="3" id="0:68116"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67000" id="0:68117">
+                <KeyedProperty property="x" id="0:68118">
+                    <KeyFrameDouble value="30" frame="3" id="0:68119"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68120">
+                    <KeyFrameDouble value="0" frame="3" id="0:68121"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68122">
+                    <KeyFrameDouble value="1" frame="3" id="0:68123"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68124">
+                    <KeyFrameDouble value="1" frame="3" id="0:68125"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68126">
+                    <KeyFrameDouble value="0" frame="3" id="0:68127"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67027" id="0:68128">
+                <KeyedProperty property="x" id="0:68129">
+                    <KeyFrameDouble value="30" frame="3" id="0:68130"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68131">
+                    <KeyFrameDouble value="0" frame="3" id="0:68132"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68133">
+                    <KeyFrameDouble value="1" frame="3" id="0:68134"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68135">
+                    <KeyFrameDouble value="1" frame="3" id="0:68136"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68137">
+                    <KeyFrameDouble value="0" frame="3" id="0:68138"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65183" id="0:68139">
+                <KeyedProperty property="x" id="0:68140">
+                    <KeyFrameDouble value="66" frame="3" id="0:68141"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68142">
+                    <KeyFrameDouble value="0" frame="3" id="0:68143"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68144">
+                    <KeyFrameDouble value="1" frame="3" id="0:68145"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68146">
+                    <KeyFrameDouble value="1" frame="3" id="0:68147"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68148">
+                    <KeyFrameDouble value="0" frame="3" id="0:68149"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65239" id="0:68150">
+                <KeyedProperty property="x" id="0:68151">
+                    <KeyFrameDouble value="66" frame="3" id="0:68152"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68153">
+                    <KeyFrameDouble value="0" frame="3" id="0:68154"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68155">
+                    <KeyFrameDouble value="1" frame="3" id="0:68156"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68157">
+                    <KeyFrameDouble value="1" frame="3" id="0:68158"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68159">
+                    <KeyFrameDouble value="0" frame="3" id="0:68160"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65300" id="0:68161">
+                <KeyedProperty property="x" id="0:68162">
+                    <KeyFrameDouble value="66" frame="3" id="0:68163"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68164">
+                    <KeyFrameDouble value="0" frame="3" id="0:68165"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68166">
+                    <KeyFrameDouble value="1" frame="3" id="0:68167"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68168">
+                    <KeyFrameDouble value="1" frame="3" id="0:68169"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68170">
+                    <KeyFrameDouble value="0" frame="3" id="0:68171"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67189" id="0:68172">
+                <KeyedProperty property="x" id="0:68173">
+                    <KeyFrameDouble value="66" frame="3" id="0:68174"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68175">
+                    <KeyFrameDouble value="0" frame="3" id="0:68176"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68177">
+                    <KeyFrameDouble value="1" frame="3" id="0:68178"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68179">
+                    <KeyFrameDouble value="1" frame="3" id="0:68180"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68181">
+                    <KeyFrameDouble value="0" frame="3" id="0:68182"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67216" id="0:68183">
+                <KeyedProperty property="x" id="0:68184">
+                    <KeyFrameDouble value="66" frame="3" id="0:68185"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:68186">
+                    <KeyFrameDouble value="0" frame="3" id="0:68187"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:68188">
+                    <KeyFrameDouble value="1" frame="3" id="0:68189"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:68190">
+                    <KeyFrameDouble value="1" frame="3" id="0:68191"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:68192">
+                    <KeyFrameDouble value="0" frame="3" id="0:68193"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="59" name="Save In C" id="0:62207">
+            <KeyedObject objectId="0:62016" id="0:70002">
+                <KeyedProperty property="width" id="0:70003">
+                    <KeyFrameDouble value="2.2" frame="2" id="0:70004"/>
+                    <KeyFrameDouble value="2.2" frame="5" interpolationType="linear" id="0:70005"/>
+                    <KeyFrameDouble value="2.2" frame="8" id="0:70006"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69001" id="0:70007">
+                <KeyedProperty property="strength" id="0:70008">
+                    <KeyFrameDouble value="0" frame="5" interpolationType="linear" id="0:70009"/>
+                    <KeyFrameDouble value="0" frame="9" id="0:70010"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69002" id="0:70011">
+                <KeyedProperty property="strength" id="0:70012">
+                    <KeyFrameDouble value="0" frame="5" interpolationType="linear" id="0:70013"/>
+                    <KeyFrameDouble value="0" frame="9" id="0:70014"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:69003" id="0:70015">
+                <KeyedProperty property="strength" id="0:70016">
+                    <KeyFrameDouble value="0" frame="2" id="0:70017"/>
+                    <KeyFrameDouble value="0" frame="5" interpolationType="linear" id="0:70018"/>
+                    <KeyFrameDouble value="0" frame="8" id="0:70019"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62101" id="0:70020">
+                <KeyedProperty property="x" id="0:70021">
+                    <KeyFrameDouble value="30" frame="5" interpolationType="cubic" id="0:70022">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:70023"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="30" frame="9" id="0:70024"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70025">
+                    <KeyFrameDouble value="0" frame="5" id="0:70026"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70027">
+                    <KeyFrameDouble value="1" frame="5" id="0:70028"/>
+                    <KeyFrameDouble value="0" frame="9" id="0:70029"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70030">
+                    <KeyFrameDouble value="1" frame="5" interpolationType="cubic" id="0:70031">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:70032"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="9" id="0:70033"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70034">
+                    <KeyFrameDouble value="1" frame="5" interpolationType="cubic" id="0:70035">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:70036"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="9" id="0:70037"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62102" id="0:70038">
+                <KeyedProperty property="x" id="0:70039">
+                    <KeyFrameDouble value="66" frame="5" interpolationType="cubic" id="0:70040">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:70041"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="66" frame="9" id="0:70042"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70043">
+                    <KeyFrameDouble value="0" frame="5" id="0:70044"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70045">
+                    <KeyFrameDouble value="1" frame="5" id="0:70046"/>
+                    <KeyFrameDouble value="0" frame="9" id="0:70047"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70048">
+                    <KeyFrameDouble value="1" frame="5" interpolationType="cubic" id="0:70049">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:70050"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="9" id="0:70051"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70052">
+                    <KeyFrameDouble value="1" frame="5" interpolationType="cubic" id="0:70053">
+                        <CubicEaseInterpolator x1="0.81" y1="0" x2="1" y2="0.42" id="0:70054"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="9" id="0:70055"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62103" id="0:70056">
+                <KeyedProperty property="rotation" id="0:70057">
+                    <KeyFrameDouble value="0.3" frame="5" interpolationType="cubic" id="0:70058">
+                        <CubicEaseInterpolator x1="0.3" y1="0" x2="0.6" y2="1" id="0:70059"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.3" frame="8" id="0:70060"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70061">
+                    <KeyFrameDouble value="1" frame="5" id="0:70062"/>
+                    <KeyFrameDouble value="0" frame="9" id="0:70063"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62105" id="0:70064">
+                <KeyedProperty property="scaleX" id="0:70065">
+                    <KeyFrameDouble value="0" frame="5" id="0:70066"/>
+                    <KeyFrameDouble value="0.3" frame="9" interpolationType="cubic" id="0:70067">
+                        <CubicEaseInterpolator x1="0.3" y1="0" x2="0.5" y2="1" id="0:70068"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.1" frame="23" interpolationType="cubic" id="0:70069">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:70070"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.95" frame="33" interpolationType="cubic" id="0:70071">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:70072"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.02" frame="44" interpolationType="cubic" id="0:70073">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1" id="0:70074"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="57" id="0:70075"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70076">
+                    <KeyFrameDouble value="0" frame="5" id="0:70077"/>
+                    <KeyFrameDouble value="0.3" frame="9" interpolationType="cubic" id="0:70078">
+                        <CubicEaseInterpolator x1="0.1" y1="0.6" x2="0.45" y2="1" id="0:70079"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.2" frame="16" interpolationType="cubic" id="0:70080">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:70081"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.9" frame="24" interpolationType="cubic" id="0:70082">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:70083"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1.06" frame="34" interpolationType="cubic" id="0:70084">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.6" y2="1" id="0:70085"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.98" frame="45" interpolationType="cubic" id="0:70086">
+                        <CubicEaseInterpolator x1="0.4" y1="0" x2="0.2" y2="1" id="0:70087"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="57" id="0:70088"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70089">
+                    <KeyFrameDouble value="0" frame="5" id="0:70090"/>
+                    <KeyFrameDouble value="1" frame="9" id="0:70091"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62106" id="0:70092">
+                <KeyedProperty property="width" id="0:70093">
+                    <KeyFrameDouble value="12" frame="5" id="0:70094"/>
+                    <KeyFrameDouble value="12" frame="9" interpolationType="cubic" id="0:70095">
+                        <CubicEaseInterpolator x1="0.25" y1="0.7" x2="0.35" y2="1" id="0:70096"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="96" frame="25" id="0:70097"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:62107" id="0:70098">
+                <KeyedProperty property="opacity" id="0:70099">
+                    <KeyFrameDouble value="0" frame="5" id="0:70100"/>
+                    <KeyFrameDouble value="0" frame="14" interpolationType="cubic" id="0:70101">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.58" y2="1" id="0:70102"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="22" id="0:70103"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65000" id="0:70104">
+                <KeyedProperty property="x" id="0:70105">
+                    <KeyFrameDouble value="30" frame="5" id="0:70106"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70107">
+                    <KeyFrameDouble value="0" frame="5" id="0:70108"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70109">
+                    <KeyFrameDouble value="1" frame="5" id="0:70110"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70111">
+                    <KeyFrameDouble value="1" frame="5" id="0:70112"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70113">
+                    <KeyFrameDouble value="0" frame="5" id="0:70114"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65056" id="0:70115">
+                <KeyedProperty property="x" id="0:70116">
+                    <KeyFrameDouble value="30" frame="5" id="0:70117"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70118">
+                    <KeyFrameDouble value="0" frame="5" id="0:70119"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70120">
+                    <KeyFrameDouble value="1" frame="5" id="0:70121"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70122">
+                    <KeyFrameDouble value="1" frame="5" id="0:70123"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70124">
+                    <KeyFrameDouble value="0" frame="5" id="0:70125"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65117" id="0:70126">
+                <KeyedProperty property="x" id="0:70127">
+                    <KeyFrameDouble value="30" frame="5" id="0:70128"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70129">
+                    <KeyFrameDouble value="0" frame="5" id="0:70130"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70131">
+                    <KeyFrameDouble value="1" frame="5" id="0:70132"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70133">
+                    <KeyFrameDouble value="1" frame="5" id="0:70134"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70135">
+                    <KeyFrameDouble value="0" frame="5" id="0:70136"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67000" id="0:70137">
+                <KeyedProperty property="x" id="0:70138">
+                    <KeyFrameDouble value="30" frame="5" id="0:70139"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70140">
+                    <KeyFrameDouble value="0" frame="5" id="0:70141"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70142">
+                    <KeyFrameDouble value="1" frame="5" id="0:70143"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70144">
+                    <KeyFrameDouble value="1" frame="5" id="0:70145"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70146">
+                    <KeyFrameDouble value="0" frame="5" id="0:70147"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67027" id="0:70148">
+                <KeyedProperty property="x" id="0:70149">
+                    <KeyFrameDouble value="30" frame="5" id="0:70150"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70151">
+                    <KeyFrameDouble value="0" frame="5" id="0:70152"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70153">
+                    <KeyFrameDouble value="1" frame="5" id="0:70154"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70155">
+                    <KeyFrameDouble value="1" frame="5" id="0:70156"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70157">
+                    <KeyFrameDouble value="0" frame="5" id="0:70158"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65183" id="0:70159">
+                <KeyedProperty property="x" id="0:70160">
+                    <KeyFrameDouble value="66" frame="5" id="0:70161"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70162">
+                    <KeyFrameDouble value="0" frame="5" id="0:70163"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70164">
+                    <KeyFrameDouble value="1" frame="5" id="0:70165"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70166">
+                    <KeyFrameDouble value="1" frame="5" id="0:70167"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70168">
+                    <KeyFrameDouble value="0" frame="5" id="0:70169"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65239" id="0:70170">
+                <KeyedProperty property="x" id="0:70171">
+                    <KeyFrameDouble value="66" frame="5" id="0:70172"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70173">
+                    <KeyFrameDouble value="0" frame="5" id="0:70174"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70175">
+                    <KeyFrameDouble value="1" frame="5" id="0:70176"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70177">
+                    <KeyFrameDouble value="1" frame="5" id="0:70178"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70179">
+                    <KeyFrameDouble value="0" frame="5" id="0:70180"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:65300" id="0:70181">
+                <KeyedProperty property="x" id="0:70182">
+                    <KeyFrameDouble value="66" frame="5" id="0:70183"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70184">
+                    <KeyFrameDouble value="0" frame="5" id="0:70185"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70186">
+                    <KeyFrameDouble value="1" frame="5" id="0:70187"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70188">
+                    <KeyFrameDouble value="1" frame="5" id="0:70189"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70190">
+                    <KeyFrameDouble value="0" frame="5" id="0:70191"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67189" id="0:70192">
+                <KeyedProperty property="x" id="0:70193">
+                    <KeyFrameDouble value="66" frame="5" id="0:70194"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70195">
+                    <KeyFrameDouble value="0" frame="5" id="0:70196"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70197">
+                    <KeyFrameDouble value="1" frame="5" id="0:70198"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70199">
+                    <KeyFrameDouble value="1" frame="5" id="0:70200"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70201">
+                    <KeyFrameDouble value="0" frame="5" id="0:70202"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:67216" id="0:70203">
+                <KeyedProperty property="x" id="0:70204">
+                    <KeyFrameDouble value="66" frame="5" id="0:70205"/>
+                </KeyedProperty>
+                <KeyedProperty property="rotation" id="0:70206">
+                    <KeyFrameDouble value="0" frame="5" id="0:70207"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleX" id="0:70208">
+                    <KeyFrameDouble value="1" frame="5" id="0:70209"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:70210">
+                    <KeyFrameDouble value="1" frame="5" id="0:70211"/>
+                </KeyedProperty>
+                <KeyedProperty property="opacity" id="0:70212">
+                    <KeyFrameDouble value="0" frame="5" id="0:70213"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="1" name="Save Press Idle" id="0:62204">
+            <KeyedObject objectId="0:62104" id="0:62221">
+                <KeyedProperty property="scaleX" id="0:62222">
+                    <KeyFrameDouble value="1" frame="0" id="0:62223"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:62224">
+                    <KeyFrameDouble value="1" frame="0" id="0:62225"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+        <LinearAnimation duration="30" name="Save Press" id="0:62205">
+            <KeyedObject objectId="0:62104" id="0:62226">
+                <KeyedProperty property="scaleX" id="0:62227">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic" id="0:62228">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.4" y2="1" id="0:63030"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.9" frame="3" interpolationType="elastic" id="0:62229">
+                        <ElasticInterpolator easingValue="1" amplitude="0.6" period="0.35" id="0:62230"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="30" id="0:62231"/>
+                </KeyedProperty>
+                <KeyedProperty property="scaleY" id="0:62232">
+                    <KeyFrameDouble value="1" frame="0" interpolationType="cubic" id="0:62233">
+                        <CubicEaseInterpolator x1="0" y1="0" x2="0.4" y2="1" id="0:63031"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="0.9" frame="3" interpolationType="elastic" id="0:62234">
+                        <ElasticInterpolator easingValue="1" amplitude="0.6" period="0.35" id="0:62235"/>
+                    </KeyFrameDouble>
+                    <KeyFrameDouble value="1" frame="30" id="0:62236"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
     </Artboard>
 </Rive>

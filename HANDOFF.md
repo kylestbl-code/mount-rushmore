@@ -156,6 +156,22 @@ Kyle's rough thoughts on the page layout (2026-11-28), not decided and not built
 
 - The `0 / 4` counter might animate into the Save button, but it is too far from the heads,
   especially on a wide page.
+  Design agreed 2026-12-02, not built: at 4 of 4 the two numbers smash into the slash (which
+  becomes a `|`), the bubble widens and a pink SAVE appears; it presses in elastically on
+  click. Removing an answer plays it backwards, about twice as fast, back to `3 / 4`. Save
+  shows only while `isFull` is true and only takes clicks once fully shown.
+  Motion reference: the Rive file Website Icons (id 2715279), artboard MailIcon, at 60 fps.
+  - Pop-in ("Copied", the tooltip): scale x 0 → 103% at frame 19 → 98.5% at 32 → 100% at 48;
+    scale y 0 → 110% at frame 10 → 96.2% at 19 → 102.6% at 32 → 100% at 48. Y leads x, so it
+    stretches tall before it widens. First segments ease (0.3, 0, 0.5, 1) for x and
+    (0.1, 0.6, 0.45, 1) for y; settles ease (0.4–0.5, 0, 0.5–0.6, 1), the last (0.4–0.5, 0, 0.2, 1).
+    The box widens 12 → 72.5 over frames 0–23 with ease (0.25, 0.7, 0.35, 1), and a blur on
+    the text clears over frames 5–23.
+  - Pop-out ("Copied Out"): opacity 100 → 0 and a 2px drop over 10 frames, ease (0.4, 0, 0.8, 1).
+  - Press ("Click"): scale 100 → 95% in one frame, then back to 100% by frame 25 on an elastic
+    ease-out, amplitude 0.6, period 0.35.
+  - Hover: scale 107%, in over 200ms with ease (0.063, 0.664, 0.468, 1), out over 150ms with
+    ease (0.4, 0, 0.6, 1).
 - The answer list can be much wider than the heads on a wide page; he is considering a
   maximum width.
 - A side panel, left or right, with a vertical stack of topic buttons: click "50 States" to
@@ -164,6 +180,19 @@ Kyle's rough thoughts on the page layout (2026-11-28), not decided and not built
 Claude's suggestions, which Kyle has not answered: one centred column with a shared
 maximum width for the mountain, slots and list; the counter attached to the slots row;
 the topic stack on the left, becoming a row above the game on a narrow page.
+
+Layout trial, 2026-12-02, not committed and not signed off (`game.rml`): `Root` is a row of
+`Side` (a 280-wide panel: kicker, logo frame, title, description, Share, topic list; all
+placeholders, nothing in it is clickable, and the logo is the Mountain artboard cropped) and
+`Main`. `Main` holds `ArtRow` > `Column` (`maxWidth="800"`: title with the counter at its
+right end, the mountain at 2:1, the slots) and below it `PoolArea` at the full width of
+`Main`, because Kyle wants many answers visible without scrolling. The four slots share the
+column width (`self.slotW` in `director.luau`, at most `SLOT_W`). A placed label wraps
+between words only and shrinks to fit (`fitFontSize`); the Placed state has wider side
+padding so the X never touches the text. Kyle rejected: the counter on its own centred row,
+the list at the art's width, and words breaking mid-word. A second topic, Woodstock '99
+Performers (49 answers), is in `topics.luau`; nothing switches topics yet, so set
+`topicIndex` to 2 to see it.
 
 After that, `PLAN.md` phases 5 (topics and postcard) and 6 (web page). Only the US States
 topic exists; Kyle will supply two more lists.

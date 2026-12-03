@@ -16,18 +16,29 @@ local Picker = require('scripts/picker')
 
 -- Sizes. Bubble and slot heights match their artboards.
 local SLOT_COUNT = 4
-local SLOT_W = 250
+local SLOT_W = 250 -- the widest a slot gets; it narrows to fit the slot row
 local SLOT_H = 90
 local SLOT_GAP = 16
 -- A placed bubble grows to fill its slot exactly, so it becomes the answer box.
 -- The empty slot stays underneath and shows again when the bubble is dragged away.
 local REMOVE_ZONE = 40 -- the top right corner of a placed bubble, where the X is
-local BUBBLE_H = 44
-local BUBBLE_PAD = 20 -- space either side of a bubble's label
-local BUBBLE_FONT_SIZE = 20
+local BUBBLE_H = 36
+local BUBBLE_PAD = 16 -- space either side of a bubble's label
+local BUBBLE_FONT_SIZE = 17
+-- A placed bubble's label, matching the Placed animation in bubble.rml: its
+-- text size and the space either side of it. A label that fits the slot on one
+-- line at PLACED_FONT_MIN or larger stays on one line; a longer one takes two.
+local PLACED_FONT_MIN = 20
+local PLACED_PAD = 24
+-- A space that a line never breaks at.
+local NBSP = '\u{00A0}'
 local POOL_PAD = 20 -- matches the PoolArea padding in game.rml
-local POOL_GAP_X = 10
-local POOL_GAP_Y = 10
+-- Save can be clicked once it has been showing this long: the counter takes
+-- about that long to turn into it (the Save In animation in game.rml).
+local SAVE_READY = 0.55
+local POOL_MAX_W = 1080
+local POOL_GAP_X = 8
+local POOL_GAP_Y = 8
 local CLICK_SLOP = 6 -- a press that moves less than this is a click, not a drag
 local SLOT_REACH = 14 -- how far outside a slot a drop still counts
 
@@ -110,6 +121,14 @@ type Bubble = {
     art: Artboard<Data.BubbleVM>,
     vm: ViewModel,
     look: string,
+    -- The answer as written. What the bubble shows is this with its line
+    -- breaks decided for it (see placedLabel), so the text never re-wraps
+    -- while the bubble changes size.
+    text: string,
+    -- Whether it is showing its placed label, and the slot width that label
+    -- was worked out for.
+    bigLabel: boolean,
+    labelW: number,
     -- w is the width that fits the label; cw and ch are the size right now,
     -- which grows to fill a slot when the bubble is placed.
     w: number,
@@ -187,6 +206,12 @@ type Director = {
     slots: { SlotView },
     slotArea: Rect,
     mountainArea: Rect,
+    -- Where the counter is, which is where Save appears once all four slots
+    -- are full, and how long they have been full.
+    saveArea: Rect,
+    fullTime: number,
+    -- How wide each slot is right now: four of them fill the slot row.
+    slotW: number,
     gazes: { Gaze },
     -- Where the mouse is, and whether it is over the game at all.
     cursor: Vector,
@@ -238,7 +263,42 @@ local function setString(vm: ViewModel, name: string, value: string)
     end
 end
 
-local function measureLabel(self: Director, label: string): number
+-- The label on one line that cannot wrap.
+local function oneLine(label: string): string
+    return (string.gsub(label, ' ', NBSP))
+end
+
+local measureLabel: (self: Director, label: string) -> number
+
+-- The label a bubble shows in a slot. It stays on one line if it fits there
+-- without its text dropping below PLACED_FONT_MIN (the Label shrinks its own
+-- text to fit). Otherwise it is split into two lines, at the space that
+-- leaves them most even. Either way the breaks are fixed before the bubble
+-- starts to grow, so nothing re-wraps on the way.
+local function placedLabel(self: Director, label: string): string
+    local room = self.slotW - PLACED_PAD * 2
+    if measureLabel(self, label) / BUBBLE_FONT_SIZE * PLACED_FONT_MIN <= room then
+        return oneLine(label)
+    end
+    local best: string? = nil
+    local bestWidth = math.huge
+    local from = 1
+    while true do
+        local at = string.find(label, ' ', from, true)
+        if at == nil then
+            break
+        end
+        local first, second = string.sub(label, 1, at - 1), string.sub(label, at + 1)
+        local widest = math.max(measureLabel(self, first), measureLabel(self, second))
+        if widest < bestWidth then
+            best, bestWidth = oneLine(first) .. '\n' .. oneLine(second), widest
+        end
+        from = at + 1
+    end
+    return best or label
+end
+
+function measureLabel(self: Director, label: string): number
     local font = self.font
     if font == nil then
         return #label * 11
@@ -261,6 +321,19 @@ local function readAreas(self: Director)
     if slotNode then
         local min, max = slotNode:worldBounds()
         self.slotArea = { x = min.x, y = min.y, w = max.x - min.x, h = max.y - min.y }
+        local fit = math.floor((self.slotArea.w - (SLOT_COUNT - 1) * SLOT_GAP) / SLOT_COUNT)
+        local slotW = math.clamp(fit, 60, SLOT_W)
+        if slotW ~= self.slotW then
+            self.slotW = slotW
+            for _, slot in self.slots do
+                slot.art.width = slotW
+            end
+        end
+    end
+    local counterNode = artboard:node('Counter')
+    if counterNode then
+        local min, max = counterNode:worldBounds()
+        self.saveArea = { x = min.x, y = min.y, w = max.x - min.x, h = max.y - min.y }
     end
     local mountainNode = artboard:node('Mountain')
     if mountainNode then
@@ -277,21 +350,23 @@ local function readAreas(self: Director)
 end
 
 local function slotRect(self: Director, index: number): Rect
-    local total = SLOT_COUNT * SLOT_W + (SLOT_COUNT - 1) * SLOT_GAP
+    local total = SLOT_COUNT * self.slotW + (SLOT_COUNT - 1) * SLOT_GAP
     local left = self.slotArea.x + (self.slotArea.w - total) / 2
     return {
-        x = left + (index - 1) * (SLOT_W + SLOT_GAP),
+        x = left + (index - 1) * (self.slotW + SLOT_GAP),
         y = self.slotArea.y + (self.slotArea.h - SLOT_H) / 2,
-        w = SLOT_W,
+        w = self.slotW,
         h = SLOT_H,
     }
 end
 
 local function poolView(self: Director): Rect
+    -- The list stops widening at POOL_MAX_W and sits centred in its bubble.
+    local w = math.min(self.poolArea.w - POOL_PAD * 2, POOL_MAX_W)
     return {
-        x = self.poolArea.x + POOL_PAD,
+        x = self.poolArea.x + (self.poolArea.w - w) / 2,
         y = self.poolArea.y + POOL_PAD,
-        w = self.poolArea.w - POOL_PAD * 2,
+        w = w,
         h = self.poolArea.h - POOL_PAD * 2,
     }
 end
@@ -369,6 +444,7 @@ local function publish(self: Director)
         full.value = Rules.isFull(game)
     end
     setString(vm, 'countLabel', string.format('%d / %d', filled, SLOT_COUNT))
+    setString(vm, 'filledLabel', tostring(filled))
     for i = 1, SLOT_COUNT do
         local answer = game.slots[i]
         setString(vm, 'answer' .. i, if answer ~= 0 then game.answers[answer] else '')
@@ -396,7 +472,7 @@ local function newGame(self: Director, topicIndex: number)
 
     for i, label in topic.answers do
         local vm = Data.BubbleVM.new()
-        setString(vm, 'label', label)
+        setString(vm, 'label', oneLine(label))
         local color = vm:getColor('color')
         if color then
             color.value = BUBBLE_COLORS[(i - 1) % #BUBBLE_COLORS + 1]
@@ -411,6 +487,9 @@ local function newGame(self: Director, topicIndex: number)
             art = art,
             vm = vm,
             look = 'idle',
+            text = label,
+            bigLabel = false,
+            labelW = 0,
             w = width,
             cw = width,
             ch = BUBBLE_H,
@@ -528,7 +607,7 @@ end
 -- is new to the board, rather than being moved from another slot.
 local function startThrow(self: Director, bubble: Bubble, slot: number, displaced: number, windup: boolean, fromPool: boolean)
     local rect = slotRect(self, slot)
-    local destX = rect.x + SLOT_W / 2
+    local destX = rect.x + rect.w / 2
     local destY = rect.y + SLOT_H / 2
     local fromX = bubble.x + bubble.cw / 2
     local fromY = bubble.y + bubble.ch / 2
@@ -713,6 +792,7 @@ function advance(self: Director, seconds: number): boolean
     readAreas(self)
     layout(self)
     updateGaze(self, seconds)
+    self.fullTime = if Rules.isFull(game) then self.fullTime + seconds else 0
 
     local drag = self.drag
     local dragging = drag ~= nil and self.dragMoved
@@ -742,8 +822,19 @@ function advance(self: Director, seconds: number): boolean
 
         -- Size. A bubble grows once it is dropped in a slot, never while held.
         local big = placed and not held and throw == nil
-        local wantW = if big then SLOT_W else bubble.w
+        local wantW = if big then self.slotW else bubble.w
         local wantH = if big then SLOT_H else BUBBLE_H
+        if big ~= bubble.bigLabel or (big and bubble.labelW ~= self.slotW) then
+            if big and bubble.bigLabel and not bubble.flying then
+                -- The slots changed width under a settled answer: resize it with
+                -- them at once, so it never overlaps its neighbours.
+                bubble.cw, bubble.vw = wantW, 0
+                bubble.art.width = wantW
+            end
+            bubble.bigLabel = big
+            bubble.labelW = self.slotW
+            setString(bubble.vm, 'label', if big then placedLabel(self, bubble.text) else oneLine(bubble.text))
+        end
         local poised = held and self.hoverSlot ~= 0
         local wantScale = if poised then SCALE_OVER_SLOT elseif held then SCALE_GRABBED elseif wanted == 'hover' then SCALE_HOVER else 1
         -- Only a bubble in the hand stretches fully; one flying home stretches a
@@ -779,7 +870,7 @@ function advance(self: Director, seconds: number): boolean
                 -- A throw is played out on a clock rather than a spring, so the
                 -- pull-back and the hit land exactly when they should.
                 local rect = slotRect(self, throw.slot)
-                local destX = rect.x + SLOT_W / 2
+                local destX = rect.x + rect.w / 2
                 local destY = rect.y + SLOT_H / 2
                 local beforeX, beforeY = cx, cy
                 throw.t += seconds
@@ -817,9 +908,15 @@ function advance(self: Director, seconds: number): boolean
                 -- Holds still until the incoming answer knocks it out.
                 bubble.vx, bubble.vy = 0, 0
             else
-                local feel = if held then FEEL_DRAG elseif placed or bubble.flying then FEEL_FLY else FEEL_ROW
-                cx, bubble.vx = Spring.step(cx, bubble.vx, wantCx, feel, seconds)
-                cy, bubble.vy = Spring.step(cy, bubble.vy, wantCy, feel, seconds)
+                if placed and not held and not bubble.flying then
+                    -- A settled answer is pinned to its slot, so it moves with the
+                    -- slot when the window changes size instead of trailing it.
+                    cx, cy, bubble.vx, bubble.vy = wantCx, wantCy, 0, 0
+                else
+                    local feel = if held then FEEL_DRAG elseif placed or bubble.flying then FEEL_FLY else FEEL_ROW
+                    cx, bubble.vx = Spring.step(cx, bubble.vx, wantCx, feel, seconds)
+                    cy, bubble.vy = Spring.step(cy, bubble.vy, wantCy, feel, seconds)
+                end
                 if bubble.flying and Spring.settled(cx, bubble.vx, wantCx, 1, 30) and Spring.settled(cy, bubble.vy, wantCy, 1, 30) then
                     bubble.flying = false
                 end
@@ -888,17 +985,21 @@ function draw(self: Director, renderer: Renderer)
         return
     end
     for _, slot in self.slots do
-        drawScaled(renderer, slot.x, slot.y, SLOT_W, SLOT_H, slot.scale, slot.art)
+        drawScaled(renderer, slot.x, slot.y, self.slotW, SLOT_H, slot.scale, slot.art)
     end
 
     -- Pool bubbles are clipped to the pool so scrolled rows disappear at its edge.
     local view = poolView(self)
     local clip = self.clip
     clip:reset()
-    clip:moveTo(Vector.xy(view.x - 4, view.y - 4))
-    clip:lineTo(Vector.xy(view.x + view.w + 4, view.y - 4))
-    clip:lineTo(Vector.xy(view.x + view.w + 4, view.y + view.h + 4))
-    clip:lineTo(Vector.xy(view.x - 4, view.y + view.h + 4))
+    -- Sideways the clip is the whole bubble, not the capped list: answers
+    -- trail for a moment when the window is resized and must not be cut off.
+    local clipL = self.poolArea.x + 3
+    local clipR = self.poolArea.x + self.poolArea.w - 3
+    clip:moveTo(Vector.xy(clipL, view.y - 4))
+    clip:lineTo(Vector.xy(clipR, view.y - 4))
+    clip:lineTo(Vector.xy(clipR, view.y + view.h + 4))
+    clip:lineTo(Vector.xy(clipL, view.y + view.h + 4))
     clip:close()
     renderer:save()
     renderer:clipPath(clip)
@@ -997,6 +1098,15 @@ function pointerDown(self: Director, event: PointerEvent)
         return
     end
     local p = event.position
+
+    -- Save, where the counter was. It presses in and tells the page to save.
+    if self.fullTime >= SAVE_READY and inRect(p, self.saveArea, 5) then
+        local save = if self.vm then self.vm:getTrigger('save') else nil
+        if save then
+            save:fire()
+        end
+        return
+    end
 
     -- The X in the top right corner of a placed bubble removes it.
     for i = 1, SLOT_COUNT do
@@ -1150,6 +1260,9 @@ return function(context: Context): Layout<Director>
         slots = {},
         slotArea = { x = 40, y = 470, w = 1200, h = 60 },
         mountainArea = { x = 290, y = 70, w = 700, h = 350 },
+        saveArea = { x = 1140, y = 30, w = 96, h = 30 },
+        fullTime = 0,
+        slotW = SLOT_W,
         gazes = {},
         cursor = Vector.xy(0, 0),
         cursorInside = false,

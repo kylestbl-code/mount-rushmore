@@ -1,6 +1,13 @@
 <Rive version="1" kind="fragment">
     <Artboard defaultStateMachineId="0:600" viewModelId="0:160" viewModelInstanceId="0:165" isComponent="true" spaceId="8:120164" width="2000" height="1000" styleId="0:401" x="1400" y="300" name="Mountain" id="0:400">
         <LayoutComponentStyle name="Mountain Artboard Style" id="0:401"/>
+        <Shape x="1000" y="500" name="frame-edge" locked="true" id="0:60920">
+            <Rectangle cornerRadiusTL="70" width="2000" height="1000" name="Edge" id="0:60921"/>
+            <Fill fillRule="clockwise" name="Inner Shadow" id="0:60922">
+                <SolidColor colorValue="33A02800" name="Color" id="0:60923"/>
+                <Feather strength="0" offsetY="-20" inner="true" name="Feather" id="0:60924"/>
+            </Fill>
+        </Shape>
         <Shape x="1000" y="500" name="frame" locked="true" id="0:417">
             <Rectangle cornerRadiusTL="70" width="2000" height="1000" name="Outer" id="0:1204"/>
             <Rectangle cornerRadiusTL="56" width="1968" height="924" y="-22" name="Window" id="0:1205"/>

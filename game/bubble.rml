@@ -1,10 +1,10 @@
 <Rive version="1" kind="fragment">
-    <Artboard defaultStateMachineId="0:230" viewModelId="0:120" viewModelInstanceId="0:121" isComponent="true" spaceId="8:120164" width="140" height="44" styleId="0:201" x="1400" name="Bubble" id="0:200">
+    <Artboard defaultStateMachineId="0:230" viewModelId="0:120" viewModelInstanceId="0:121" isComponent="true" spaceId="8:120164" width="140" height="36" styleId="0:201" x="1400" name="Bubble" id="0:200">
         <LayoutComponentStyle name="Bubble Artboard Style" id="0:201"/>
         <LayoutComponent styleId="0:211" name="Body" id="0:210">
-            <LayoutComponentStyle layoutAlignmentType="center" cornerRadiusTL="22" cornerRadiusTR="22" cornerRadiusBL="22" cornerRadiusBR="22" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Body Style" id="0:211"/>
+            <LayoutComponentStyle paddingLeft="12" paddingRight="12" paddingTop="4" paddingBottom="4" layoutAlignmentType="center" cornerRadiusTL="18" cornerRadiusTR="18" cornerRadiusBL="18" cornerRadiusBR="18" layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Body Style" id="0:211"/>
             <LayoutComponent styleId="0:226" opacity="0" name="Remove" id="0:225">
-                <LayoutComponentStyle positionRight="14" positionTop="10" positionRightUnitsValue="points" positionTopUnitsValue="points" positionTypeValue="absolute" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Remove Style" id="0:226"/>
+                <LayoutComponentStyle positionRight="10" positionTop="8" positionRightUnitsValue="points" positionTopUnitsValue="points" positionTypeValue="absolute" layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Remove Style" id="0:226"/>
                 <Text name="Remove X" id="0:227">
                     <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Remove X Layout" id="0:991"/>
                     <TextStylePaint fontSize="16" fontAssetId="0:900" familyName="Cooper Hewitt" styleName="Bold" isCustomFont="true" name="Remove X Style" id="0:228">
@@ -15,9 +15,9 @@
                     <TextValueRun styleId="0:228" text="X" name="Run" id="0:994"/>
                 </Text>
             </LayoutComponent>
-            <Text name="Label" id="0:220">
-                <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Label Layout" id="0:995"/>
-                <TextStylePaint fontSize="20" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Label Style" id="0:221">
+            <Text alignValue="center" sizingValue="fixed" overflowValue="fitFontSize" wrapValue="noWrap" wordBreakValue="normal" verticalAlignValue="middle" name="Label" id="0:220">
+                <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Label Layout" id="0:995"/>
+                <TextStylePaint fontSize="17" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Label Style" id="0:221">
                     <Fill name="Fill" id="0:996">
                         <SolidColor colorValue="FF1D1D1D" name="Color" id="0:997"/>
                     </Fill>
@@ -112,21 +112,27 @@
             </KeyedObject>
             <KeyedObject objectId="0:221" id="0:1042">
                 <KeyedProperty property="fontSize" id="0:1043">
-                    <KeyFrameDouble value="20" id="0:1044"/>
+                    <KeyFrameDouble value="17" id="0:1044"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:211" id="0:1045">
+                <KeyedProperty property="paddingLeft" id="0:61900">
+                    <KeyFrameDouble value="12" id="0:61901"/>
+                </KeyedProperty>
+                <KeyedProperty property="paddingRight" id="0:61902">
+                    <KeyFrameDouble value="12" id="0:61903"/>
+                </KeyedProperty>
                 <KeyedProperty property="cornerRadiusTL" id="0:1046">
-                    <KeyFrameDouble value="22" id="0:1047"/>
+                    <KeyFrameDouble value="18" id="0:1047"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusTR" id="0:1048">
-                    <KeyFrameDouble value="22" id="0:1049"/>
+                    <KeyFrameDouble value="18" id="0:1049"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusBL" id="0:1050">
-                    <KeyFrameDouble value="22" id="0:1051"/>
+                    <KeyFrameDouble value="18" id="0:1051"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusBR" id="0:1052">
-                    <KeyFrameDouble value="22" id="0:1053"/>
+                    <KeyFrameDouble value="18" id="0:1053"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:213" id="0:1054">
@@ -148,21 +154,27 @@
             </KeyedObject>
             <KeyedObject objectId="0:221" id="0:1063">
                 <KeyedProperty property="fontSize" id="0:1064">
-                    <KeyFrameDouble value="20" id="0:1065"/>
+                    <KeyFrameDouble value="17" id="0:1065"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:211" id="0:1066">
+                <KeyedProperty property="paddingLeft" id="0:61904">
+                    <KeyFrameDouble value="12" id="0:61905"/>
+                </KeyedProperty>
+                <KeyedProperty property="paddingRight" id="0:61906">
+                    <KeyFrameDouble value="12" id="0:61907"/>
+                </KeyedProperty>
                 <KeyedProperty property="cornerRadiusTL" id="0:1067">
-                    <KeyFrameDouble value="22" id="0:1068"/>
+                    <KeyFrameDouble value="18" id="0:1068"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusTR" id="0:1069">
-                    <KeyFrameDouble value="22" id="0:1070"/>
+                    <KeyFrameDouble value="18" id="0:1070"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusBL" id="0:1071">
-                    <KeyFrameDouble value="22" id="0:1072"/>
+                    <KeyFrameDouble value="18" id="0:1072"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusBR" id="0:1073">
-                    <KeyFrameDouble value="22" id="0:1074"/>
+                    <KeyFrameDouble value="18" id="0:1074"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:213" id="0:1075">
@@ -184,21 +196,27 @@
             </KeyedObject>
             <KeyedObject objectId="0:221" id="0:1084">
                 <KeyedProperty property="fontSize" id="0:1085">
-                    <KeyFrameDouble value="20" id="0:1086"/>
+                    <KeyFrameDouble value="17" id="0:1086"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:211" id="0:1087">
+                <KeyedProperty property="paddingLeft" id="0:61908">
+                    <KeyFrameDouble value="12" id="0:61909"/>
+                </KeyedProperty>
+                <KeyedProperty property="paddingRight" id="0:61910">
+                    <KeyFrameDouble value="12" id="0:61911"/>
+                </KeyedProperty>
                 <KeyedProperty property="cornerRadiusTL" id="0:1088">
-                    <KeyFrameDouble value="22" id="0:1089"/>
+                    <KeyFrameDouble value="18" id="0:1089"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusTR" id="0:1090">
-                    <KeyFrameDouble value="22" id="0:1091"/>
+                    <KeyFrameDouble value="18" id="0:1091"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusBL" id="0:1092">
-                    <KeyFrameDouble value="22" id="0:1093"/>
+                    <KeyFrameDouble value="18" id="0:1093"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusBR" id="0:1094">
-                    <KeyFrameDouble value="22" id="0:1095"/>
+                    <KeyFrameDouble value="18" id="0:1095"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:213" id="0:1096">
@@ -220,21 +238,27 @@
             </KeyedObject>
             <KeyedObject objectId="0:221" id="0:1105">
                 <KeyedProperty property="fontSize" id="0:1106">
-                    <KeyFrameDouble value="20" id="0:1107"/>
+                    <KeyFrameDouble value="17" id="0:1107"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:211" id="0:1108">
+                <KeyedProperty property="paddingLeft" id="0:61912">
+                    <KeyFrameDouble value="12" id="0:61913"/>
+                </KeyedProperty>
+                <KeyedProperty property="paddingRight" id="0:61914">
+                    <KeyFrameDouble value="12" id="0:61915"/>
+                </KeyedProperty>
                 <KeyedProperty property="cornerRadiusTL" id="0:1109">
-                    <KeyFrameDouble value="22" id="0:1110"/>
+                    <KeyFrameDouble value="18" id="0:1110"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusTR" id="0:1111">
-                    <KeyFrameDouble value="22" id="0:1112"/>
+                    <KeyFrameDouble value="18" id="0:1112"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusBL" id="0:1113">
-                    <KeyFrameDouble value="22" id="0:1114"/>
+                    <KeyFrameDouble value="18" id="0:1114"/>
                 </KeyedProperty>
                 <KeyedProperty property="cornerRadiusBR" id="0:1115">
-                    <KeyFrameDouble value="22" id="0:1116"/>
+                    <KeyFrameDouble value="18" id="0:1116"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:213" id="0:1117">
@@ -260,6 +284,12 @@
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="0:211" id="0:1129">
+                <KeyedProperty property="paddingLeft" id="0:61916">
+                    <KeyFrameDouble value="24" id="0:61917"/>
+                </KeyedProperty>
+                <KeyedProperty property="paddingRight" id="0:61918">
+                    <KeyFrameDouble value="24" id="0:61919"/>
+                </KeyedProperty>
                 <KeyedProperty property="cornerRadiusTL" id="0:1130">
                     <KeyFrameDouble value="20" id="0:1131"/>
                 </KeyedProperty>

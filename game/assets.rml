@@ -7,6 +7,7 @@
     <FontAsset file="CooperHewitt-Medium.otf" assetId="4095407" name="CooperHewitt-Medium" id="0:902"/>
     <FontAsset file="IBMPlexSansCondensed-Regular.ttf" assetId="7589719" name="IBMPlexSansCondensed-Regular" id="0:903"/>
     <FontAsset file="IBMPlexSansCondensed-Medium.ttf" assetId="5285645" name="IBMPlexSansCondensed-Medium" id="0:904"/>
+    <ImageAsset file="images/lincoln-logo.png" name="lincoln-logo" id="0:60940"/>
     <ScriptAsset file="scripts/topics.luau" isModule="true" compilationOrder="4" codeFileId="0:6508" folderPath="scripts" name="topics" id="0:910"/>
     <ScriptAsset file="scripts/rules.luau" isModule="true" compilationOrder="5" codeFileId="0:7923" folderPath="scripts" name="rules" id="0:911"/>
     <ScriptAsset file="scripts/flow.luau" isModule="true" compilationOrder="2" codeFileId="0:10838" folderPath="scripts" name="flow" id="0:912"/>
