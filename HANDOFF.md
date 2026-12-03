@@ -263,9 +263,31 @@ the component's File field.
 - The nav logo's Rive animation is switched off site-wide with the Animate control on
   `RiveLogo.tsx`; it is not removed.
 
-Still to do in Framer: soften the topic click animation and make the neighbours respond,
-decide about "Woodstock '99 Performers" wrapping to two lines, a Share action, whatever
-Save does, and a narrow-screen layout.
+**Side panel pass (still 2026-12-03, Framer only; no game changes).**
+
+- Topic bubbles (`MountRushmoreTopics.tsx`) were rebuilt after several tries. Every
+  bubble is the same height in a fixed place, so gaps are even and nothing is pushed
+  around. Only the clicked bubble springs (a scale, from its left edge, with a kick and
+  overshoot); the one being left eases back, and colours never bounce. Animating font
+  size or letting bubbles displace each other made the letters shake; do not go back to
+  that. Controls: Height 40, Radius 12, Gap 10, Selected Grow 1.18.
+- "Woodstock '99 Performers" is always two lines: a line break in a name in the Topics
+  control splits it there. On one line it filled the panel and could not grow.
+- Share is a code component, `MountRushmoreShare.tsx`: it copies the page's address and
+  reads "Link Copied!" for 1.5s, hard cuts. The old Share layer is hidden in the panel,
+  not deleted.
+- The side panel waits for the game: the game component's Reveal With field names the
+  layer (`Side Panel`) and hides it until the game shows, then both fade in. Renaming
+  the layer means updating that field. The hiding rule must be set as raw HTML
+  (`dangerouslySetInnerHTML`): as a text child its quotes are escaped in the published
+  HTML and the panel flashes on first load.
+- Things Kyle tried and turned down: scrolling to the top on every topic change, the
+  topic list anchored to its bottom, placeholder panels with a hard cut.
+
+The three components exist only in the Framer project; they are not in this repo.
+
+Still to do in Framer: whatever Save does, a narrow-screen layout, and the Share button
+and the active topic sharing a bubble colour (Kyle may come back to it).
 
 Also on 2026-12-03: the counter never reads 4 (it holds on "3 / 4", then Save replaces
 it), and the nav logo's Rive animation is switched off site-wide with the `RiveLogo`
