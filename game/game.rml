@@ -125,7 +125,7 @@
                                     <SolidColor colorValue="991D1D1D" name="Color" id="0:60756"/>
                                 </Fill>
                             </TextStylePaint>
-                            <TextValueRun styleId="0:60754" text="Topic three" name="Run" id="0:60757"/>
+                            <TextValueRun styleId="0:60754" text="American Presidents" name="Run" id="0:60757"/>
                         </Text>
                     </LayoutComponent>
                     <LayoutComponent styleId="0:60767" name="Topic 4" id="0:60766">
@@ -137,7 +137,7 @@
                                     <SolidColor colorValue="991D1D1D" name="Color" id="0:60764"/>
                                 </Fill>
                             </TextStylePaint>
-                            <TextValueRun styleId="0:60762" text="Topic four" name="Run" id="0:60765"/>
+                            <TextValueRun styleId="0:60762" text="Big Ten Schools" name="Run" id="0:60765"/>
                         </Text>
                     </LayoutComponent>
                     <LayoutComponent styleId="0:60775" name="Topic 5" id="0:60774">
@@ -149,7 +149,7 @@
                                     <SolidColor colorValue="991D1D1D" name="Color" id="0:60772"/>
                                 </Fill>
                             </TextStylePaint>
-                            <TextValueRun styleId="0:60770" text="Topic five" name="Run" id="0:60773"/>
+                            <TextValueRun styleId="0:60770" text="Fast Food Chains" name="Run" id="0:60773"/>
                         </Text>
                     </LayoutComponent>
                 </LayoutComponent>

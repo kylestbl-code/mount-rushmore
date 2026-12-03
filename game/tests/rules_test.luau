@@ -144,6 +144,45 @@ return function(): Tests
                 end
                 expect(duplicates).is(0)
             end)
+            test.case('every forced reaction belongs to an answer in its topic', function(expect)
+                local cued = 0
+                for _, topic in Topics.list do
+                    for name, cues in topic.cues or {} do
+                        cued += 1
+                        expect(table.find(topic.answers, name) ~= nil).is(true)
+                        for _, cue in cues do
+                            expect(cue.president >= 1 and cue.president <= 4).is(true)
+                            expect(cue.reaction >= 1 and cue.reaction <= 5).is(true)
+                        end
+                    end
+                end
+                expect(cued).is(4)
+            end)
+            test.case('American Presidents lists each of the 45 once', function(expect)
+                local seen: { [string]: boolean } = {}
+                local count = 0
+                for _, name in Topics.get(3).answers do
+                    if not seen[name] then
+                        count += 1
+                    end
+                    seen[name] = true
+                end
+                expect(Topics.get(3).title).is('American Presidents')
+                expect(#Topics.get(3).answers).is(45)
+                expect(count).is(45)
+            end)
+            test.case('no topic lists an answer twice', function(expect)
+                local sizes = { 50, 49, 45, 18, 50 }
+                expect(#Topics.list).is(#sizes)
+                for index, topic in Topics.list do
+                    local seen: { [string]: boolean } = {}
+                    for _, name in topic.answers do
+                        expect(seen[name] == nil).is(true)
+                        seen[name] = true
+                    end
+                    expect(#topic.answers).is(sizes[index])
+                end
+            end)
             test.case('an unknown topic falls back to the first', function(expect)
                 expect(Topics.get(99).title).is(Topics.get(1).title)
             end)

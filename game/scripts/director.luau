@@ -680,16 +680,25 @@ end
 -- who and how, so a round of four answers gets four different reactions.
 -- Taking an answer away gets no reaction, and neither does moving a placed
 -- answer to another slot: the caller only asks for answers new to the board.
-local function reactToLanding(self: Director, slot: number)
+local function reactToLanding(self: Director, slot: number, answer: string)
     local acting = if self.vm then self.vm:getBoolean('idleActing') else nil
     if acting ~= nil and not acting.value then
         return
     end
-    local rolls = {}
-    for i = 1, 7 do
-        rolls[i] = math.random()
+    -- Some answers always get the same reaction: the topic says which.
+    local topicCues = Topics.get(self.topicIndex).cues
+    local forced = if topicCues then topicCues[answer] else nil
+    local cues: { Picker.Cue }
+    if forced then
+        cues = Picker.forced(self.picker, forced)
+    else
+        local rolls = {}
+        for i = 1, 7 do
+            rolls[i] = math.random()
+        end
+        cues = Picker.next(self.picker, slot, rolls)
     end
-    for _, cue in Picker.next(self.picker, slot, rolls) do
+    for _, cue in cues do
         local gaze = self.gazes[cue.president]
         if gaze and gaze.reaction then
             if cue.delay > 0 then
@@ -899,7 +908,7 @@ function advance(self: Director, seconds: number): boolean
                     if u >= 1 then
                         impact(self, game, bubble, throw)
                         if throw.fromPool then
-                            reactToLanding(self, throw.slot)
+                            reactToLanding(self, throw.slot, game.answers[bubble.answer])
                         end
                         cx, cy = destX, destY
                     end

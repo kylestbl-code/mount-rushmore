@@ -62,7 +62,8 @@ Picker.WEIGHT_ALREADY_REACTED = 0.25
 -- The reactions, as PresidentVM.reaction numbers them:
 --   1 Brow Raise   2 Side Eye (shared)   3 Head Shake
 --   4 Eye Roll (Washington: Surprise)
---   5 Whoa (Washington: Grin; Roosevelt: "oh lawd"; Lincoln: never plays)
+--   5 Whoa (Washington: Grin; Roosevelt: "oh lawd"; Lincoln: only when a
+--     topic asks for it by name, see Picker.forced)
 Picker.SIDE_EYE = 2
 Picker.KINDS = 5
 -- Kinds from this number up are the special ones.
@@ -75,8 +76,8 @@ Picker.REACTION_WEIGHTS = {
     { 3.5, 4.5, 3.5, 0.8, 0.8 }, -- Washington
     { 3.5, 4.5, 3.5, 0.8, 0.8 }, -- Jefferson
     { 3.5, 4.5, 3.5, 0.8, 0.8 }, -- Roosevelt
-    -- Lincoln never plays his Whoa (Kyle, 2026-12-01). The animation is still
-    -- in the Rive file: give it a weight again to bring it back.
+    -- Lincoln never plays his Whoa at random (Kyle, 2026-12-01). It plays only
+    -- when he is placed as an answer in American Presidents (see topics).
     { 3.5, 4.5, 3.5, 0.8, 0 }, -- Lincoln
 }
 
@@ -256,6 +257,23 @@ function Picker.next(state: State, slot: number, rolls: { number }): { Cue }
     for _, cue in cues do
         state.last[cue.president] = true
         state.usedPresidents[cue.president] = true
+    end
+    return cues
+end
+
+-- Reactions that must play whatever the dice say (a topic's own cues for one
+-- answer). Nothing is chosen here: this only notes them, so the next random
+-- pick does not repeat the same kind or the same presidents straight after.
+function Picker.forced(state: State, forced: { { president: number, reaction: number } }): { Cue }
+    local cues: { Cue } = {}
+    state.recentKinds = {}
+    state.last = {}
+    for _, cue in forced do
+        played(state, cue.president, cue.reaction)
+        state.recentKinds[cue.reaction] = true
+        state.last[cue.president] = true
+        state.usedPresidents[cue.president] = true
+        table.insert(cues, { president = cue.president, reaction = cue.reaction, delay = 0 })
     end
     return cues
 end

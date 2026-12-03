@@ -328,6 +328,25 @@ return function(): Tests
                     end
                 end
             end)
+            test.case('a forced cue plays as given, even one the dice never pick', function(expect)
+                local state = Picker.new()
+                local cues = Picker.forced(state, { { president = 4, reaction = 5 } })
+                expect(#cues).is(1)
+                expect(cues[1].president).is(4)
+                expect(cues[1].reaction).is(5)
+                expect(cues[1].delay).is(0)
+            end)
+            test.case('what was forced does not come straight back', function(expect)
+                local roll = stream(41)
+                for _ = 1, 200 do
+                    local state = Picker.new()
+                    Picker.forced(state, { { president = 1, reaction = 2 }, { president = 2, reaction = 2 } })
+                    for _, cue in Picker.next(state, 1, { YES, roll(), roll() }) do
+                        expect(cue.reaction ~= 2).is(true)
+                        expect(cue.president > 2).is(true)
+                    end
+                end
+            end)
         end)
     end
 end
