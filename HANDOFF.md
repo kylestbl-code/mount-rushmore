@@ -30,10 +30,10 @@ Everything is committed and pushed to a private GitHub repository,
 Kyle is refining art and timing. The Rive file is `mount-rushmore` (id 2759694) in his
 Personal Files; the link is in `game/rive.yaml`.
 
-**Last sync: a `rive push` on 2026-12-02** (commit `0b3b5ab`, Rive revision 50729127).
-Everything after that commit (the three new topics, the forced reactions, the embed prep)
-is local only: not in the editor file, and the editor has not been changed since. Ask
-Kyle before assuming either side is ahead.
+**Last sync: a `rive push` on 2026-12-03** (commit `f61e607`, Rive revision 50735677).
+Local files, the editor file and GitHub matched at that point. Any work in the editor
+since then, by Kyle or through the MCP server, puts the editor ahead: ask Kyle, or check
+(see "Checking the editor file without pulling" below).
 
 ### Two modes: creation by CLI, refinement by MCP
 
