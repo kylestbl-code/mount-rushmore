@@ -16,11 +16,13 @@ built locally with the Rive CLI. The Rive project is the `game/` folder.
 | 0 Setup, 1 Greybox, 2 Feel | Done |
 | 3 Presidents (rig) | Done, and pushed to Rive |
 | 4 Reactions | Done: all 20 animations signed off, and the picker that plays them is built, tuned with Kyle and committed |
-| 5 Topics and postcard, 6 Web page, 7 Polish | Not started |
+| 5 Topics | Done: five topics. The postcard (what Save produces) is undecided |
+| 6 Web page | The game is ready to embed; the Framer page is not started |
+| 7 Polish | Not started |
 
 Everything is committed and pushed to a private GitHub repository,
 `https://github.com/kylestbl-code/mount-rushmore` (remote `origin`, branch `master`), since
-2026-11-30. `rive game --verify` gives 0 errors and `rive game --test` passes 78 tests.
+2026-11-30. `rive game --verify` gives 0 errors and `rive game --test` passes 83 tests.
 
 ### What is happening right now
 
@@ -28,11 +30,10 @@ Everything is committed and pushed to a private GitHub repository,
 Kyle is refining art and timing. The Rive file is `mount-rushmore` (id 2759694) in his
 Personal Files; the link is in `game/rive.yaml`.
 
-**Last sync: a `rive pull` on 2026-12-01**, after Kyle's timing pass in the editor (curves
-and keys on the reaction timelines; "Lincoln Brow Raise" now looks left, toward the other
-heads). Local files, the editor file and GitHub matched at that point. Any work in the
-editor since then, by Kyle or through the MCP server, puts the editor ahead: ask Kyle, or
-check (see "Checking the editor file without pulling" below).
+**Last sync: a `rive push` on 2026-12-02** (commit `0b3b5ab`, Rive revision 50729127).
+Everything after that commit (the three new topics, the forced reactions, the embed prep)
+is local only: not in the editor file, and the editor has not been changed since. Ask
+Kyle before assuming either side is ahead.
 
 ### Two modes: creation by CLI, refinement by MCP
 
@@ -181,21 +182,49 @@ Claude's suggestions, which Kyle has not answered: one centred column with a sha
 maximum width for the mountain, slots and list; the counter attached to the slots row;
 the topic stack on the left, becoming a row above the game on a narrow page.
 
-Layout trial, 2026-12-02, not committed and not signed off (`game.rml`): `Root` is a row of
-`Side` (a 280-wide panel: kicker, logo frame, title, description, Share, topic list; all
-placeholders, nothing in it is clickable, and the logo is the Mountain artboard cropped) and
-`Main`. `Main` holds `ArtRow` > `Column` (`maxWidth="800"`: title with the counter at its
-right end, the mountain at 2:1, the slots) and below it `PoolArea` at the full width of
-`Main`, because Kyle wants many answers visible without scrolling. The four slots share the
-column width (`self.slotW` in `director.luau`, at most `SLOT_W`). A placed label wraps
-between words only and shrinks to fit (`fitFontSize`); the Placed state has wider side
-padding so the X never touches the text. Kyle rejected: the counter on its own centred row,
-the list at the art's width, and words breaking mid-word. A second topic, Woodstock '99
-Performers (49 answers), is in `topics.luau`; nothing switches topics yet, so set
-`topicIndex` to 2 to see it.
+Built and signed off 2026-12-02/03 (`game.rml`, `director.luau`):
 
-After that, `PLAN.md` phases 5 (topics and postcard) and 6 (web page). Only the US States
-topic exists; Kyle will supply two more lists.
+- **Layout.** `Root` holds only `Main`: `ArtRow` > `Column` (`maxWidth="800"`: title with
+  the counter at its right end, the mountain at 2:1, the slots) and below it `PoolArea`.
+  Both bubbles fill the page width. The list inside `PoolArea` stops widening at
+  `POOL_MAX_W` (1080) and sits centred, so the gap either side grows on a wide page. The
+  four slots share the column width (`self.slotW`, at most `SLOT_W`). A placed label wraps
+  between words only and shrinks to fit (`fitFontSize`). Settled answers are pinned to
+  their slots, so resizing the window never leaves them behind. Kyle rejected: the counter
+  on its own centred row, the list at the art's width, words breaking mid-word, and
+  capping the bubbles themselves.
+- **Save.** At 4 of 4, after a 5-frame pause, the counter is replaced by a pink SAVE bubble
+  that pops in (`Save In C`; nothing in "4 / 4" itself animates, Kyle's choice over two
+  earlier versions, which are deleted). `Save Out` plays when an answer is removed, and
+  `Save Press` on a click. Save takes clicks `SAVE_READY` (0.3s) after the fourth answer.
+  A feathered `Fill` needs `fillRule="clockwise"` or it draws nothing.
+- **Topics.** Five in `topics.luau`: US States (50), Woodstock '99 Performers (49),
+  American Presidents (45), Big Ten Schools (18), Fast Food Chains (50, the top 50 by
+  gross sales). A topic can carry `cues`: reactions that always play when a named answer
+  is placed from the list, instead of the random pick (`Picker.forced`). American
+  Presidents uses them: George Washington → Washington's Grin; Thomas Jefferson →
+  Jefferson's Whoa; Theodore Roosevelt → Washington and Jefferson share a Side Eye;
+  Abraham Lincoln → Lincoln's Whoa, the only time it plays.
+
+### What the page plugs into (embed prep, 2026-12-03)
+
+The side panel that was in the Rive file for reference is gone; the page (Framer) owns
+the title block, Share and the topic list. The page talks to the game through `GameVM`:
+
+| Property | Direction | Use |
+|---|---|---|
+| `topicIndex` (number, 1 to 5) | page → game | Set it to start a new round on that topic |
+| `reset` (trigger) | page → game | Start the current topic over |
+| `fullHeight` (number) | game → page | The height the game needs to show the whole list. Set the embed to this height and the page scrolls instead of the list |
+| `save` (trigger) | game → page | Fires when Save is pressed |
+| `topicTitle`, `answer1` … `answer4` (strings) | game → page | What to save: read them when `save` fires |
+| `isFull`, `filledCount` | game → page | Whether all four slots are filled |
+
+`fullHeight` depends on the width (narrower means more rows), so the page must keep
+listening to it. `images/lincoln-logo.png` is no longer in the Rive file; it stays in the
+repo for the page to use.
+
+Next: build the page in Framer.
 
 ### Art and behaviour added since the animation review
 
@@ -259,7 +288,7 @@ else below is per computer and has to be done again on each one.
    rive game --verify
    rive game --test
    ```
-   Expect 0 errors and 78 tests passed.
+   Expect 0 errors and 83 tests passed.
 6. **Open the preview to play it:**
    ```powershell
    rive game
@@ -365,7 +394,7 @@ rules for agents: look types up with `rive schema`, read `rive docs <topic>`, ru
 | `game/scripts/director.luau` | Runs the game: bubbles, drag and drop, the throw, gaze, landing reactions |
 | `game/scripts/rules.luau`, `flow.luau`, `spring.luau`, `faces.luau`, `topics.luau` | Game rules, pool rows, spring motion, where eyes point, answer lists |
 | `game/scripts/picker.luau` | Which presidents react when an answer lands, and how. Its rules are tables and constants at the top of the file |
-| `game/tests/` | 78 unit tests |
+| `game/tests/` | 83 unit tests |
 
 Things that are easy to break:
 
@@ -460,8 +489,9 @@ All of these are settings at the top of `scripts/picker.luau`:
 
 ## Open questions for later phases
 
-- The page layout: see "What comes next" near the top.
-- Whether the topic picker is drawn in Rive or is a web control on the page is undecided.
-- Only the US States topic exists. Kyle will supply two more lists.
+- What Save does on the page (a shareable link or image, storing it) is undecided.
+- The topic buttons are bubbles built in Framer, not Rive (Kyle is trying `A37510` for
+  them, a colour not on the style page). Clicking one should pop it bigger and shrink the
+  previous one, like an answer landing in a slot; that animation belongs in Framer too.
 - Rebalancing pool rows for topics with few answers is not built.
 - Parked from the rig: `Lincoln Brow Raise Down`, which nothing plays.

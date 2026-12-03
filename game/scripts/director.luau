@@ -35,7 +35,7 @@ local NBSP = '\u{00A0}'
 local POOL_PAD = 20 -- matches the PoolArea padding in game.rml
 -- Save can be clicked once it has been showing this long: the counter takes
 -- about that long to turn into it (the Save In animation in game.rml).
-local SAVE_READY = 0.55
+local SAVE_READY = 0.3
 local POOL_MAX_W = 1080
 local POOL_GAP_X = 8
 local POOL_GAP_Y = 8
@@ -225,6 +225,8 @@ type Director = {
     poolArea: Rect,
     scroll: number,
     contentHeight: number,
+    -- The height last reported to the page through GameVM.fullHeight.
+    fullHeight: number,
     -- The row each answer belongs to, and the pool width those rows were made for.
     rowOf: { number },
     rowsWidth: number,
@@ -409,6 +411,17 @@ local function layout(self: Director)
     end
     local flow = Flow.pack(widths, self.rowOf, present, BUBBLE_H, POOL_GAP_X, POOL_GAP_Y)
     self.contentHeight = flow.height
+    -- Tell the page how tall the game would be with the whole list showing, so
+    -- it can size the embed and let the page do the scrolling.
+    local below = self.size.y - (self.poolArea.y + self.poolArea.h)
+    local fullHeight = math.ceil(self.poolArea.y + POOL_PAD * 2 + flow.height + math.max(below, 0))
+    if fullHeight ~= self.fullHeight then
+        self.fullHeight = fullHeight
+        local property = if self.vm then self.vm:getNumber('fullHeight') else nil
+        if property then
+            property.value = fullHeight
+        end
+    end
     self.scroll = Flow.clampScroll(self.scroll, flow.height, view.h)
     for i, bubble in self.bubbles do
         if present[i] then
@@ -1281,6 +1294,7 @@ return function(context: Context): Layout<Director>
         poolArea = { x = 40, y = 546, w = 1200, h = 290 },
         scroll = 0,
         contentHeight = 0,
+        fullHeight = 0,
         rowOf = {},
         rowsWidth = -1,
         snap = true,
