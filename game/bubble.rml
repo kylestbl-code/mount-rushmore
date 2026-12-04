@@ -15,7 +15,9 @@
                     <TextValueRun styleId="0:228" text="X" name="Run" id="0:994"/>
                 </Text>
             </LayoutComponent>
-            <Text alignValue="center" sizingValue="fixed" overflowValue="fitFontSize" wrapValue="noWrap" wordBreakValue="normal" verticalAlignValue="middle" name="Label" id="0:220">
+            <Text alignValue="center" sizingValue="fixed" overflowValue="fitFontSize" wrapValue="noWrap" wordBreakValue="normal" verticalAlignValue="middle" originX="0.5" originY="0.5" name="Label" id="0:220">
+                <DataBindContext sourcePathIds="0:120-0:71120" propertyKey="16" id="0:71122"/>
+                <DataBindContext sourcePathIds="0:120-0:71120" propertyKey="17" id="0:71123"/>
                 <LayoutParticipant layoutWidthScaleType="fill" layoutHeightScaleType="fill" name="Label Layout" id="0:995"/>
                 <TextStylePaint fontSize="17" fontAssetId="0:901" familyName="Cooper Hewitt" styleName="Semibold" isCustomFont="true" name="Label Style" id="0:221">
                     <Fill name="Fill" id="0:996">

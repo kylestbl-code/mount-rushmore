@@ -18,7 +18,16 @@ local Picker = require('scripts/picker')
 local SLOT_COUNT = 4
 local SLOT_W = 250 -- the widest a slot gets; it narrows to fit the slot row
 local SLOT_H = 90
+-- Compact (two rows of slots): shorter slots, closer together, so the two
+-- rows take little more room than the one row does.
+local SLOT_H_COMPACT = 52
+local SLOT_GAP_COMPACT = 10
+local PLACED_TEXT_COMPACT = 0.85 -- a placed answer's text, against its full size
 local SLOT_GAP = 16
+-- Below this width (a phone) the game is compact: no title of its own (the
+-- page already names it, and the line would not fit beside the counter) and
+-- the slots two by two.
+local COMPACT_W = 600
 -- A placed bubble grows to fill its slot exactly, so it becomes the answer box.
 -- The empty slot stays underneath and shows again when the bubble is dragged away.
 local REMOVE_ZONE = 40 -- the top right corner of a placed bubble, where the X is
@@ -205,6 +214,9 @@ type Director = {
     bubbles: { Bubble },
     slots: { SlotView },
     slotArea: Rect,
+    slotRows: number,
+    slotH: number,
+    slotGapY: number,
     mountainArea: Rect,
     -- Where the counter is, which is where Save appears once all four slots
     -- are full, and how long they have been full.
@@ -263,7 +275,7 @@ end
 
 local function setString(vm: ViewModel, name: string, value: string)
     local property = vm:getString(name)
-    if property then
+    if property and property.value ~= value then
         property.value = value
     end
 end
@@ -326,7 +338,26 @@ local function readAreas(self: Director)
     if slotNode then
         local min, max = slotNode:worldBounds()
         self.slotArea = { x = min.x, y = min.y, w = max.x - min.x, h = max.y - min.y }
-        local fit = math.floor((self.slotArea.w - (SLOT_COUNT - 1) * SLOT_GAP) / SLOT_COUNT)
+        -- On a narrow game (a phone) the slots sit two by two, so an answer
+        -- in one is still wide enough to read. The page of markup gets the
+        -- height that takes through GameVM.slotAreaHeight.
+        local rows = if self.size.x > 0 and self.size.x < COMPACT_W then 2 else 1
+        self.slotRows = rows
+        local areaHeight = self.vm and self.vm:getNumber('slotAreaHeight')
+        local slotH = if rows == 2 then SLOT_H_COMPACT else SLOT_H
+        self.slotGapY = if rows == 2 then SLOT_GAP_COMPACT else SLOT_GAP
+        if slotH ~= self.slotH then
+            self.slotH = slotH
+            for _, slot in self.slots do
+                slot.art.height = slotH
+            end
+        end
+        local wantHeight = rows * slotH + (rows - 1) * self.slotGapY
+        if areaHeight and areaHeight.value ~= wantHeight then
+            areaHeight.value = wantHeight
+        end
+        local cols = SLOT_COUNT // rows
+        local fit = math.floor((self.slotArea.w - (cols - 1) * SLOT_GAP) / cols)
         local slotW = math.clamp(fit, 60, SLOT_W)
         if slotW ~= self.slotW then
             self.slotW = slotW
@@ -355,13 +386,18 @@ local function readAreas(self: Director)
 end
 
 local function slotRect(self: Director, index: number): Rect
-    local total = SLOT_COUNT * self.slotW + (SLOT_COUNT - 1) * SLOT_GAP
+    local rows = self.slotRows
+    local cols = SLOT_COUNT // rows
+    local total = cols * self.slotW + (cols - 1) * SLOT_GAP
+    local tall = rows * self.slotH + (rows - 1) * self.slotGapY
     local left = self.slotArea.x + (self.slotArea.w - total) / 2
+    local col = (index - 1) % cols
+    local row = (index - 1) // cols
     return {
-        x = left + (index - 1) * (self.slotW + SLOT_GAP),
-        y = self.slotArea.y + (self.slotArea.h - SLOT_H) / 2,
+        x = left + col * (self.slotW + SLOT_GAP),
+        y = self.slotArea.y + (self.slotArea.h - tall) / 2 + row * (self.slotH + self.slotGapY),
         w = self.slotW,
-        h = SLOT_H,
+        h = self.slotH,
     }
 end
 
@@ -376,6 +412,32 @@ local function poolView(self: Director): Rect
     }
 end
 
+-- The title line: "MOUNT RUSHMORE: <topic>", or just the topic when narrow.
+local function showTitle(self: Director)
+    local vm = self.vm
+    if vm == nil then
+        return
+    end
+    local compact = self.size.x > 0 and self.size.x < COMPACT_W
+    setString(vm, 'titleLead', if compact then '' else 'MOUNT RUSHMORE:')
+    setString(vm, 'titleTopic', Topics.get(self.topicIndex).title)
+    -- Narrow, the topic is smaller so the longest one fits beside the counter.
+    local size = vm:getNumber('titleSize')
+    local wantSize = if compact then 17 else 30
+    if size and size.value ~= wantSize then
+        size.value = wantSize
+    end
+end
+
+-- Tells the page whether an answer is in the hand (GameVM.dragging), so a
+-- touch that is dragging does not also scroll the page.
+local function setDragging(self: Director, value: boolean)
+    local property = if self.vm then self.vm:getBoolean('dragging') else nil
+    if property and property.value ~= value then
+        property.value = value
+    end
+end
+
 -- Works out where every bubble should be. Bubbles ease towards these targets
 -- in `advance`, which is what makes a row close up when a bubble leaves it.
 local function layout(self: Director)
@@ -383,6 +445,7 @@ local function layout(self: Director)
     if game == nil then
         return
     end
+    showTitle(self)
     for i, slot in self.slots do
         local rect = slotRect(self, i)
         slot.x = rect.x
@@ -497,6 +560,10 @@ local function newGame(self: Director, topicIndex: number)
         if color then
             color.value = BUBBLE_COLORS[(i - 1) % #BUBBLE_COLORS + 1]
         end
+        local labelScale = vm:getNumber('labelScale')
+        if labelScale then
+            labelScale.value = 1
+        end
         local art = self.bubble:instance(vm)
         local width = math.ceil(measureLabel(self, label)) + BUBBLE_PAD * 2
         art.width = width
@@ -555,7 +622,7 @@ function init(self: Director, context: Context): boolean
         local slotVm = Data.SlotVM.new()
         local art = self.slot:instance(slotVm)
         art.width = SLOT_W
-        art.height = SLOT_H
+        art.height = self.slotH
         art:advance(0)
         self.slots[i] = { art = art, vm = slotVm, look = 'empty', x = 0, y = 0, scale = 1, vscale = 0 }
     end
@@ -605,6 +672,26 @@ function init(self: Director, context: Context): boolean
         self.gazes[i] = gaze
     end
 
+    -- The page calls this when a touch turned out to be a scroll, not a drag:
+    -- whatever is in the hand goes back where it was, and nothing is placed.
+    local cancelDrag = vm:getTrigger('cancelDrag')
+    if cancelDrag then
+        cancelDrag:addListener(function()
+            local drag = self.drag
+            if drag ~= nil then
+                if self.dragMoved then
+                    drag.flying = true
+                end
+                self.drag = nil
+                self.dragMoved = false
+                self.hoverSlot = 0
+                self.hoverBubble = nil
+                setDragging(self, false)
+                context:markNeedsUpdate()
+            end
+        end)
+    end
+
     local reset = vm:getTrigger('reset')
     if reset then
         reset:addListener(function()
@@ -636,7 +723,7 @@ end
 local function startThrow(self: Director, bubble: Bubble, slot: number, displaced: number, windup: boolean, fromPool: boolean)
     local rect = slotRect(self, slot)
     local destX = rect.x + rect.w / 2
-    local destY = rect.y + SLOT_H / 2
+    local destY = rect.y + self.slotH / 2
     local fromX = bubble.x + bubble.cw / 2
     local fromY = bubble.y + bubble.ch / 2
     local dx = fromX - destX
@@ -860,7 +947,7 @@ function advance(self: Director, seconds: number): boolean
         -- Size. A bubble grows once it is dropped in a slot, never while held.
         local big = placed and not held and throw == nil
         local wantW = if big then self.slotW else bubble.w
-        local wantH = if big then SLOT_H else BUBBLE_H
+        local wantH = if big then self.slotH else BUBBLE_H
         if big ~= bubble.bigLabel or (big and bubble.labelW ~= self.slotW) then
             if big and bubble.bigLabel and not bubble.flying then
                 -- The slots changed width under a settled answer: resize it with
@@ -871,6 +958,11 @@ function advance(self: Director, seconds: number): boolean
             bubble.bigLabel = big
             bubble.labelW = self.slotW
             setString(bubble.vm, 'label', if big then placedLabel(self, bubble.text) else oneLine(bubble.text))
+            -- In the short compact slots a placed answer's text is drawn smaller.
+            local labelScale = bubble.vm:getNumber('labelScale')
+            if labelScale then
+                labelScale.value = if big and self.slotRows == 2 then PLACED_TEXT_COMPACT else 1
+            end
         end
         local poised = held and self.hoverSlot ~= 0
         local wantScale = if poised then SCALE_OVER_SLOT elseif held then SCALE_GRABBED elseif wanted == 'hover' then SCALE_HOVER else 1
@@ -894,8 +986,16 @@ function advance(self: Director, seconds: number): boolean
             local cx = bubble.x + bubble.cw / 2
             local cy = bubble.y + bubble.ch / 2
             if bubble.cw ~= wantW or bubble.ch ~= wantH or bubble.vw ~= 0 or bubble.vh ~= 0 then
-                bubble.cw, bubble.vw = Spring.step(bubble.cw, bubble.vw, wantW, FEEL_SIZE, seconds)
-                bubble.ch, bubble.vh = Spring.step(bubble.ch, bubble.vh, wantH, FEEL_SIZE, seconds)
+                if big and self.slotRows == 2 then
+                    -- Compact slots: take the slot's size at once. An answer's
+                    -- text is fitted to its bubble, and here a long answer fills
+                    -- it, so a bubble that eases to size makes the text swell
+                    -- and then shrink. The landing still pops (its scale).
+                    bubble.cw, bubble.ch, bubble.vw, bubble.vh = wantW, wantH, 0, 0
+                else
+                    bubble.cw, bubble.vw = Spring.step(bubble.cw, bubble.vw, wantW, FEEL_SIZE, seconds)
+                    bubble.ch, bubble.vh = Spring.step(bubble.ch, bubble.vh, wantH, FEEL_SIZE, seconds)
+                end
                 if Spring.settled(bubble.cw, bubble.vw, wantW, 0.2, 2) and Spring.settled(bubble.ch, bubble.vh, wantH, 0.2, 2) then
                     bubble.cw, bubble.ch, bubble.vw, bubble.vh = wantW, wantH, 0, 0
                 end
@@ -908,7 +1008,7 @@ function advance(self: Director, seconds: number): boolean
                 -- pull-back and the hit land exactly when they should.
                 local rect = slotRect(self, throw.slot)
                 local destX = rect.x + rect.w / 2
-                local destY = rect.y + SLOT_H / 2
+                local destY = rect.y + self.slotH / 2
                 local beforeX, beforeY = cx, cy
                 throw.t += seconds
                 if throw.phase == 'windup' then
@@ -1022,7 +1122,7 @@ function draw(self: Director, renderer: Renderer)
         return
     end
     for _, slot in self.slots do
-        drawScaled(renderer, slot.x, slot.y, self.slotW, SLOT_H, slot.scale, slot.art)
+        drawScaled(renderer, slot.x, slot.y, self.slotW, self.slotH, slot.scale, slot.art)
     end
 
     -- Pool bubbles are clipped to the pool so scrolled rows disappear at its edge.
@@ -1182,6 +1282,7 @@ function pointerDown(self: Director, event: PointerEvent)
         self.dragStart = p
         self.dragMoved = false
         self.hoverSlot = 0
+        setDragging(self, true)
         event:hit()
     end
 end
@@ -1248,6 +1349,7 @@ function pointerUp(self: Director, event: PointerEvent)
     self.dragMoved = false
     self.hoverSlot = 0
     self.hoverBubble = nil
+    setDragging(self, false)
     publish(self)
     event:hit()
 end
@@ -1300,6 +1402,9 @@ return function(context: Context): Layout<Director>
         bubbles = {},
         slots = {},
         slotArea = { x = 40, y = 470, w = 1200, h = 60 },
+        slotRows = 1,
+        slotH = SLOT_H,
+        slotGapY = SLOT_GAP,
         mountainArea = { x = 290, y = 70, w = 700, h = 350 },
         saveArea = { x = 1140, y = 30, w = 96, h = 30 },
         fullTime = 0,

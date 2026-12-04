@@ -30,7 +30,9 @@
                                             <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1180"/>
                                         </Fill>
                                     </TextStylePaint>
-                                    <TextValueRun styleId="0:25" text="MOUNT RUSHMORE:" name="Run" id="0:1181"/>
+                                    <TextValueRun styleId="0:25" text="MOUNT RUSHMORE:" name="Run" id="0:1181">
+                                        <DataBindContext sourcePathIds="0:140-0:71106" propertyKey="268" id="0:71110"/>
+                                    </TextValueRun>
                                     <TextModifierGroup modifyTranslation="true" y="-3" name="Colon Lift" id="0:69310">
                                         <TextModifierRange modifyFrom="0.94" modifyTo="1" name="Colon" id="0:69311"/>
                                     </TextModifierGroup>
@@ -38,12 +40,13 @@
                                 <Text name="Topic" id="0:26">
                                     <LayoutParticipant layoutWidthScaleType="hug" layoutHeightScaleType="hug" name="Topic Layout" id="0:1182"/>
                                     <TextStylePaint fontSize="30" fontAssetId="0:902" familyName="Cooper Hewitt" styleName="Medium" isCustomFont="true" name="Topic Style" id="0:27">
+                                        <DataBindContext sourcePathIds="0:140-0:71116" propertyKey="274" id="0:71118"/>
                                         <Fill name="Fill" id="0:1183">
                                             <SolidColor colorValue="FF1D1D1D" name="Color" id="0:1184"/>
                                         </Fill>
                                     </TextStylePaint>
                                     <TextValueRun styleId="0:27" text="Topic" name="Run" id="0:1185">
-                                        <DataBindContext sourcePathIds="0:140-0:144" propertyKey="268" id="0:1186"/>
+                                        <DataBindContext sourcePathIds="0:140-0:71108" propertyKey="268" id="0:1186"/>
                                     </TextValueRun>
                                 </Text>
                             </LayoutComponent>
@@ -193,6 +196,7 @@
                         </LayoutComponent>
                         <LayoutComponent height="90" styleId="0:41" name="SlotArea" id="0:40">
                             <LayoutComponentStyle layoutWidthScaleType="fill" name="SlotArea Style" id="0:41"/>
+                            <DataBindContext sourcePathIds="0:140-0:71112" propertyKey="8" id="0:71114"/>
                         </LayoutComponent>
                     </LayoutComponent>
                     <Fill name="Fill" id="0:60902">

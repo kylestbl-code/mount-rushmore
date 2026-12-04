@@ -15,10 +15,12 @@
         <ViewModelPropertyString name="label" id="0:122"/>
         <ViewModelPropertyEnumCustom enumId="0:100" name="state" id="0:123"/>
         <ViewModelPropertyColor name="color" id="0:124"/>
+        <ViewModelPropertyNumber name="labelScale" id="0:71120"/>
         <ViewModelInstance exports="true" name="Default" id="0:121">
             <ViewModelInstanceString propertyValue="Answer" viewModelPropertyId="0:122" id="0:1144"/>
             <ViewModelInstanceEnum propertyValue="0:101" viewModelPropertyId="0:123" id="0:1145"/>
             <ViewModelInstanceColor propertyValue="FFF9EA60" viewModelPropertyId="0:124" id="0:1146"/>
+            <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:71120" id="0:71121"/>
         </ViewModelInstance>
     </ViewModel>
     <ViewModel defaultInstanceId="0:131" name="SlotVM" id="0:130">
@@ -44,6 +46,12 @@
         <ViewModelPropertyTrigger name="save" id="0:62002"/>
         <ViewModelPropertyNumber name="fullHeight" id="0:71001"/>
         <ViewModelPropertyNumber name="minListHeight" id="0:71100"/>
+        <ViewModelPropertyBoolean name="dragging" id="0:71102"/>
+        <ViewModelPropertyTrigger name="cancelDrag" id="0:71104"/>
+        <ViewModelPropertyString name="titleLead" id="0:71106"/>
+        <ViewModelPropertyNumber name="slotAreaHeight" id="0:71112"/>
+        <ViewModelPropertyNumber name="titleSize" id="0:71116"/>
+        <ViewModelPropertyString name="titleTopic" id="0:71108"/>
         <ViewModelInstance exports="true" name="Default" id="0:141">
             <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:142" id="0:1164"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:143" id="0:1165"/>
@@ -61,6 +69,12 @@
             <ViewModelInstanceTrigger viewModelPropertyId="0:62002" id="0:62004"/>
             <ViewModelInstanceNumber viewModelPropertyId="0:71001" id="0:71002"/>
             <ViewModelInstanceNumber viewModelPropertyId="0:71100" id="0:71101"/>
+            <ViewModelInstanceBoolean viewModelPropertyId="0:71102" id="0:71103"/>
+            <ViewModelInstanceTrigger viewModelPropertyId="0:71104" id="0:71105"/>
+            <ViewModelInstanceString propertyValue="MOUNT RUSHMORE:" viewModelPropertyId="0:71106" id="0:71107"/>
+            <ViewModelInstanceNumber propertyValue="90" viewModelPropertyId="0:71112" id="0:71113"/>
+            <ViewModelInstanceNumber propertyValue="30" viewModelPropertyId="0:71116" id="0:71117"/>
+            <ViewModelInstanceString propertyValue="US States" viewModelPropertyId="0:71108" id="0:71109"/>
         </ViewModelInstance>
     </ViewModel>
     <ViewModel defaultInstanceId="0:165" name="MountainVM" id="0:160">

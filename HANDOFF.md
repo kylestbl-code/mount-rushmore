@@ -217,6 +217,8 @@ the title block, Share and the topic list. The page talks to the game through `G
 | `reset` (trigger) | page → game | Start the current topic over |
 | `fullHeight` (number) | game → page | The height the game needs to show the whole list. Set the embed to this height and the page scrolls instead of the list |
 | `minListHeight` (number) | page → game | The least height the answer list is given in `fullHeight`, so a short topic (Big Ten) is not much shorter than the others. 0 means no minimum |
+| `dragging` (boolean) | game → page | True while an answer is in the hand. The page uses it to decide whether a touch scrolls or drags |
+| `cancelDrag` (trigger) | page → game | Puts back whatever is in the hand without placing it (the touch turned out to be a scroll) |
 | `save` (trigger) | game → page | Fires when Save is pressed |
 | `topicTitle`, `answer1` … `answer4` (strings) | game → page | What to save: read them when `save` fires |
 | `isFull`, `filledCount` | game → page | Whether all four slots are filled |
@@ -286,8 +288,30 @@ the component's File field.
 
 The three components exist only in the Framer project; they are not in this repo.
 
-Still to do in Framer: whatever Save does, a narrow-screen layout, and the Share button
-and the active topic sharing a bubble colour (Kyle may come back to it).
+**Phone pass (2026-12-04).** Kyle added a Phone breakpoint (390) to the page.
+
+- Framer, Phone only: panel above the game, both full width; the panel shows the title,
+  description and Share (the "What is this?" label, logo and "Topics" label are hidden);
+  topics are one row that scrolls sideways (`MountRushmoreTopics` Layout = Row), the
+  selected one is brought to the middle, the last one included.
+- Topic bubbles now match the game's topics by name, not by position, so their order in
+  the Topics control is free (Kyle put Fast Food above Big Ten).
+- The game is compact below 600 wide (`COMPACT_W` in `director.luau`): the header shows
+  only the topic name, at 17, beside the counter; the slots sit two by two, 52 tall with
+  a 10 gap; a placed answer's text is 85% size and takes the slot's size at once (easing
+  into it made long answers swell and shrink). New `GameVM` values the script drives for
+  this: `titleLead`, `titleTopic`, `titleSize`, `slotAreaHeight`; and `labelScale` on
+  `BubbleVM`. `topicTitle` is still the full name for the page to read on Save.
+- Touch: the runtime is created with `isTouchScrollEnabled`, so a finger scrolls the
+  page. The game component stops that while an answer is dragged. Because answers fill
+  the list, a quick up-or-down swipe that starts on one still scrolls; holding for
+  180ms (`HOLD_TO_DRAG`) or moving sideways first drags. A tap places.
+- Rive icons (`RiveIcon`, `RiveMailCopy`) draw at 2x at least and re-size on zoom; they
+  were soft at 1x. Topic text is never left under a resting scale, for the same reason.
+- Not tested yet on a phone: the last few game changes (slot size, 85% text, title at
+  17, the swell fix). Kyle is not sure the topic name in the header will stay.
+
+Still to do in Framer: whatever Save does (last, by Kyle's order).
 
 Also on 2026-12-03: the counter never reads 4 (it holds on "3 / 4", then Save replaces
 it), and the nav logo's Rive animation is switched off site-wide with the `RiveLogo`
@@ -557,8 +581,7 @@ All of these are settings at the top of `scripts/picker.luau`:
 ## Open questions for later phases
 
 - What Save does on the page (a shareable link or image, storing it) is undecided.
-- The topic buttons are bubbles built in Framer, not Rive (Kyle is trying `A37510` for
-  them, a colour not on the style page). Clicking one should pop it bigger and shrink the
-  previous one, like an answer landing in a slot; that animation belongs in Framer too.
+- The topic buttons are bubbles built in Framer, not Rive. Kyle tried `A37510` for them
+  and dropped it: no new colours. Active topic bubbles are `FFF0B3`, Share stays dark.
 - Rebalancing pool rows for topics with few answers is not built.
 - Parked from the rig: `Lincoln Brow Raise Down`, which nothing plays.
