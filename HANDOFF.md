@@ -580,7 +580,23 @@ All of these are settings at the top of `scripts/picker.luau`:
 
 ## Open questions for later phases
 
-- What Save does on the page (a shareable link or image, storing it) is undecided.
+- Save panel, built 2026-12-04 (in Framer, not yet published or tested with the live game):
+  the Framer code file `MountRushmoreSave.tsx`, which `MountRushmoreGame.tsx` imports and
+  opens when the game's `save` trigger fires. It draws the picture on a canvas (a random one
+  of nine stills of the mountain, the topic, the four answers, an optional "BY: NAME" bubble,
+  up to 12 characters) and shows it as a real image: Download button, or press and hold on a
+  phone. Shapes: 3:4 (first), 4:3, Square, 9:16; on a phone 3:4, 9:16, Square, 4:3. The 4:3
+  shape has a one-line header and no address. One fixed panel size per layout; cream panel,
+  yellow picture; the page behind gets a 50% cream wash with its colour drained. Entry: the
+  wash cuts on, the panel grows from 80% height and rises 40 in 225ms without bounce, then the
+  picture, controls and X slide up on a spring. The stills and the three font files it uses
+  are uploaded to the Framer project; the stills were rendered from the `Mountain` artboard
+  with the CLI (poses 3, 7, 8, 9, 10, 14, 15, 18, 26 of the candidate sheets in `exports/poses/`,
+  which is not in the repo).
+- `GameVM.cursor` (string, named under `cursor:` in `rive.yaml`): the director writes
+  `pointer` while the mouse is over Save and Save can be pressed, otherwise `arrow`. The web
+  runtime does not change the cursor itself, so `MountRushmoreGame.tsx` reads it and sets the
+  canvas cursor. Built 2026-12-04; the page uses the build `hAOnMEtyxVDiLZs56Qhb0vKOpQY.riv`.
 - The topic buttons are bubbles built in Framer, not Rive. Kyle tried `A37510` for them
   and dropped it: no new colours. Active topic bubbles are `FFF0B3`, Share stays dark.
 - Rebalancing pool rows for topics with few answers is not built.

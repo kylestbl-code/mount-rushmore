@@ -48,6 +48,7 @@
         <ViewModelPropertyNumber name="minListHeight" id="0:71100"/>
         <ViewModelPropertyBoolean name="dragging" id="0:71102"/>
         <ViewModelPropertyTrigger name="cancelDrag" id="0:71104"/>
+        <ViewModelPropertyString name="cursor" id="0:71130"/>
         <ViewModelPropertyString name="titleLead" id="0:71106"/>
         <ViewModelPropertyNumber name="slotAreaHeight" id="0:71112"/>
         <ViewModelPropertyNumber name="titleSize" id="0:71116"/>
@@ -70,6 +71,7 @@
             <ViewModelInstanceNumber viewModelPropertyId="0:71001" id="0:71002"/>
             <ViewModelInstanceNumber viewModelPropertyId="0:71100" id="0:71101"/>
             <ViewModelInstanceBoolean viewModelPropertyId="0:71102" id="0:71103"/>
+            <ViewModelInstanceString propertyValue="arrow" viewModelPropertyId="0:71130" id="0:71131"/>
             <ViewModelInstanceTrigger viewModelPropertyId="0:71104" id="0:71105"/>
             <ViewModelInstanceString propertyValue="MOUNT RUSHMORE:" viewModelPropertyId="0:71106" id="0:71107"/>
             <ViewModelInstanceNumber propertyValue="90" viewModelPropertyId="0:71112" id="0:71113"/>

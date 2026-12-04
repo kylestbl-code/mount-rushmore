@@ -28,6 +28,8 @@ local SLOT_GAP = 16
 -- page already names it, and the line would not fit beside the counter) and
 -- the slots two by two.
 local COMPACT_W = 600
+local TITLE_SIZE_COMPACT = 17
+local TITLE_KEEP_CLEAR = 122 -- Save's width, its pop, and a gap before it
 -- A placed bubble grows to fill its slot exactly, so it becomes the answer box.
 -- The empty slot stays underneath and shows again when the bubble is dragged away.
 local REMOVE_ZONE = 40 -- the top right corner of a placed bubble, where the X is
@@ -420,10 +422,23 @@ local function showTitle(self: Director)
     end
     local compact = self.size.x > 0 and self.size.x < COMPACT_W
     setString(vm, 'titleLead', if compact then '' else 'MOUNT RUSHMORE:')
-    setString(vm, 'titleTopic', Topics.get(self.topicIndex).title)
-    -- Narrow, the topic is smaller so the longest one fits beside the counter.
+    local title = Topics.get(self.topicIndex).title
+    setString(vm, 'titleTopic', title)
+    -- Narrow, the topic is smaller so it fits beside the counter, and smaller
+    -- still on a very narrow screen: it must always stop short of where Save
+    -- appears (Save is a little wider than the counter's box).
     local size = vm:getNumber('titleSize')
-    local wantSize = if compact then 17 else 30
+    local wantSize = if compact then TITLE_SIZE_COMPACT else 30
+    local header = if compact and self.artboard then self.artboard:node('Header') else nil
+    if header then
+        local min, max = header:worldBounds()
+        local room = (max.x - min.x) - TITLE_KEEP_CLEAR
+        -- Measured in the answers' font at their size: near enough the same.
+        local wide = measureLabel(self, title) / BUBBLE_FONT_SIZE * TITLE_SIZE_COMPACT
+        if room > 0 and wide > room then
+            wantSize = math.max(10, math.floor(TITLE_SIZE_COMPACT * room / wide * 10) / 10)
+        end
+    end
     if size and size.value ~= wantSize then
         size.value = wantSize
     end
@@ -917,6 +932,17 @@ function advance(self: Director, seconds: number): boolean
     layout(self)
     updateGaze(self, seconds)
     self.fullTime = if Rules.isFull(game) then self.fullTime + seconds else 0
+
+    -- The cursor the game wants (GameVM.cursor, named in rive.yaml): the hand
+    -- over Save once Save can be pressed, otherwise the arrow. The page reads
+    -- it too, because the web runtime does not change the cursor itself.
+    local overSave = self.cursorInside
+        and self.drag == nil
+        and self.fullTime >= SAVE_READY
+        and inRect(self.cursor, self.saveArea, 5)
+    if self.vm then
+        setString(self.vm, 'cursor', if overSave then 'pointer' else 'arrow')
+    end
 
     local drag = self.drag
     local dragging = drag ~= nil and self.dragMoved

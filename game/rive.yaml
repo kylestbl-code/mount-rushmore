@@ -9,3 +9,5 @@ logs:
 push:
   projectId: 2010532
   fileId: 2759694
+cursor:
+  property: cursor
