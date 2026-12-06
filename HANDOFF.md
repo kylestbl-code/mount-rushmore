@@ -1,6 +1,6 @@
 # Mount Rushmore — handoff
 
-Last updated 2026-11-30, for a new Claude Code session, possibly on another computer, that
+Last updated 2026-12-05, for a new Claude Code session, possibly on another computer, that
 has none of the earlier conversation. Read this first, then `PLAN.md` and `ANIMATIONS.md`.
 
 ## What this is
@@ -16,8 +16,8 @@ built locally with the Rive CLI. The Rive project is the `game/` folder.
 | 0 Setup, 1 Greybox, 2 Feel | Done |
 | 3 Presidents (rig) | Done, and pushed to Rive |
 | 4 Reactions | Done: all 20 animations signed off, and the picker that plays them is built, tuned with Kyle and committed |
-| 5 Topics | Done: five topics. The postcard (what Save produces) is undecided |
-| 6 Web page | The game is ready to embed; the Framer page is not started |
+| 5 Topics and postcard | Done: five topics, and Save produces a picture (drawn by the page, not by Rive) |
+| 6 Web page | Done and live at kylestbl.com/mount-rushmore. The nav link to it is added in Framer but not published yet (see "Nav link" below) |
 | 7 Polish | Not started |
 
 Everything is committed and pushed to a private GitHub repository,
@@ -308,10 +308,32 @@ The three components exist only in the Framer project; they are not in this repo
   180ms (`HOLD_TO_DRAG`) or moving sideways first drags. A tap places.
 - Rive icons (`RiveIcon`, `RiveMailCopy`) draw at 2x at least and re-size on zoom; they
   were soft at 1x. Topic text is never left under a resting scale, for the same reason.
-- Not tested yet on a phone: the last few game changes (slot size, 85% text, title at
-  17, the swell fix). Kyle is not sure the topic name in the header will stay.
+- Kyle tested the last game changes (slot size, 85% text, title at 17, the swell fix)
+  on a phone and they work (confirmed 2026-12-05). He is not sure the topic name in the
+  header will stay.
 
-Still to do in Framer: whatever Save does (last, by Kyle's order).
+**Nav link (2026-12-05, in Framer).** The `Top Nav bar` component has a third link,
+"Mount Rushmore", between Work and About, built as a copy of the About link (same font,
+link style and `withIntroReplayLink` override). A fourth variant, `Mount Rushmore Active`,
+shows it in Semibold, and the nav instance on `/mount-rushmore` is set to that variant.
+The page still has no bottom bar and does not use Main Layout.
+
+- Kyle published it once and the game page still showed the plain variant. Found: the
+  published page code asked for `Variant 1` although the project said
+  `Mount Rushmore Active`. Claude's reading, not confirmed: the page was built in the same
+  publish that first introduced the variant, and was not rebuilt afterwards because the
+  page itself had not changed. The instance layer was renamed (`Top Nav Bar`) to force a
+  rebuild. Kyle published and confirmed it works on desktop and phone (2026-12-05). If it
+  happens again with a new variant: publish the component first, then change the page
+  and publish again.
+- Phone sizing: the code override `withNavLinksFit` (Framer file `Nav_Links_Fit.tsx`) is on
+  the frame holding the three links (`Links`). Below about 535 wide it shrinks the link
+  text and the gap together so they fit beside the logo (about 13px at 390), on every
+  page, because most pages have no Phone breakpoint to hang a variant on. The numbers are
+  constants at the top of the file. Kyle confirmed it on a phone.
+- Framer's screenshot tool renders Cooper Hewitt unreliably, and a freshly copied text
+  layer can show a fallback font in the editor until it is clicked. Judge fonts on the
+  published site.
 
 Also on 2026-12-03: the counter never reads 4 (it holds on "3 / 4", then Save replaces
 it), and the nav logo's Rive animation is switched off site-wide with the `RiveLogo`
@@ -580,13 +602,14 @@ All of these are settings at the top of `scripts/picker.luau`:
 
 ## Open questions for later phases
 
-- Save panel, built 2026-12-04 (in Framer, not yet published or tested with the live game):
+- Save panel, built 2026-12-04 in Framer and published (Kyle confirmed 2026-12-05):
   the Framer code file `MountRushmoreSave.tsx`, which `MountRushmoreGame.tsx` imports and
   opens when the game's `save` trigger fires. It draws the picture on a canvas (a random one
   of nine stills of the mountain, the topic, the four answers, an optional "BY: NAME" bubble,
   up to 12 characters) and shows it as a real image: Download button, or press and hold on a
-  phone. Shapes: 3:4 (first), 4:3, Square, 9:16; on a phone 3:4, 9:16, Square, 4:3. The 4:3
-  shape has a one-line header and no address. One fixed panel size per layout; cream panel,
+  phone. Shapes: 3:4 (first), Square, 9:16; on a phone 3:4, 9:16, Square. The 4:3 shape was
+  removed from both lists on 2026-12-05 at Kyle's request; its drawing code is still in the
+  file, unused. One fixed panel size per layout; cream panel,
   yellow picture; the page behind gets a 50% cream wash with its colour drained. Entry: the
   wash cuts on, the panel grows from 80% height and rises 40 in 225ms without bounce, then the
   picture, controls and X slide up on a spring. The stills and the three font files it uses

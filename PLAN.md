@@ -38,11 +38,11 @@ The Rive project is the `game/` folder. Preview it with `rive game`.
 | spring | `scripts/spring.luau` | the damped spring behind every bubble move |
 | topics | `scripts/topics.luau` | answer lists per topic |
 | picker | `scripts/picker.luau` | which presidents react to an answer landing, and how |
-| tests | `tests/*_test.luau` | 78 cases, run with `rive game --test` |
+| tests | `tests/*_test.luau` | 83 cases, run with `rive game --test` |
 | fonts, scripts list | `assets.rml`, font files beside it | |
 | `Mountain` + `MountainVM`, `PresidentVM` | `mountain.rml`, `data.rml` | the rigged presidents; eyes driven through `GameVM.mountain` |
 | faces | `scripts/faces.luau` | where each president's eyes point to look at something |
-| `Postcard` | later phase | |
+| Save picture | Framer code file `MountRushmoreSave.tsx`, not in this repo | drawn on a canvas by the page; there is no `Postcard` artboard |
 
 How it plays now: drag a bubble onto a slot, or click it to send it to the first empty
 slot. Drop on a taken slot to replace; drag between slots to swap. The X, or dragging a
@@ -139,12 +139,25 @@ Roosevelt's "whoa", barely-a-blink, and more) and the picker that plays them on 
 Decide here whether removing an answer gets a reaction.
 **Done when:** a round of four answers gets four varied reactions with no repeats.
 
-### 5 — Topics and postcard
+### 5 — Topics and postcard (done)
+Built 2026-12-02 to 2026-12-04: five topics in `scripts/topics.luau`, switched by
+`GameVM.topicIndex`; American Presidents has reactions tied to the presidents' own names.
+At 4 of 4 the counter is replaced by a Save bubble. The postcard is not a Rive artboard:
+the page draws it (Framer code file `MountRushmoreSave.tsx`) from one of nine stills of
+the mountain, the topic and the four answers, in four shapes. `HANDOFF.md` has the detail.
+
+Original scope:
 Topic switching resets the game. Filling four slots lights up the Save button. `Postcard`
 artboard with a few posed variations and two sizes.
 **Done when:** the postcard renders correctly for any four answers.
 
-### 6 — Web page
+### 6 — Web page (done; live at kylestbl.com/mount-rushmore)
+Built 2026-12-03 and 2026-12-04 in the Framer project "Portfolio Site 3": the game
+component, the side panel with topic bubbles and Share, the Save panel with download, and
+a Phone layout. The Framer code components are not in this repo. `HANDOFF.md` lists what
+the page and the game exchange through `GameVM`, and how to put a new build on the page.
+
+Original scope:
 Page with the embedded game, topic dropdown, save dialog and PNG download. Signed build
 (`--publish`), then into the Framer site with the nav link.
 **Done when:** it works at kylestbl.com/mount-rushmore.
