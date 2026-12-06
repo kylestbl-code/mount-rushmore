@@ -1,6 +1,6 @@
 # Mount Rushmore — handoff
 
-Last updated 2026-12-05, for a new Claude Code session, possibly on another computer, that
+Last updated 2026-12-06, for a new Claude Code session, possibly on another computer, that
 has none of the earlier conversation. Read this first, then `PLAN.md` and `ANIMATIONS.md`.
 
 ## What this is
@@ -17,7 +17,7 @@ built locally with the Rive CLI. The Rive project is the `game/` folder.
 | 3 Presidents (rig) | Done, and pushed to Rive |
 | 4 Reactions | Done: all 20 animations signed off, and the picker that plays them is built, tuned with Kyle and committed |
 | 5 Topics and postcard | Done: five topics, and Save produces a picture (drawn by the page, not by Rive) |
-| 6 Web page | Done and live at kylestbl.com/mount-rushmore. The nav link to it is added in Framer but not published yet (see "Nav link" below) |
+| 6 Web page | Done and live at kylestbl.com/mount-rushmore, with a nav link, its own title, description and share image. `QA.md` lists the checks Kyle has not run yet |
 | 7 Polish | Not started |
 
 Everything is committed and pushed to a private GitHub repository,
@@ -600,22 +600,53 @@ All of these are settings at the top of `scripts/picker.luau`:
 - Removing an answer never gets a reaction. Neither does moving a placed answer to
   another slot. Only an answer coming from the pool can.
 
+## Page details and share images (2026-12-06)
+
+All set in Framer and published, except where noted.
+
+- **Side panel line:** "Pick your top 4. The presidents will judge.", on two lines. It
+  replaced "Rank the top 4 of any topic." because there are only five topics.
+- **`/mount-rushmore` metadata:** title "Mount Rushmore Web Game | Kyle Stiebel";
+  description "Pick your top 4 and put them on Mount Rushmore. The presidents will judge.";
+  its own share image, `art/share-image.png` (the mountain rendered from Rive with Lincoln
+  30 frames into his Brow Raise, the same reaction as the side panel's image, on the
+  frame's apricot).
+- **Site-wide share image:** `art/site-share-image.png`: the Stbl logo in a pale bubble with
+  the site's inset shadow, on bright yellow `#f9ea60`, over an irregular grid of project
+  cards (greyscale, more contrast, multiplied at 30%), with Lincoln top left. Kyle chose
+  it from many options; the working files are in `art/social-options/`, which is not in
+  the repository. Things he turned down: small text on the image, a logo on plain colour,
+  flush or thin cards, cards with competing colours.
+- **LinkedIn shows the preview soft** in the Featured strip on a profile, because it uses a
+  tiny copy there. Known and accepted; Kyle does not want a separate image for LinkedIn.
+  Letting LinkedIn fetch the image is sharper than uploading it by hand.
+- **`QA.md`** at the root is the checklist of what is still untested.
+- **The site spec** is a separate public repository, `kylestbl-code/kylestbl-site-spec`,
+  cloned beside this project at `ClaudeFolder/kylestbl-site-spec`. It was recaptured on
+  2026-12-06 and includes this page. Its capture needs Node, now installed on the home PC
+  (v26); its README says how to run it.
+- **Kyle's home PC often has a Windows contrast theme on.** It overrides page colours in
+  every browser, including headless Chrome and Claude's browser pane, so colours seen
+  there can be wrong. Ask him to switch it off when colours matter. A standalone SVG is
+  not affected, which is how the share images were rendered.
+
 ## Open questions for later phases
 
 - Current SVGs of the mountain, exported 2026-12-06 with `tools/rml_to_svg.py`:
   `art/mountain-tinted.svg` (from `game/mountain.rml`) and `art/mountain-grey.svg` (the same
   shapes with the grey colours from `art/mountain-grey.rml`, matched by id). The frame's
   soft inner shadow is left out; SVG cannot draw it. Re-export after any art change.
-  `mount-rushmore-rig-v3.svg` at the root is the original art from before the rig; Kyle
-  has not said whether to keep it.
+  The original art, `mount-rushmore-rig-v3.svg`, was deleted on 2026-12-06 at Kyle's
+  request; it is in the git history.
 - Save panel, built 2026-12-04 in Framer and published (Kyle confirmed 2026-12-05):
   the Framer code file `MountRushmoreSave.tsx`, which `MountRushmoreGame.tsx` imports and
   opens when the game's `save` trigger fires. It draws the picture on a canvas (a random one
   of nine stills of the mountain, the topic, the four answers, an optional "BY: NAME" bubble,
   up to 12 characters) and shows it as a real image: Download button, or press and hold on a
   phone. Shapes: 3:4 (first), Square, 9:16; on a phone 3:4, 9:16, Square. The 4:3 shape was
-  removed from both lists on 2026-12-05 at Kyle's request; its drawing code is still in the
-  file, unused. One fixed panel size per layout; cream panel,
+  removed on 2026-12-05 at Kyle's request, and its drawing code was deleted from the file
+  on 2026-12-06. That deletion is not published and the Save panel has not been run
+  since: try a save in each shape after the next publish. One fixed panel size per layout; cream panel,
   yellow picture; the page behind gets a 50% cream wash with its colour drained. Entry: the
   wash cuts on, the panel grows from 80% height and rises 40 in 225ms without bounce, then the
   picture, controls and X slide up on a spring. The stills and the three font files it uses

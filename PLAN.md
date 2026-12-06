@@ -20,7 +20,7 @@ Living document: updated as phases finish. Each phase starts only on Kyle's go-a
 - **Look**: kylestbl.com/style — Cooper Hewitt headings, IBM Plex Sans Condensed body,
   bubble colors `#FA9E58 #F9EA60 #FA6E64 #FA96C8`, page `#F8F2ED`, panels `#FFF0B3`,
   ink `#1D1D1D`, 1px border, 26px radius, inset bottom shadow.
-- **Art**: `mount-rushmore-rig-v3.svg` (2000×1000), converted with `rive svg` and rigged by Claude,
+- **Art**: started as `mount-rushmore-rig-v3.svg` (2000×1000; deleted 2026-12-06, in the git history), converted with `rive svg` and rigged by Claude,
   refined by Kyle in the editor.
 
 ## Structure
