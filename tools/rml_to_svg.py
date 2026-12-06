@@ -265,7 +265,10 @@ def convert(src, dst):
         open_clips = want
 
     for shape in reversed(doc.draw_order()):
-        paints = [p for p in shape if p.tag in ("Fill", "Stroke")]
+        # A feathered fill is a soft shadow (the frame's inner edge). SVG has no
+        # plain equivalent, and drawn solid it would cover the picture, so leave it out.
+        paints = [p for p in shape if p.tag in ("Fill", "Stroke")
+                  and not any(f.get("isEnabled", "true") != "false" for f in p.iter("Feather"))]
         opacity = doc.opacity(shape)
         d = shape_d(shape)
         if not paints or opacity <= 0 or not d:

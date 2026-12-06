@@ -602,6 +602,12 @@ All of these are settings at the top of `scripts/picker.luau`:
 
 ## Open questions for later phases
 
+- Current SVGs of the mountain, exported 2026-12-06 with `tools/rml_to_svg.py`:
+  `art/mountain-tinted.svg` (from `game/mountain.rml`) and `art/mountain-grey.svg` (the same
+  shapes with the grey colours from `art/mountain-grey.rml`, matched by id). The frame's
+  soft inner shadow is left out; SVG cannot draw it. Re-export after any art change.
+  `mount-rushmore-rig-v3.svg` at the root is the original art from before the rig; Kyle
+  has not said whether to keep it.
 - Save panel, built 2026-12-04 in Framer and published (Kyle confirmed 2026-12-05):
   the Framer code file `MountRushmoreSave.tsx`, which `MountRushmoreGame.tsx` imports and
   opens when the game's `save` trigger fires. It draws the picture on a canvas (a random one
